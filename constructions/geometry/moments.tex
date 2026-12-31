@@ -1,0 +1,227 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=22mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{blue}{HTML}{143147}
+\definecolor{sea}{HTML}{006656}
+\definecolor{fog}{HTML}{E8F4F0}
+\definecolor{slate}{HTML}{486174}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={Moments of a near-optimal placement}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}Discrete geometry\enspace / \enspace Checkerboard no-three-in-line}
+\fancyhead[R]{\small\sffamily\color{sea}RESEARCH DRAFT}
+\fancyfoot[L]{\small\sffamily\color{slate}Centroid and correlation\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{blue}\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\D}{D_{\rm mono}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\link}[2]{\href{#1}{#2}}
+\newcommand{\e}{\varepsilon}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}[1]{{\bf1}_{\{#1\}}}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\Gg}{\mathcal G}
+\newcommand{\mmm}{\mathcal M}
+\begin{document}
+\hd{Moments of a near-optimal placement}
+Let $S$ consist of $m\ge1$ selected sites on one checkerboard color of
+$\{0,\ldots,n-1\}^2$. Assume at most two sites on each row, column and
+diagonal of slope $1$ or $-1$. The theorem below only uses these four
+directions, so it applies in particular to sets with no three collinear.
+Write $\alpha=1.5768233968\ldots$ for the middle root of
+$401z^3-1744z^2+2240z-768$.
+
+Let $B$ be the board center, $G$ the centroid of $S$, and put
+\[
+ R=\sum_{p\in S}\|p-B\|^2,\qquad
+ \begin{pmatrix}X&C\\C&Y\end{pmatrix}
+ =\sum_{p\in S}(p-G)(p-G)^{\mathsf T}.
+\]
+Thus $C$ is an unnormalized centered cross product. When $m>2$, the
+correlation of the two coordinates is $\rho=C/\sqrt{XY}$.
+
+\boxit{\textbf{Theorem.} Write $D=\alpha n-m$, $D_+=\max(D,0)$ and
+let $f(m)$ be the minimum centered sum of squares of $m$ integers with
+multiplicity at most two. Then
+\[
+\begin{aligned}
+ m\|G-B\|^2+2|C|&\le R-4f(m)\\
+ &\le .5935\,n^2D_+-\frac{D^2(m+2\alpha n)}{12}+2.72n.
+\end{aligned}
+\]
+In particular, along any sequence with $m\ge\lfloor\alpha n\rfloor-1$,
+\[
+ \limsup_{n\to\infty}\frac{\|G-B\|}{\sqrt n}<.868,
+ \qquad
+ \limsup_{n\to\infty} n|\rho|<3.64 .
+\]}
+
+\sub{The lower inequality}
+Use the two centered diagonal coordinates
+\[
+ U=(x+y+1-n)/2,\qquad V=(x-y)/2.
+\]
+On a fixed color the values in each family differ by integers. Each
+has centered sum of squares at least $f(m)$. The two centered sums
+equal $(X+Y\pm2C)/4$, and $R=X+Y+m\|G-B\|^2$. This proves the first
+inequality.
+
+\sub{Why both rates matter}
+The target leaves a bounded deficit $D_+$. The conclusion controls the
+centroid and forces the correlation to tend to zero. A bound on the
+ratio of principal variances alone would allow a fixed small correlation.
+The argument supplies necessary conditions and gives no construction.
+
+{\small\color{slate}Research draft for independent review. Developed with OpenAI Codex. The companion note \emph{Dyadic obstructions on the checkerboard} supplies the prices used on page 2.}
+\newpage
+
+\hd{Charging deviations in squared radius}
+We use the price formulas of Prellberg and Alswek123 as proved in
+Sections 4--6 of \texttt{dyadic.pdf}. In those formulas write $P_0$
+for the signed diagonal price, $P=\max(P_0,0)$, $Q$ for the axial
+price and $T$ for the fee. The constant $p=1-\alpha/2$ is the zero
+of $P_0$. Write $\kappa=.671$.
+
+\sub{Two estimates on the prices}
+First, for $0\le z\le1$,
+\[
+              |P_0(z)|\ge\kappa |z-p|(2-p-z).                 \tag{1}
+\]
+Here are details to check the numerical margin. Write $a=\ell-p$,
+$A=1-p$ and $\lambda=c-p$. On $[c,d]$, subtract
+$\kappa(z-p)(2-p-z)$ from $P_0(z)=\lambda(2a-\lambda)+a(z-c)$.
+The minimum of that quadratic over the real line is
+\[
+      a(A+\lambda)-\lambda^2-\kappa A^2-a^2/(4\kappa)>0 .
+\]
+Indeed the derivatives in $a,A,\lambda$ have signs $+,-,-$ in the
+parameter box on page 5 of the companion note. Substitution of
+$.58395,.78842,.33071$ gives a lower bound above $8\cdot10^{-7}$.
+On $[d,1]$ the difference is concave and the other endpoint works
+since $P_0(1)>.46$ and $\kappa A^2<.418$. On $[0,c]$ divide the
+absolute values in (1), ignoring $z=p$ where both vanish. The ratio
+$(2a-(z-p))/(2A-(z-p))$ decreases, so the check at $c$ suffices.
+The same parameter bounds give $T<.79646$ and $T/(2\kappa)<.5935$.
+
+Second, give each level two slots. Their total nonnegative price
+is at most $\alpha nT+4/(3n)$. This is the midpoint estimate in
+\link{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/followup/checkerboard/wide/signed.md}{Alswek123's signed price proof}.
+Indeed $Q(1-|v|)$ and $P(1-|v|)+v^2$ are convex. For the latter, before
+clipping $P_0$, the second derivatives away from breaks are $0$ or $2$
+after adding $v^2$, the slope jumps at $c,d$ are upward and
+$P_0'(1)=0$. Clipping takes a maximum with $v^2$. For the former
+$Q$ is convex and nonincreasing.
+
+Use cells of radius $1/n$ around the normalized levels in each
+family. The midpoint value is at most the cell average of the price,
+plus $1/(3n^2)$ for diagonal levels by the average of $v^2$. The
+cells lie in $[-1,1]$ with disjoint interiors in each family.
+There are at most $2n$ diagonal levels in total. The integral identity
+$4(\int_0^1P+\int_0^1Q)=\alpha T$ now gives the estimate.
+\newpage
+
+\hd{From line prices to a radial bound}
+Write $w=\alpha n/4$. For each of the two diagonal families indexed
+by $t=U,V$, compare the actual count $b_t$ with
+$b_t^*=2\ind{|t|<w}$. Use the appropriate unit lattice, integer or
+half-integer, for each family. All its levels with $|t|<w$ occur on
+the board, since $w<n/2$ and the possible centered labels are spaced
+by one with the two parities interlaced.
+
+\sub{A weighted discrepancy}
+At $z=1-2|t|/n$, (1) gives
+$|P_0(z)|\ge4\kappa |t^2-w^2|/n^2$. A missing central slot wastes
+its price. An occupied exterior slot incurs at least $-P_0(z)$ in
+excess cost, since the four prices already cover the fee before
+clipping the signed diagonal prices. These charges can be added over
+both families. The total price minus the $m$ fees is at most
+$TD+4/(3n)$. Consequently, with both families in each sum,
+\[
+ \frac{4\kappa}{n^2}\sum_t |t^2-w^2|\,|b_t-b_t^*|
+       \le TD+\frac4{3n}.
+\]
+Using $R=2\sum_t t^2 b_t$ and $\sum_t b_t=2m$ gives
+\[
+ R\le \frac{T}{2\kappa}n^2D+\frac{2n}{3\kappa}
+      +4mw^2+4\sum_{|t|<w}(t^2-w^2).                           \tag{2}
+\]
+
+\sub{Evaluating the central sums}
+In one family let $l=2w+e$ be the number of central levels. These are
+consecutive, centered at zero with $|e|\le1$. Their sum of squares
+is $l(l^2-1)/12$. Subtracting $lw^2$ gives
+\[
+ -\frac{4w^3}{3}+\frac w3-\frac{(1-e^2)(6w+e)}{12}
+      \le-\frac{4w^3}{3}+\frac w3.
+\]
+For the last two terms of (2) we thus obtain
+\[
+ 4mw^2-\frac{32w^3}{3}+\frac{8w}{3}
+  =\frac{m^3}{12}-\frac{D^2(m+2\alpha n)}{12}
+       +\frac{2\alpha n}{3}.
+\]
+Finally $4f(m)\ge m^3/12-m/3$ by the formulas on page 4.
+Use $m\le2n$ and $2/(3\kappa)+2\alpha/3+2/3<2.72$ to obtain
+the theorem, replacing $D$ by $D_+$ in the linear term only.
+\newpage
+
+\hd{Scaling and the first open side}
+The minimum in the definition of $f$ is
+\[
+ f(2r)=\frac{r(r^2-1)}6,\qquad
+ f(2r+1)=\frac{r(r+1)(r^2+r+1)}{3(2r+1)} .
+\]
+At a given mean choose the nearest available integer slots, two per
+level, resolving ties to take both copies together when possible.
+Recentering can only decrease the sum of squares. This gives
+consecutive double levels, plus one endpoint singleton in the odd
+case. Summing proves the formulas, including $f(0)=0$.
+
+\sub{The correlation denominator}
+The full two-slot list of $x$ coordinates has sum of squares
+$n(n^2-1)/6$ around the board center. Removing its $2n-m$ vacant
+slots subtracts at least $f(2n-m)$, and recentering can only decrease
+the remaining sum. Thus
+\[
+ X,Y\le H=n(n^2-1)/6-f(2n-m),\qquad
+ XY\ge H(X+Y-H)\ge H(4f(m)-H).
+\]
+Here the first product inequality is $(H-X)(H-Y)\ge0$.
+
+If the target holds, $D<2$, and the nonnegative total price slack
+gives $D\ge-4/(3nT)$. Thus $m/n\to\alpha$. Write
+$u=(8-(2-\alpha)^3)/48$ and $l=\alpha^3/24$. Then
+$H/n^3\to u$ and $4f(m)/n^3\to2l>u$. The theorem gives
+\[
+ \limsup \frac{\|G-B\|}{\sqrt n}\le\sqrt{1.187/\alpha}<.868,
+ \quad
+ \limsup n|\rho|\le\frac{.5935}{\sqrt{u(2l-u)}}<3.64 .
+\]
+
+\sub{At side 28}
+The separate finite computations in \texttt{geometry.md} give sharper
+restrictions using the surviving diagonal counts at $m=43$. They give
+$|\rho|<1/16$, and the centroid must stay at least $\sqrt{45}/43$
+units away from every integer site and $\sqrt{146}/86$ units away from
+every center of a unit square. These statements require the search
+ledgers. The general theorem above does not.
+
+A much shorter calculation with a single price vector proves that
+the sum of the 43 points cannot vanish modulo 43. In particular
+parametrizing all the points over $\mathbb F_{43}$ by two polynomials
+of degrees at most 41 cannot succeed, since each such polynomial
+sums to zero over the field.
+
+{\small\color{slate}Reproduction. Run \texttt{python3 -B check\_prices.py} here for the rational estimates and \texttt{python3 -B modular.py ../prices.py} for the modular obstruction.}
+\end{document}

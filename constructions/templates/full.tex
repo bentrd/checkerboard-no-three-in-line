@@ -1,0 +1,485 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=16pt]{geometry}
+\usepackage{fontspec,tikz,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\IfFileExists{fonts/Serif700.ttf}{
+\setmainfont{Serif400.ttf}[Path=fonts/,BoldFont=Serif700.ttf,ItalicFont=Italic400.ttf]
+\setsansfont{PS400.ttf}[Path=fonts/,BoldFont=PS700.ttf]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}}
+\definecolor{ink}{HTML}{302F2B}
+\definecolor{sage}{HTML}{405F51}
+\definecolor{fog}{HTML}{EBEFE8}
+\definecolor{umber}{HTML}{974D37}
+\definecolor{paper}{HTML}{FCFAF5}
+\pagecolor{paper}
+\hypersetup{colorlinks=true,urlcolor=sage,pdftitle={Filling every column with prescribed points}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sage}Discrete geometry\enspace / \enspace Checkerboard no-three-in-line}
+\fancyhead[R]{\small\sffamily\color{umber}RESEARCH DRAFT}
+\fancyfoot[L]{\small\sffamily\color{sage}Filling every column\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sage}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{ink}\fontsize{21}{26}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sage}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{umber}#1.}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\e}{\varepsilon}
+\newcommand{\DM}{D_e(M,N)}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.15}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\subpage}[2]{\newpage\pdfbookmark[0]{#1}{#2}\hd{#1}}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\begin{document}\color{ink}
+\pdfbookmark[0]{Filling every column}{p1}
+\hd{Filling every column}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+On the integer rectangle $0\le x<M$, $0\le y<N$ fix either color $x+y\equiv e\pmod2$. A set is legal if no three of its sites lie on a straight line in any direction. Call a legal starting set $S$ a seed. A full extension is a legal superset of size $2M$, the upper bound of two sites per column.
+
+\boxit{\textbf{Theorem 1.} Fix $0<\e<1$. For all sufficiently large $N$ and $N\ge3.43M$, every seed of size $m\le(1-\e)\sqrt N$ has a full extension. With $u=2M-m$ there are at least
+\[
+ \begin{cases}
+ N^{0.2185 M} & 3.43 M\le N\le1000 M,\\
+ N^{0.95 u}   & N>1000 M
+ \end{cases}
+\]
+distinct full extensions. In particular for $N\ge(4+\e)M^2$ and $M$ sufficiently large, every seed extends.}
+
+\sub{How close is this to best possible?}
+Let $E_e(M,N)$ be the largest $s\in\{0,\dots,2M\}$ for which \emph{every} legal seed of size at most $s$ extends fully, when a full set exists.
+
+\boxit{\textbf{Theorem 2.} Put $P=\exp(2\log N/\log\log N)$. For all sufficiently large $N$ and $\sqrt N P\le M\le N$ there is a seed of size at most $C\sqrt N\log^2 N$ whose secants cover every available site of the empty column $x=0$. Consequently for
+$\sqrt N P\le M\le N/3.43$,
+\[
+  (1-o(1))\sqrt N\le E_e(M,N)\le C\sqrt N\log^2 N.
+\]}
+
+The exponent is therefore $1/2$ at every fixed aspect ratio $N/M\ge3.43$. Blocking a column also works on squares. It does not bound the maximum on an empty square, where a large placement can miss a column.
+
+{\small\color{sage}Research draft for checking. Developed with OpenAI Codex. Bounds are asymptotic with no effective board size. Section 6 gives an independent elementary regime. No claim of priority.}
+\subpage{1\quad A test for keeping larger seeds}{p2}
+A candidate in an unfilled column is a site of the right color outside $S$ and off every secant through two members of $S$. A column with two seed sites needs no more points.
+
+\boxit{\textbf{Stronger extension criterion.} Fix $a>0$, $0<\tau<1/4$. The conclusions on extension and counts of Theorem 1 hold for $m\le N^{3/4-\tau}$ if every unfilled column has at least $aN$ candidates. For $m\le N^{2/3-\tau}$ the proof needs only an elementary direction count in place of the short-secant theorem.}
+
+For Theorem 1 a column has at least
+$\lfloor N/2\rfloor-1-\binom m2$ candidates if unfilled. Each secant meets it at most once. This gives fixed $a>0$ for the stated $m$ and proves the last assertion of Theorem 1 by choosing a smaller fixed tolerance for the seed bound.
+
+\sub{How many columns can lose a positive fraction?}
+Embed the rectangle in the $N$ by $N$ grid. A direction has height $h$ if the larger absolute entry of a primitive step is $h$. A line of height $h$ has at most $1+N/h$ sites. The short-secant estimate of [S, P] gives
+\[
+  \sum_{\{v,w\}\subset S}\frac1{h(vw)}\le N^{o(1)}m^{4/3}.
+\]
+Thus $S$ and its secants remove at most $N^{2-4\tau/3+o(1)}$ sites. For the elementary version use the distinct directions from each seed site, at most $8h$ of each height. Summing to $\sqrt m$ and bounding the rest by $1/\sqrt m$ gives $O(m^{3/2})$ in place of the displayed bound.
+
+Fix a small constant $\xi>0$. Call an unfilled column exceptional if it loses at least $\xi N$ sites to $S$ and its secants. In both versions there are $O(N^{1-\tau})$ such columns. Constants can depend on $a,\tau,\xi$. We will fill all exceptional columns first, using their entire heights.
+
+\subpage{2\quad Conflicts through a seed point}{p3}
+For candidates in distinct columns, forbid each pair whose line contains a seed site. Give every such line capacity one. Vertical lines use only the residual quota
+\[
+ k_x=2-\#\{v\in S:v_x=x\}.
+\]
+Discard columns with $k_x=0$. Together with ordinary nonvertical capacities two, these rules are sufficient and necessary for a full extension.
+
+\sub{A bound uniform in the column}
+Fix a pivot $w$ anywhere in the rectangle and a column at distance $d>0$ from it. Count ordered pairs of other distinct sites collinear with $w$, the first on this column. For a primitive step $(b,c)$ with $b>0$, one needs $b\mid d$, $|c|\le N$. There is at most one first site per direction and at most $N/\max(1,|c|)$ possibilities for the second site besides the first. The number of pairs is at most
+\[
+              O\big(d_{\rm div}(d)N\log(2N)\big)=N^{1+o(1)},       \tag{1}
+\]
+where $d_{\rm div}$ is the divisor function. This uses the standard bound $d_{\rm div}(d)=d^{o(1)}$ as $d$ tends to infinity.
+
+Apply (1) at every seed point outside the column. Seed points in it cause no nonvertical conflicts there. In each column the sum of conflict degrees is at most $mN^{1+o(1)}$. Discard each candidate of degree greater than $N^{7/8}$. This costs at most $N^{7/8+o(1)}$ sites in any column, leaving at least $aN/2$ candidates in every unfilled column.
+
+\sub{A second use of the same bound}
+Suppose every candidate has mass at most $C/N$ for a fixed $C$. At any pivot, the sum of products of masses over nonvertical collinear pairs using at least one exceptional column is $O(N^{-\tau+o(1)})$ by (1). For a nonvertical pair the pivot column cannot contain either point. On any nonvertical line, all exceptional columns together add $O(N^{-\tau})$ mass. These bounds hold for any ordering.
+\subpage{3\quad Capacity one in the quota sweep}{p4}
+We record the modification of \emph{Prescribed line counts in an ordered sweep} [Q] used here. Take $n=N$, only column quotas, no dummies, and the hypotheses of [Q, §1]. Briefly, masses $0<x_i\le C/N$ sum to the quota on each supported column. Each has a last batch of mass bounded below, with other sites processed singly. Nonvertical line masses are bounded below two with fixed slack. For every supported $v$ require
+\[
+ R_v=\sum_{\substack{j\prec i\prec v\\j,i,v\text{ collinear}}}x_j x_i
+          \le r_v\log N,\qquad 0\le r_v\le 1-\rho
+\]
+for fixed $\rho>0$. The order compares groups strictly. Allow a family of nonvertical lines with capacity one if at every supported site at most $N^{7/8}$ other supported sites are joined to it by these lines.
+
+\lead{Claim} Use the ordinary draw with $y_i=x_i$, zero scores and no exception. With probability $1-o(1)$ it completes legally, fills every quota and, for any fixed $\theta>0$, all its trial probabilities satisfy
+\[
+                p_i\le 2C N^{-1+r_i+\theta}.                       \tag{2}
+\]
+Unconditionally $\E X_i\le(1+o(1))x_i$ for the selection indicators, uniformly, setting untried indicators to zero on cancellation.
+
+\sub{Changes to [Q, §§3--7]}
+Call the extra capacity-one lines special. Treat them by the short-line rule with $k=1$ regardless of height, with $A_{vi}=1$ on them. Before saturation $a_{vi}=1$. They have mass $O(N^{-1/8})$ and still $O(1/h)$ at actual height $h$. Thus the identities and slack in [Q, (1),(2)] apply, and [Q, (7)] retains the actual height. No column batch can select two sites on a special line.
+
+Require the monitor $D(u,L)$ only for supported $u$ outside $L$, the only sites used in [Q, (6)] and the jump estimate. Its initial extra contribution is $O(N^{-1/8})$. Keep all line budgets. The normalizer estimates and mixed bound [Q, (8)] use only these properties, so hold unchanged.
+\subpage{4\quad Individual costs and counting}{p5}
+\lead{Fixed moments} In [Q, §§8--9] a special join needs no witness. Given a fixed affected site, new trial indices on its special lines cost $O(N^{-1/8})$ in total, by degree and the mass bound. For $Q_{vw}$ take the union of both lists, charging the other witness list at most $O_k(1)$ in the fixed $k$th moment. Old trial indices still cost $O_k(\beta)$. These extra costs apply to $D$, $Q_{vw}$, the inner trial sum of $V_L$, and the terminal estimate of §12. They preserve all tails since $\beta=4C N^{-\eta}$, $b=N^{-\eta/4}$, with $\eta<1/1000$. Thus §10 also applies.
+
+\lead{Cost per pivot} Special joins contribute at most $b$ to $I_v$ except with arbitrarily small inverse polynomial failure probability. Their sum of $p_i$ has $k$th moment $O_k((N^{-1/8}+\beta)^k)$ by [Q, (8)], charging repetitions at most $\beta$. In §§11--12 use only ordinary joins for the remaining cost. Take the slack parameter of [Q] small enough that $10\eta<\min(\rho,\theta)$. Keep the original stopping tests. At each pivot test also, after the run, for $I_v>(r_v+5\eta)\log N$. After short lines, the $\eta\log N$ medium tail and special joins, such an event leaves at least $(r_v+3\eta)\log N$ in high pairs. Separated choices leave at least $(r_v+2\eta)\log N$ per step. Their product moment is bounded by $(1+o(1))(r_v\log N)^k$ as in §12. Since $r_v/(r_v+2\eta)\le1/(1+2\eta)$, this gives the same polynomial savings and also excludes failure of the original $I_v$ monitor. Now [Q, §5] gives (2). The upper drift bound of [Q, (9)] and the batch normalizers give the claimed expectation bound.
+
+\lead{Counting} Every particular successful output satisfying (2) has probability at most
+\[
+               (2C)^u N^{-u(1-\theta)+\sum_{i:X_i=1} r_i}.         \tag{3}
+\]
+Indeed its prefixes fix all probabilities, and the conditional probability of each group outcome is at most the product for its selected sites by dependent rounding. Here and below $u$ counts only additions.
+\subpage{5\quad The construction at fixed aspect ratios}{p6}
+For $3.43M\le N\le1000M$ let $H=\lceil 3.43M\rceil$. Use [R, §§1--3] at height $H$. Its third profile has raw mass $w_i=2f(X,t)/H$ on each site of the color in this crop, where $X=2x/M-1$, $t=y/H$. We recall its strict bounds, writing $r_i^0=12R(t,X)/(\pi^2\cdot3.43)$ in the notation of [R].
+\begin{itemize}
+\item Column sums exceed $2.000009$ for large $M$. Nonvertical line sums are below two with fixed slack. The profile $f$ is bounded above and bounded away from zero.
+\item In row order $R_i(w)\le r_i^0\log N+O(1)$ with $r_i^0<0.999998$ and $\sum w_i r_i^0\le(1.781451+o(1))M$ by [R, C]. These bounds are on the entire crop before any deletions.
+\end{itemize}
+For each exceptional column assign uniform mass of total $k_x$ to the surviving candidates anywhere in that column. Process it as one batch. Do this for all exceptional columns before processing any other site. Equation (1) shows their effect on the nonvertical line and cost bounds is $o(1)$. Their own pivots have $R_i=o(1)$.
+
+For the other unfilled columns use only the crop. As in [R, §3], group the last $\lceil\delta H\rceil$ rows into one final batch per column after the rest in row order. The extra cost is $O(\sqrt\delta\log H)+O(1)$ uniformly, so first fix $\delta>0$ small enough to increase the coefficient by less than $10^{-7}$. Then fix $\xi>0$ sufficiently small. Each such column loses at most $\xi N+o(N)$ sites and $N/H$ is bounded. Its remaining raw mass exceeds two and its batch retains a fixed positive mass. Decrease the column weights proportionally to total $k_x$. All final batches still have a fixed positive mass.
+
+Use $r_i=r_i^0+10^{-6}$ on these columns and $r_i=10^{-6}$ on exceptional columns. The preceding bounds justify §3 with fixed slack.
+
+\subpage{6\quad Counting and very tall boards}{p7}
+By §3,
+$\E\sum X_i r_i\le (1.781453+o(1))M$.
+Markov's inequality gives a probability bounded away from zero that this cost is at most $1.78147M$, the draw completes and (2) holds. Use $\theta=10^{-6}$ in (3). Since $u=2M-o(M)$ we get at least $N^{0.2185 M}$ different outputs.
+
+\sub{When $N>1000M$}
+Start with the same exceptional batches. Elsewhere take mass $4.1/N$ on surviving sites in the full height. With $\xi$ small this gives more than two per unfilled column. Scale each down to $k_x$ and process as one batch. Nonvertical line masses are at most $4.1M/N+o(1)$. For any pivot the number of ordered pairs of other points on nonvertical lines through it is at most
+\[
+ \sum_{j=1}^M\left((M/j)^2+
+         2\sum_{l=1}^N \min(M/j,N/l)^2\right)
+ \le 2M^2+4MN(1+\log M).                                          \tag{4}
+\]
+Count directions $(j,\pm l)$, then integrate the decreasing summand from zero to infinity. Thus the unordered cost is at most half (4) times $(4.1/N)^2$ plus $o(1)$ by (1). There is no vertical cost. Use $r_i=0.04$ and $\theta=0.001$ in (3), giving the count for $u\ge1$. The case $u=0$ is immediate. This proves Theorem 1 and the stronger criterion.
+
+\sub{An independent proof when $M\log(2M)=o(N)$}
+Use all candidates before degree trimming and sample a uniform $k_x$-subset independently per column. Forbid each conflicting pair and each nonvertical triple separately. Per column, by (1) and (4), the sum of probabilities of events using it is at most
+\[
+              O_a(mN^{-1+o(1)}+M\log(2M)/N)=o(1).
+\]
+Indeed each specified pair or triple costs $O_a(N^{-2})$ or $O_a(N^{-3})$. Events depend only on their at most three columns. The asymmetric local lemma with parameters twice the event probabilities gives success at least $\exp(-o(u))$ by the product bound, hence $N^{(1-o(1))u}$ full extensions.
+\subpage{7\quad Blocking one column with parabolas}{p8}
+We now prove Theorem 2 independently of the sweep. Put
+\[
+ R=\lfloor\sqrt N/4\rfloor,\quad P=e^{2\log N/\log\log N},\quad
+ K=\lceil C_0\log^2 N\rceil,\quad W=\lfloor2PR\rfloor .
+\]
+Choose $2K$ distinct primes $p_i$ randomly without replacement in $[P,2P]$. There are $\gg P/\log P$ choices by the prime number theorem. Let $A$ consist of the even integers in $[R/2,R]$ divisible by none of the chosen primes. It has size $\gg R$ since the exclusions cost $O(K(R/P+1))$.
+
+Use $K$ arcs of each sign $\sigma_i=\pm1$. On arc $i$ place the raw points
+\[
+              (p_i k,\ C_i+\sigma_i(k^2+B_i k)),\qquad k\in A.
+\]
+Independently choose $B_i$ uniformly from the even integers in $[0,R]$ and $C_i$ uniformly with parity $e$ in $[0,N-1-2R^2]$ for the plus sign or $[2R^2,N-1]$ for the minus sign. All sites are in the rectangle since $W<M$. Their columns are distinct by the prime exclusions. Each arc is legal.
+
+\sub{Many chances to cover each height}
+The intercept on $x=0$ of a secant with indices $k<l$ is $C_i-\sigma_i kl$. This is independent of the slope parameter $B_i$. There are $\gg R^2/\log N$ distinct products $kl$. Indeed the number of ordered solutions to $kl=st$ is $O(R^2\log R)$, by writing $k/s=t/l=u/v$ in lowest terms and summing $(R/\max(u,v))^2$ over $u,v\le R$. Apply Cauchy--Schwarz to the $\gg R^2$ strict pairs.
+
+For any height $y$ of parity $e$ in the lower half of the column, every $C_i=y+kl$ is admissible on a plus arc. In the upper half use $C_i=y-kl$ on a minus arc. Thus a raw arc of the correct sign covers $y$ with probability $\gg1/\log N$. The issue is to keep these secants while removing all triples.
+\subpage{8\quad Three different arcs}{p9}
+Reveal all primes first, then the arcs one by one. Keep earlier accepted sites. From the current arc discard every point in a triple involving at least one earlier raw point. It suffices to check triples using one or two points on this arc and the rest on earlier arcs. The final set is legal by considering the last arc in any purported triple.
+
+\sub{A test using only previously revealed heights}
+Just before arc $i$, let $T_i$ count triples of columns $x_1,x_2,x_3$ from two distinct earlier arcs and the current arc respectively, for which the line through the two earlier raw points has integer height at $x_3$. Claim
+\[
+             \E\sum_i T_i\le R^2 P^{-1}(\log N)^{O(1)} .          \tag{5}
+\]
+To see this, condition on the primes and the earlier slope parameters. Put $D=|x_2-x_1|$, $g=\gcd(D,|x_3-x_1|)$. The height is integral precisely when the two earlier heights agree modulo $D/g$. Their independent intercept shifts give probability $O(g/D)$, also for even modulus, since $D\le W<N$ and each shift has $\gg N$ values.
+
+For three fixed distinct arc indices average over their primes. Drop the divisibility exclusions on $k$ for an upper bound, retaining only distinct columns. Each $x\le W$ has at most $O(\log N)$ representations as $pk$. The normalizing count of ordered prime triples is $\gg(P/\log P)^3$. It remains to bound
+\[
+         \sum_{\substack{1\le x_1,x_2,x_3\le W\\\text{distinct}}}g/D
+           \ll W^2\log^2(2W).
+\]
+For fixed $x_1,D$ the sum over $x_3$ is at most
+$2\sum_{d\mid D}(d/D)(W/d)\le 2W d_{\rm div}(D)/D$.
+Sum over $D$ by the harmonic series twice. This proves (5) since there are $O(K^3)$ choices of arcs and $W\le2PR$.
+
+By Markov's inequality, with probability $1-o(1)$ every stage has $T_i\le R^2/\sqrt P$. Test this just before each draw. We will not condition the draw on the outcome of any future test.
+\subpage{9\quad Survival of a target secant}{p10}
+Fix any past passing the current test, a target $y$ and a current arc of the correct sign. Write $p,\sigma,B,C$ for its parameters. For each target pair $k,l$ substitute $C=y+\sigma kl$ before drawing $B$. We bound the expected number of pairs losing an endpoint, with expectation over $B$ alone. It suffices to bound losses at $k$ for ordered pairs. At this shift the height of point $k$ is
+\[
+                        y+\sigma k(k+l+B).                         \tag{6}
+\]
+For a line through points on two distinct earlier arcs, integer height at $pk$ requires one of the $T_i$ incidences. Each fixes at most one $B$ per $l$. Thus this case costs $O(T_i)$ expected losses.
+
+\sub{Two points on the same earlier arc}
+Write $q,D_0,\nu,B_0$ for its prime, intercept, sign and slope parameter. At indices $s\ne t$ the joining line has intercept $D_0-\nu st$ and slope $\nu(s+t+B_0)/q$. It can have integer height at $pk$ only if $q\mid s+t+B_0$, since $q\nmid pk$. Thus at most $O(R^2/P)$ pairs matter per earlier arc. Indeed $P=o(R)$.
+
+For an integer slope, (6) requires $k\mid D_0-\nu st-y$. If the latter is nonzero there are at most $N^{o(1)}$ choices of $k$ by the divisor bound. For each $k$ there are at most $R$ choices of $l$, each fixing at most one $B$. If the difference vanishes, $st$ is fixed, so at most $N^{o(1)}$ such pairs occur and each has at most $R$ options for $k$. The expected number of losses in this case, summed over earlier arcs, is at most
+\[
+                   P^{0.8}(R^2/P+R).                              \tag{7}
+\]
+To justify the explicit exponent in (7), every nonzero integer being factored has absolute value $O(N)$. Its divisor count is at most
+\[
+  \exp\big((2\log 2+o(1))\log N/\log\log N\big).
+\]
+Primes up to $\sqrt{\log N}$ cost at most $O(\sqrt{\log N}\log\log N)$ in the logarithm. Larger primes have total exponent at most $(2+o(1))\log N/\log\log N$ and a power of exponent $a$ contributes at most $2^a$ divisors. This bound times any fixed power of $\log N$ is below $P^{0.8}$. Each term in (7) uses only one divisor count.
+
+\subpage{10\quad Two new points and an old one}{p11}
+Let the second new point have index $h\ne k$ and the earlier point be $(x_0,y_0)$ with $x_0=qt$ in the preceding notation. The line through the two new points has intercept $y+\sigma k(l-h)$ and slope $\sigma(k+h+B)/p$. Since $p\nmid x_0$, its slope must be integral. In particular
+\[
+                     k(h-l)\equiv \sigma(y-y_0)\pmod{x_0}.         \tag{8}
+\]
+For a nonzero product, there are $O(1+R/P)$ possible values in $[-R^2,R^2]$ since $x_0\ge PR/2$. Each has $N^{o(1)}$ factorizations into $k$ and $h-l$. For each of at most $R$ choices of $l$, the height at $x_0$ now fixes $B$. Dividing by the number of slopes and summing over $O(KR)$ earlier points gives (7) again.
+
+If the product vanishes, $h=l$ and $x_0\mid y_0-y$. This implies $t\mid D_0-y$. Unless $D_0=y$ there are at most $N^{o(1)}$ such $t$ per earlier arc. If $D_0=y$, one needs $q\mid t+B_0$, giving $O(1+R/P)$ choices. Each point fixes at most one $B$ per target pair. This contributes at most (7).
+
+\sub{Finishing the covering argument}
+Altogether the expected number of lost pairs is $o(R^2/\log N)$ because $P$ exceeds every fixed power of $\log N$. Take one representative per distinct product. For each $B$ the surviving representatives demand distinct admissible shifts $C$. Averaging over $B$ and the independent $C$, the probability of permanently covering $y$ at this stage is at least $c/\log N$ for an absolute $c>0$ and all sufficiently large $N$.
+
+Iterating over the $K$ arcs of the correct sign, the probability of no coverage and no failed test is at most $(1-c/\log N)^K$. At each step a failed test can simply terminate the process. By (5) and a union bound over $y$, some outcome passes every test and covers the column when $C_0$ is large. It uses at most $2KR$ sites. This proves Theorem 2.
+\subpage{11\quad An exact example at height 28}{p12}
+\boxit{\textbf{Finite calculation.} On either color $E_e(5,28)=5$. Also, for every $5\le M\le28$, the minimum legal seed size that can cover \emph{all} sites of an empty column of its color by secants is seven.}
+The diagrams use color zero, with the height coordinate running horizontally. Reflect $y\mapsto27-y$ for the other color.
+\sub{Six seed sites prevent a full extension}
+\begin{center}\begin{tikzpicture}[x=0.525cm,y=0.55cm,font=\footnotesize\sffamily]
+\node[anchor=east,text=sage] at (-.32,4) {0};
+\draw[sage!25,very thin] (-0.25,4)--(27.25,4);
+\fill[sage!32] (0,4) circle (1.45pt);
+\fill[sage!32] (2,4) circle (1.45pt);
+\fill[sage!32] (4,4) circle (1.45pt);
+\fill[sage!32] (6,4) circle (1.45pt);
+\fill[sage!32] (8,4) circle (1.45pt);
+\fill[sage!32] (10,4) circle (1.45pt);
+\fill[sage!32] (12,4) circle (1.45pt);
+\fill[sage!32] (14,4) circle (1.45pt);
+\fill[sage!32] (16,4) circle (1.45pt);
+\fill[sage!32] (18,4) circle (1.45pt);
+\fill[sage!32] (20,4) circle (1.45pt);
+\fill[sage!32] (22,4) circle (1.45pt);
+\fill[sage!32] (24,4) circle (1.45pt);
+\fill[sage!32] (26,4) circle (1.45pt);
+\node[anchor=east,text=sage] at (-.32,3) {1};
+\draw[sage!25,very thin] (-0.25,3)--(27.25,3);
+\fill[sage!32] (1,3) circle (1.45pt);
+\fill[sage!32] (3,3) circle (1.45pt);
+\fill[sage!32] (5,3) circle (1.45pt);
+\fill[sage!32] (7,3) circle (1.45pt);
+\fill[sage!32] (9,3) circle (1.45pt);
+\fill[sage!32] (11,3) circle (1.45pt);
+\fill[sage!32] (13,3) circle (1.45pt);
+\fill[sage!32] (15,3) circle (1.45pt);
+\fill[sage!32] (17,3) circle (1.45pt);
+\fill[sage!32] (19,3) circle (1.45pt);
+\fill[sage!32] (21,3) circle (1.45pt);
+\fill[sage!32] (23,3) circle (1.45pt);
+\fill[sage!32] (25,3) circle (1.45pt);
+\fill[sage!32] (27,3) circle (1.45pt);
+\node[anchor=east,text=sage] at (-.32,2) {2};
+\draw[sage!25,very thin] (-0.25,2)--(27.25,2);
+\fill[sage!32] (0,2) circle (1.45pt);
+\fill[sage!32] (2,2) circle (1.45pt);
+\fill[sage!32] (4,2) circle (1.45pt);
+\fill[sage!32] (6,2) circle (1.45pt);
+\fill[sage!32] (8,2) circle (1.45pt);
+\fill[sage!32] (10,2) circle (1.45pt);
+\fill[sage!32] (12,2) circle (1.45pt);
+\fill[sage!32] (14,2) circle (1.45pt);
+\fill[sage!32] (16,2) circle (1.45pt);
+\fill[sage!32] (18,2) circle (1.45pt);
+\fill[sage!32] (20,2) circle (1.45pt);
+\fill[sage!32] (22,2) circle (1.45pt);
+\fill[sage!32] (24,2) circle (1.45pt);
+\fill[sage!32] (26,2) circle (1.45pt);
+\node[anchor=east,text=sage] at (-.32,1) {3};
+\draw[sage!25,very thin] (-0.25,1)--(27.25,1);
+\fill[sage!32] (1,1) circle (1.45pt);
+\fill[sage!32] (3,1) circle (1.45pt);
+\fill[sage!32] (5,1) circle (1.45pt);
+\fill[sage!32] (7,1) circle (1.45pt);
+\fill[sage!32] (9,1) circle (1.45pt);
+\fill[sage!32] (11,1) circle (1.45pt);
+\fill[sage!32] (13,1) circle (1.45pt);
+\fill[sage!32] (15,1) circle (1.45pt);
+\fill[sage!32] (17,1) circle (1.45pt);
+\fill[sage!32] (19,1) circle (1.45pt);
+\fill[sage!32] (21,1) circle (1.45pt);
+\fill[sage!32] (23,1) circle (1.45pt);
+\fill[sage!32] (25,1) circle (1.45pt);
+\fill[sage!32] (27,1) circle (1.45pt);
+\node[anchor=east,text=sage] at (-.32,0) {4};
+\draw[sage!25,very thin] (-0.25,0)--(27.25,0);
+\fill[sage!32] (0,0) circle (1.45pt);
+\fill[sage!32] (2,0) circle (1.45pt);
+\fill[sage!32] (4,0) circle (1.45pt);
+\fill[sage!32] (6,0) circle (1.45pt);
+\fill[sage!32] (8,0) circle (1.45pt);
+\fill[sage!32] (10,0) circle (1.45pt);
+\fill[sage!32] (12,0) circle (1.45pt);
+\fill[sage!32] (14,0) circle (1.45pt);
+\fill[sage!32] (16,0) circle (1.45pt);
+\fill[sage!32] (18,0) circle (1.45pt);
+\fill[sage!32] (20,0) circle (1.45pt);
+\fill[sage!32] (22,0) circle (1.45pt);
+\fill[sage!32] (24,0) circle (1.45pt);
+\fill[sage!32] (26,0) circle (1.45pt);
+\node[text=sage,anchor=north] at (0,-.28) {0};
+\node[text=sage,anchor=north] at (4,-.28) {4};
+\node[text=sage,anchor=north] at (8,-.28) {8};
+\node[text=sage,anchor=north] at (12,-.28) {12};
+\node[text=sage,anchor=north] at (16,-.28) {16};
+\node[text=sage,anchor=north] at (20,-.28) {20};
+\node[text=sage,anchor=north] at (24,-.28) {24};
+\node[text=sage,anchor=north] at (27,-.28) {27};
+\draw[umber!62,line width=.55pt] (15,3)--(1,1);
+\draw[umber!62,line width=.55pt] (13,3)--(3,1);
+\draw[umber!62,line width=.55pt] (15,3)--(6,0);
+\draw[umber!62,line width=.55pt] (13,3)--(22,0);
+\draw[umber!62,line width=.55pt] (15,3)--(25,1);
+\draw[umber!62,line width=.55pt] (13,3)--(27,1);
+\filldraw[fill=ink,draw=paper,line width=.6pt] (2,4) circle (3.4pt);
+\filldraw[fill=ink,draw=paper,line width=.6pt] (26,4) circle (3.4pt);
+\filldraw[fill=ink,draw=paper,line width=.6pt] (8,2) circle (3.4pt);
+\filldraw[fill=ink,draw=paper,line width=.6pt] (20,2) circle (3.4pt);
+\filldraw[fill=ink,draw=paper,line width=.6pt] (6,0) circle (3.4pt);
+\filldraw[fill=ink,draw=paper,line width=.6pt] (22,0) circle (3.4pt);
+\filldraw[fill=sage,draw=paper,line width=.6pt] (13,3) circle (3.4pt);
+\filldraw[fill=sage,draw=paper,line width=.6pt] (15,3) circle (3.4pt);
+\filldraw[fill=umber,draw=paper,line width=.6pt] (1,1) circle (3.4pt);
+\filldraw[fill=umber,draw=paper,line width=.6pt] (3,1) circle (3.4pt);
+\filldraw[fill=umber,draw=paper,line width=.6pt] (9,1) circle (3.4pt);
+\filldraw[fill=umber,draw=paper,line width=.6pt] (19,1) circle (3.4pt);
+\filldraw[fill=umber,draw=paper,line width=.6pt] (25,1) circle (3.4pt);
+\filldraw[fill=umber,draw=paper,line width=.6pt] (27,1) circle (3.4pt);
+\end{tikzpicture}\end{center}
+The dark sites are $(0,2),(0,26),(2,8),(2,20),(4,6),(4,22)$. In column 1 only heights 13 and 15 survive, shown in green. Taking both eliminates all six remaining choices in column 3, marked in red. The verifier \texttt{five.cpp} checks that every smaller legal seed extends. There are 7,618,244 legal five-site seeds on this color.
+\sub{Seven seed sites cover an entire empty column}
+\begin{center}\begin{tikzpicture}[x=0.525cm,y=0.55cm,font=\footnotesize\sffamily]
+\node[anchor=east,text=sage] at (-.32,4) {0};
+\draw[sage!25,very thin] (-0.25,4)--(27.25,4);
+\fill[sage!32] (0,4) circle (1.45pt);
+\fill[sage!32] (2,4) circle (1.45pt);
+\fill[sage!32] (4,4) circle (1.45pt);
+\fill[sage!32] (6,4) circle (1.45pt);
+\fill[sage!32] (8,4) circle (1.45pt);
+\fill[sage!32] (10,4) circle (1.45pt);
+\fill[sage!32] (12,4) circle (1.45pt);
+\fill[sage!32] (14,4) circle (1.45pt);
+\fill[sage!32] (16,4) circle (1.45pt);
+\fill[sage!32] (18,4) circle (1.45pt);
+\fill[sage!32] (20,4) circle (1.45pt);
+\fill[sage!32] (22,4) circle (1.45pt);
+\fill[sage!32] (24,4) circle (1.45pt);
+\fill[sage!32] (26,4) circle (1.45pt);
+\node[anchor=east,text=sage] at (-.32,3) {1};
+\draw[sage!25,very thin] (-0.25,3)--(27.25,3);
+\fill[sage!32] (1,3) circle (1.45pt);
+\fill[sage!32] (3,3) circle (1.45pt);
+\fill[sage!32] (5,3) circle (1.45pt);
+\fill[sage!32] (7,3) circle (1.45pt);
+\fill[sage!32] (9,3) circle (1.45pt);
+\fill[sage!32] (11,3) circle (1.45pt);
+\fill[sage!32] (13,3) circle (1.45pt);
+\fill[sage!32] (15,3) circle (1.45pt);
+\fill[sage!32] (17,3) circle (1.45pt);
+\fill[sage!32] (19,3) circle (1.45pt);
+\fill[sage!32] (21,3) circle (1.45pt);
+\fill[sage!32] (23,3) circle (1.45pt);
+\fill[sage!32] (25,3) circle (1.45pt);
+\fill[sage!32] (27,3) circle (1.45pt);
+\node[anchor=east,text=sage] at (-.32,2) {2};
+\draw[sage!25,very thin] (-0.25,2)--(27.25,2);
+\fill[sage!32] (0,2) circle (1.45pt);
+\fill[sage!32] (2,2) circle (1.45pt);
+\fill[sage!32] (4,2) circle (1.45pt);
+\fill[sage!32] (6,2) circle (1.45pt);
+\fill[sage!32] (8,2) circle (1.45pt);
+\fill[sage!32] (10,2) circle (1.45pt);
+\fill[sage!32] (12,2) circle (1.45pt);
+\fill[sage!32] (14,2) circle (1.45pt);
+\fill[sage!32] (16,2) circle (1.45pt);
+\fill[sage!32] (18,2) circle (1.45pt);
+\fill[sage!32] (20,2) circle (1.45pt);
+\fill[sage!32] (22,2) circle (1.45pt);
+\fill[sage!32] (24,2) circle (1.45pt);
+\fill[sage!32] (26,2) circle (1.45pt);
+\node[anchor=east,text=sage] at (-.32,1) {3};
+\draw[sage!25,very thin] (-0.25,1)--(27.25,1);
+\fill[sage!32] (1,1) circle (1.45pt);
+\fill[sage!32] (3,1) circle (1.45pt);
+\fill[sage!32] (5,1) circle (1.45pt);
+\fill[sage!32] (7,1) circle (1.45pt);
+\fill[sage!32] (9,1) circle (1.45pt);
+\fill[sage!32] (11,1) circle (1.45pt);
+\fill[sage!32] (13,1) circle (1.45pt);
+\fill[sage!32] (15,1) circle (1.45pt);
+\fill[sage!32] (17,1) circle (1.45pt);
+\fill[sage!32] (19,1) circle (1.45pt);
+\fill[sage!32] (21,1) circle (1.45pt);
+\fill[sage!32] (23,1) circle (1.45pt);
+\fill[sage!32] (25,1) circle (1.45pt);
+\fill[sage!32] (27,1) circle (1.45pt);
+\node[anchor=east,text=sage] at (-.32,0) {4};
+\draw[sage!25,very thin] (-0.25,0)--(27.25,0);
+\fill[sage!32] (0,0) circle (1.45pt);
+\fill[sage!32] (2,0) circle (1.45pt);
+\fill[sage!32] (4,0) circle (1.45pt);
+\fill[sage!32] (6,0) circle (1.45pt);
+\fill[sage!32] (8,0) circle (1.45pt);
+\fill[sage!32] (10,0) circle (1.45pt);
+\fill[sage!32] (12,0) circle (1.45pt);
+\fill[sage!32] (14,0) circle (1.45pt);
+\fill[sage!32] (16,0) circle (1.45pt);
+\fill[sage!32] (18,0) circle (1.45pt);
+\fill[sage!32] (20,0) circle (1.45pt);
+\fill[sage!32] (22,0) circle (1.45pt);
+\fill[sage!32] (24,0) circle (1.45pt);
+\fill[sage!32] (26,0) circle (1.45pt);
+\node[text=sage,anchor=north] at (0,-.28) {0};
+\node[text=sage,anchor=north] at (4,-.28) {4};
+\node[text=sage,anchor=north] at (8,-.28) {8};
+\node[text=sage,anchor=north] at (12,-.28) {12};
+\node[text=sage,anchor=north] at (16,-.28) {16};
+\node[text=sage,anchor=north] at (20,-.28) {20};
+\node[text=sage,anchor=north] at (24,-.28) {24};
+\node[text=sage,anchor=north] at (27,-.28) {27};
+\draw[umber!62,line width=.55pt] (0,4)--(20,0);
+\draw[umber!62,line width=.55pt] (2,4)--(17,1);
+\draw[umber!62,line width=.55pt] (4,4)--(20,0);
+\draw[umber!62,line width=.55pt] (6,4)--(15,1);
+\draw[umber!62,line width=.55pt] (8,4)--(20,0);
+\draw[umber!62,line width=.55pt] (10,4)--(14,0);
+\draw[umber!62,line width=.55pt] (12,4)--(15,1);
+\draw[umber!62,line width=.55pt] (14,4)--(12,2);
+\draw[umber!62,line width=.55pt] (16,4)--(20,0);
+\draw[umber!62,line width=.55pt] (18,4)--(14,0);
+\draw[umber!62,line width=.55pt] (20,4)--(17,1);
+\draw[umber!62,line width=.55pt] (22,4)--(14,0);
+\draw[umber!62,line width=.55pt] (24,4)--(15,1);
+\draw[umber!62,line width=.55pt] (26,4)--(14,0);
+\filldraw[fill=ink,draw=paper,line width=.6pt] (17,1) circle (3.4pt);
+\filldraw[fill=ink,draw=paper,line width=.6pt] (14,0) circle (3.4pt);
+\filldraw[fill=ink,draw=paper,line width=.6pt] (18,2) circle (3.4pt);
+\filldraw[fill=ink,draw=paper,line width=.6pt] (15,1) circle (3.4pt);
+\filldraw[fill=ink,draw=paper,line width=.6pt] (12,2) circle (3.4pt);
+\filldraw[fill=ink,draw=paper,line width=.6pt] (13,3) circle (3.4pt);
+\filldraw[fill=ink,draw=paper,line width=.6pt] (20,0) circle (3.4pt);
+\filldraw[fill=umber,draw=paper,line width=.6pt] (0,4) circle (3.4pt);
+\filldraw[fill=umber,draw=paper,line width=.6pt] (2,4) circle (3.4pt);
+\filldraw[fill=umber,draw=paper,line width=.6pt] (4,4) circle (3.4pt);
+\filldraw[fill=umber,draw=paper,line width=.6pt] (6,4) circle (3.4pt);
+\filldraw[fill=umber,draw=paper,line width=.6pt] (8,4) circle (3.4pt);
+\filldraw[fill=umber,draw=paper,line width=.6pt] (10,4) circle (3.4pt);
+\filldraw[fill=umber,draw=paper,line width=.6pt] (12,4) circle (3.4pt);
+\filldraw[fill=umber,draw=paper,line width=.6pt] (14,4) circle (3.4pt);
+\filldraw[fill=umber,draw=paper,line width=.6pt] (16,4) circle (3.4pt);
+\filldraw[fill=umber,draw=paper,line width=.6pt] (18,4) circle (3.4pt);
+\filldraw[fill=umber,draw=paper,line width=.6pt] (20,4) circle (3.4pt);
+\filldraw[fill=umber,draw=paper,line width=.6pt] (22,4) circle (3.4pt);
+\filldraw[fill=umber,draw=paper,line width=.6pt] (24,4) circle (3.4pt);
+\filldraw[fill=umber,draw=paper,line width=.6pt] (26,4) circle (3.4pt);
+\end{tikzpicture}\end{center}
+The dark sites are $(3,17),(4,14),(2,18),(3,15),(2,12),(1,13),(4,20)$. Lines through pairs reach all fourteen red sites in column zero. For the lower bound \texttt{block.cpp} checks every possible target column on the $28$ by $28$ grid up to reflection. Of the 15 pairs of six points, at most one could fail to cover a new site. Prune as soon as the deficit exceeds one. The check applies to every narrower board by inclusion.
+\subpage{12\quad Checks and scope}{p13}
+\sub{Which inputs does each result use?}
+The blocking construction in §§7--10 uses elementary counting, the divisor bound and a supply of primes in a dyadic interval. The local-lemma argument of §6 uses only (1), (4) and the asymmetric Lovász local lemma. Under its aspect-ratio hypothesis and the per-column candidate assumption it needs only $m\le N^{1-c}$ for some fixed $c>0$.
+
+For the bounded-ratio extension result the inputs are the following companion drafts. The proof of Theorem 1 itself only needs the elementary version of §1, so it avoids [S, P].
+\begin{description}
+\item[{[Q]}] \emph{Prescribed line counts in an ordered sweep}, §§1--12, in \texttt{quotas/quotas.pdf}. The sweep is based on the compensated process of Prellberg, \href{https://arxiv.org/abs/2612.12629}{arXiv:2612.12629}.
+\item[{[R]}] \emph{Quadratic} strip estimates in \texttt{rectangle/quadratic/quadratic.pdf}. We use only the fixed ratio $343/100$.
+\item[{[C]}] The coefficient integral in \texttt{rectangle/quadratic/}\allowbreak\texttt{multiplicity.md}. The new use of the integral at the full size requires (2)--(3) above.
+\item[{[S, P]}] \emph{Short secants and large extensions} and \emph{Short directions on a curve}, in this directory. The latter supplies the short-secant bound on page 2 for the stronger criterion.
+\end{description}
+The script \texttt{full.py} calls the rational profile and integral checks and verifies the margins used here. It also checks both finite examples on page 12. Neither check verifies the probabilistic argument.
+
+\sub{What remains open in this argument}
+The two extension estimates differ by a factor of order $\log^2 N$. We have no exact cutoff for all seeds. The extension proof uses positive slack on unprescribed lines and in the ordered cost. The square question, whether $\lfloor\alpha n\rfloor-1$ points always fit for $n\ge6$ with $\alpha=1.57682339687\ldots$, remains open.
+\end{document}

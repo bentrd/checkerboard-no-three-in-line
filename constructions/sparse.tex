@@ -1,0 +1,163 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=22mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{blue}{HTML}{143147}
+\definecolor{sea}{HTML}{006656}
+\definecolor{fog}{HTML}{E8F4F0}
+\definecolor{slate}{HTML}{486174}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={Sparse marginals for the no-three-in-line problem}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}Discrete geometry\enspace / \enspace Checkerboard no-three-in-line}
+\fancyhead[R]{\small\sffamily\color{sea}RESEARCH DRAFT}
+\fancyfoot[L]{\small\sffamily\color{slate}Local obstructions\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{blue}\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\D}{D_{\rm mono}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\link}[2]{\href{#1}{#2}}
+\newcommand{\e}{\varepsilon}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\begin{document}
+\hd{Sparse marginals for no three in line}
+\lead{Question} Given small probabilities on sites of a square grid, when can we realize them exactly as the inclusion probabilities of a random set with no collinear triple? A necessary condition is that every line has total probability at most two. We prove that it is sufficient at a certain scale, even when some lines attain two.
+
+\boxit{\textbf{Theorem.} Fix $C\ge1$. There is $c(C)>0$ such that, for all sufficiently large $n$, the following holds on $G=\{0,\ldots,n-1\}^2$. Suppose
+\[
+  0\le x_v\le C/n,\quad \sum_{v\in L} x_v\le2\ \text{for every line }L,
+   \qquad \sum_{v\in G}x_v\le \frac{c(C)n}{1+\log n}.
+\]
+There is a law on sets $S\subseteq G$ with no collinear triple such that $\Pr(v\in S)=x_v$ for every $v$.}
+
+\sub{Application to the checkerboard problem}
+Let $D(n)$ be the largest size of such a set restricted to one checkerboard color, allowing the better color. Let $\alpha=1.5768233968\ldots$ be the middle root of $401z^3-1744z^2+2240z-768$. We are investigating
+\[
+                 D(n)\ \ge\ \fl{\alpha n}-1\qquad (n\ge6).
+\]
+The \link{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/followup/checkerboard/wide/finite-rate.md}{finite fractional construction of Alswek123} reports weights on one color satisfying the line constraints, bounded by $C/n$ per site with $C$ fixed, of total weight at least $\alpha n-O(1/n)$. Taking that result as input gives the following consequence.
+
+\lead{Corollary} For large $n$, every valid linear inequality with positive coefficients on at most $c(C)n^2/(C(1+\log n))$ sites holds for that fractional vector. Validity here means that the inequality holds for \emph{every} legal set on the chosen color, of any size. The coefficients can have either sign.
+
+Indeed, set entries outside the positive coefficients to zero. This can only increase the left side in the form $a\cdot x\le b$. Apply the theorem and take expectations. Thus adding even all such inequalities to the line constraints leaves the fractional objective above the proposed target. Scaling the original vector down to the target works too.
+
+\lead{Scope} The distributions for different restrictions may disagree. This leaves both a global construction and an unrestricted counterexample open. The theorem itself uses no input from a checkerboard computation.
+
+\smallskip
+{\small\color{slate}Research draft for independent review. Developed with OpenAI Codex. No priority claim.}
+\newpage
+\hd{1\quad Ordering the sites}
+Ignore zero entries and put $h_v=nx_v/C\le1$. Write $h(A)=\sum_{v\in A}h_v$. Assume $h(G)\le\kappa n^2/(1+\log n)$, so $c(C)=C\kappa$. Set
+\[
+ \eta=10^{-9}/C^3,\qquad \delta=10^{-6}\varepsilon/C .
+\]
+Choose $\varepsilon\in(0,1)$ sufficiently small depending on $C$, then $\kappa>0$ sufficiently small depending on both. All subsequent estimates are for large $n$.
+
+Call a line \emph{rich} if $h(L)\ge\varepsilon n$ and write $\mathcal H$ for this family.
+A primitive direction of height $j$ (maximum absolute component) has at most $1+n/j$ sites per line, so rich lines have $j\le2/\varepsilon$. There are at most $8j$ directions of height $j$. For each direction there are at most $h(G)/(\varepsilon n)$ rich lines. Thus $|\mathcal H|=o(n)$ and every rich line has $o(n)$ sites shared with other rich lines. Also
+\[
+   \sum_{\substack{L\in\mathcal H\\v\in L}}\ \sum_{w\in L}x_w
+   \ \le\ \sum_{1\le j\le 2/\varepsilon}8j(1+n/j)C/n
+   \ \le\ 32 C/\varepsilon .                                     \tag{1}
+\]
+
+For a current set $W$ and $v\in W$ put
+\[
+ Q_v(W)=\sum_{L\ni v,\ L\notin\mathcal H}
+          \ \sum_{\{u,w\}\subseteq (W\cap L)\setminus\{v\}}h_u h_w .
+\]
+Empty terms are omitted. Call $v$ good in $W$ if $Q_v(W)\le\eta n^2$. We claim that less than $\delta/10$ of the $h$-mass of every nonempty $W$ fails this test.
+
+\lead{Incidence estimate} For $M=h(W)$, with an absolute constant $K$,
+\[
+ \sum_{v\in W}h_vQ_v(W)\le
+ K\big((M^2+M)(1+\log n)+M\varepsilon^2 n^2\big)+o(1)M .          \tag{2}
+\]
+To see this sample each site of $W$ independently with probability $h_v$. The left side is the expected number of sampled triples on nonrich lines, each counted three times. For $m$ sampled points the Szemer\'edi--Trotter theorem bounds the number of lines with at least $r\ge2$ of them by $O(m^2/r^3+m/r)$. If no nonrich line has more than $2\varepsilon n$ sampled points, dyadically summing this bound times $(2r)^3$ gives $O(m^2(1+\log n)+m\varepsilon^2 n^2)$. Now $\mathbb E m^2\le M^2+M$. Even conditional on any one sampled site, a Chernoff bound and a union bound over at most $n^4$ relevant lines give probability $\exp(-\Omega_\varepsilon(n))$ for the exceptional case. Its triple count is at most $n^4m$. The error is $o(M)$ since for this event $F$,
+$\mathbb E[m{\bf1}_F]=\sum_{v\in W}h_v\Pr(F\mid v\text{ sampled})$.
+
+The claim follows since $\varepsilon^2=o(\eta\delta)$ as $\varepsilon\to0$ for fixed $C$, and $\kappa$ is chosen last.
+\newpage
+\hd{2\quad Keeping room on rich lines}
+Peel off groups of sites, starting with the entire positive support. Initially all rich lines are unprocessed. The following rules form an order by reading the groups \emph{backwards} after the peeling ends.
+
+\begin{enumerate}
+\item If some good site belongs to no unprocessed rich line, remove it as a singleton.
+\item Otherwise choose an unprocessed rich line $L$ on which good sites belonging to no other rich line account for at least $(1-\delta)h(L)$. Remove all these sites as one batch and mark $L$ processed.
+\end{enumerate}
+
+The second choice always exists when needed. Every unprocessed rich line is still intact. If rule 1 fails, their union contains all good sites and has mass at least $(1-\delta/10)h(W)$. On each unprocessed line shared sites have mass $o(n)$, hence less than $\delta h(L)/2$. If every line failed rule 2, the bad unshared sites on these lines would have total mass at least $(\delta/2)(1-\delta/10)h(W)$, contradicting (2).
+
+In forward order, each rich line $L$ has one batch $B_L$. Every site of $L$ outside the batch occurs as an earlier singleton. No batch site lies on a second rich line. For every site $v$ in a group, the set $W$ at removal contained the group and all its predecessors, so $Q_v(W)\le\eta n^2$. Moreover
+\[
+ s_L=\sum_{v\in L\setminus B_L}x_v\le\delta\sum_{v\in L}x_v\le 2\delta,\qquad
+ \sum_{L\in\mathcal H:\,v\in L}s_L\le 32\cdot10^{-6}.              \tag{3}
+\]
+
+\sub{Why we change the sampling probabilities}
+Fix arbitrary real scores $w_v$. We construct a law with expected score at least $\sum_v w_v x_v$. Since there are only finitely many legal sets, convex separation will then give a law with all the required marginals at once.
+
+Give each batch a private dummy item with mass $2-\sum_{v\in L}x_v$ and score zero. It can be drawn twice. The mass in the batch including the dummy is $2-s_L$. Let $b_L$ be a weighted median of its scores. Subtract $b_L$ from each batch score, including the dummy's. From each singleton score subtract the sum of $b_L$ over incident rich lines. Denote the adjusted scores by $a_v$.
+
+Put $q_v=\operatorname{sgn} a_v$ at nonzero adjusted scores. For ties in each batch choose $q_v\in[-1,1]$ to give $\sum x_v q_v=0$ there, including its dummy. This is possible by the median property. For singleton ties put $q_v=0$. Define
+\[
+                         y_v=x_v(1+q_v/4).
+\]
+The total batch weight in $y$, counting the dummy, is still $2-s_L$.
+
+\newpage
+\hd{3\quad Sampling in forward order}
+A site is blocked if it lies on a nonrich line through two previously chosen sites. A successful run finishes without aborting.
+
+\lead{Singleton} Skip the site if blocked or if any incident rich line already has a chosen point. Otherwise select it with probability $y_v$.
+
+\lead{Batch on $L$} At most one earlier point on $L$ has been selected. Abort the run if the sum of $x_v$ over blocked batch sites exceeds $1/100$. Otherwise draw two items if there is no earlier selection on $L$, and one if there is. Draw successively from the unblocked items, proportionally to $y$, removing a real item after a draw. The dummy remains available.
+
+Any two real batch sites determine $L$, so the second draw cannot create a new triple off $L$ with the first. On completion every rich line contains exactly two items counting dummies and there is no collinear triple of real sites. Every draw has normalizing denominator between
+\[
+       2-s_L-\tfrac54(1/100+C/n)>1.98
+              \quad\text{and}\quad 2 .
+\]
+Given any history, a real site is therefore selected with probability at most $4x_v$ during its group. For two distinct items within a batch, summing over the two possible orders gives the same product bound. Hence for every set $F$ of distinct real sites the probability all are selected, counting selections even in runs aborted later, is at most
+\[
+                              \prod_{v\in F}4x_v .                 \tag{4}
+\]
+This follows by conditioning one group at a time. We may include a specified dummy draw in (4), with a factor $4x_v$ for its dummy. Zero masses can be ignored.
+
+For each prospective site the probability that a pair of earlier selections blocks it is thus at most $16 C^2\eta$, by the bound on $Q_v(W)$. The probability of a prior selection on a singleton's incident rich lines is at most $4\sum_{L\ni v}s_L$ by (3), summing only over rich lines. For a batch, an earlier single on its line costs the second draw with probability at most $4s_L$.
+
+\sub{Controlling a whole batch}
+A small individual probability of blockage is insufficient by itself since there may be many batches. For each batch on $L$ form a graph on earlier sites. An edge joins two sites if their line is nonrich and meets the batch at a site. Each edge accounts for at most one blocked site. Its endpoints are off $L$. The graph satisfies
+\[
+       \sum_{\{u,w\}\ {\rm edge}}h_u h_w\le \eta n^3,\qquad
+       \Delta=O(n^{3/2}).                                        \tag{5}
+\]
+For the first bound sum $Q_v(W)$ over the batch. For the second, from any fixed vertex at most $n$ different directions can lead to batch sites. Directions of height at most $\sqrt n$ contribute at most $\sum_{j\le\sqrt n}8j(1+n/j)=O(n^{3/2})$ neighbors. Every other direction gives at most $1+\sqrt n$ neighbors.
+\newpage
+\hd{4\quad The moment bound and conclusion}
+On an aborted run count every selection made before stopping. A specified dummy draw refers to a particular position in a particular batch.
+
+Let $Z$ count the edges with both endpoints selected. A run that aborts at this batch has $Z>n/(100C)$, since each blocked site costs at most $C/n$ in $x$-mass. Take $m=\lceil 10\log n\rceil$. For the whole sample space $E$, or for $E$ the selection of one specified real site or one specified dummy draw at any stage, set $a(E)=1$ in the first case and $4x_v$ in the others. Then
+\[
+ \mathbb E[{\bf1}_E Z^m]\le a(E)
+ \left(16 C^2\eta n+(2m+1)\Delta\,4C/n+(2m+1)^2\right)^m.         \tag{6}
+\]
+Indeed expand the power over ordered lists of edges, allowing repetitions. Charge $4x_v$ the first time a vertex appears in the list, counting the distinguished site in $E$ as already charged. Bound each joint probability by (4). For an edge with two fresh endpoints the sum of new factors is at most $16 C^2\eta n$ by (5). For one fresh endpoint there are at most $(2m+1)\Delta$ choices and for none there are at most $(2m+1)^2$. Applying these bounds at every step proves (6).
+
+The parenthesis is less than $n/(200C)$ for large $n$. Markov's inequality and a union bound over the $o(n)$ batches show that the probability of abort is $o(1)$. The probability of abort \emph{and} the specified selection or draw is $o(x_v)$, uniformly, even for arbitrarily small positive $x_v$.
+
+\sub{Recovering exact marginals}
+Condition on completion. Each singleton has selection probability between $0.95y_v$ and $1.05y_v$ by the bounds on blockage, prior selection and abort. The same bounds hold for the expected number of copies of each batch item. Indeed each of the two draw positions is reached with that item available with probability at least $0.99$ before conditioning, for large $n$. The only losses are earlier abort, blockage, an earlier singleton on the line, or drawing the same real item first. When available, its probability is between $y_v/2$ and $y_v/1.98$. Summing the two positions and discarding the $o(x_v)$ lost to abort gives the stated bounds.
+
+Positive adjusted scores consequently have expected multiplicity at least $x_v$, and negative ones at most $x_v$. The expected adjusted score is at least $\sum_v a_vx_v$, including dummies. Restoring the medians adds exactly $2\sum_L b_L$ to both sides by the line quotas. Dummies have original score zero. Thus every score vector has expected score at least its value on $x$ under some law on legal sets. Separation from their convex hull is impossible. \hfill$\square$
+
+{\footnotesize \textcolor{slate}{Incidence input.} E.~Szemer\'edi and W.~T.~Trotter Jr., \emph{Extremal problems in discrete geometry}, Combinatorica 3 (1983), 381--392. The remaining probabilistic estimates are included above.}
+\end{document}

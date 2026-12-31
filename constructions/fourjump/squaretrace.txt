@@ -1,0 +1,3 @@
+seeds 3524 components 2573 orbits 50346
+labeled 201384 2164 representatives 604
+extensions 110868 90144 372 0 0 0 0 0

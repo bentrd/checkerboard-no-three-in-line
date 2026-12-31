@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="532" viewBox="0 0 1000 532" role="img" aria-labelledby="title description">
+  <title id="title">Two optimal placements on 25 × 25 boards</title>
+  <desc id="description">Each board has 38 points, with no three on any straight line. The left uses sites where x plus y is even and the right uses odd sites.</desc>
+  <defs>
+    <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse">
+      <rect width="34" height="34" fill="#34342f"/>
+      <path d="M0 0h17v17H0ZM17 17h17v17H17Z" fill="#4a4942"/>
+    </pattern>
+  </defs>
+  <rect width="1000" height="532" rx="12" fill="#252521"/>
+  <path d="M500 34V498" stroke="#514f48"/>
+  <g transform="translate(37.5 73)">
+    <text y="-23" fill="#f6f1e7" font-family="Source Serif 4, Georgia, serif" font-size="29">Even parity</text>
+    <text x="425" y="-24" text-anchor="end" fill="#b4d2b4" font-family="Public Sans, Arial, sans-serif" font-size="20">38 points</text>
+    <rect width="425" height="425" fill="url(#grid)" stroke="#67655d"/>
+    <g fill="#b4d2b4" stroke="#252521" stroke-width="1.25">
+      <circle cx="8.5" cy="144.5" r="6.95"/>
+      <circle cx="8.5" cy="110.5" r="6.95"/>
+      <circle cx="25.5" cy="297.5" r="6.95"/>
+      <circle cx="25.5" cy="229.5" r="6.95"/>
+      <circle cx="42.5" cy="246.5" r="6.95"/>
+      <circle cx="42.5" cy="42.5" r="6.95"/>
+      <circle cx="59.5" cy="365.5" r="6.95"/>
+      <circle cx="59.5" cy="331.5" r="6.95"/>
+      <circle cx="76.5" cy="212.5" r="6.95"/>
+      <circle cx="76.5" cy="110.5" r="6.95"/>
+      <circle cx="93.5" cy="127.5" r="6.95"/>
+      <circle cx="93.5" cy="25.5" r="6.95"/>
+      <circle cx="110.5" cy="416.5" r="6.95"/>
+      <circle cx="110.5" cy="348.5" r="6.95"/>
+      <circle cx="127.5" cy="365.5" r="6.95"/>
+      <circle cx="178.5" cy="76.5" r="6.95"/>
+      <circle cx="178.5" cy="8.5" r="6.95"/>
+      <circle cx="195.5" cy="25.5" r="6.95"/>
+      <circle cx="212.5" cy="280.5" r="6.95"/>
+      <circle cx="212.5" cy="144.5" r="6.95"/>
+      <circle cx="229.5" cy="399.5" r="6.95"/>
+      <circle cx="246.5" cy="416.5" r="6.95"/>
+      <circle cx="246.5" cy="348.5" r="6.95"/>
+      <circle cx="297.5" cy="59.5" r="6.95"/>
+      <circle cx="314.5" cy="76.5" r="6.95"/>
+      <circle cx="314.5" cy="8.5" r="6.95"/>
+      <circle cx="331.5" cy="399.5" r="6.95"/>
+      <circle cx="331.5" cy="297.5" r="6.95"/>
+      <circle cx="348.5" cy="314.5" r="6.95"/>
+      <circle cx="348.5" cy="212.5" r="6.95"/>
+      <circle cx="365.5" cy="93.5" r="6.95"/>
+      <circle cx="365.5" cy="59.5" r="6.95"/>
+      <circle cx="382.5" cy="382.5" r="6.95"/>
+      <circle cx="382.5" cy="178.5" r="6.95"/>
+      <circle cx="399.5" cy="195.5" r="6.95"/>
+      <circle cx="399.5" cy="127.5" r="6.95"/>
+      <circle cx="416.5" cy="314.5" r="6.95"/>
+      <circle cx="416.5" cy="280.5" r="6.95"/>
+    </g>
+  </g>
+  <g transform="translate(537.5 73)">
+    <text y="-23" fill="#f6f1e7" font-family="Source Serif 4, Georgia, serif" font-size="29">Odd parity</text>
+    <text x="425" y="-24" text-anchor="end" fill="#f1a37c" font-family="Public Sans, Arial, sans-serif" font-size="20">38 points</text>
+    <rect width="425" height="425" fill="url(#grid)" stroke="#67655d"/>
+    <g fill="#f1a37c" stroke="#252521" stroke-width="1.25">
+      <circle cx="8.5" cy="195.5" r="6.95"/>
+      <circle cx="8.5" cy="127.5" r="6.95"/>
+      <circle cx="25.5" cy="314.5" r="6.95"/>
+      <circle cx="25.5" cy="280.5" r="6.95"/>
+      <circle cx="42.5" cy="127.5" r="6.95"/>
+      <circle cx="42.5" cy="59.5" r="6.95"/>
+      <circle cx="59.5" cy="382.5" r="6.95"/>
+      <circle cx="76.5" cy="93.5" r="6.95"/>
+      <circle cx="76.5" cy="25.5" r="6.95"/>
+      <circle cx="93.5" cy="348.5" r="6.95"/>
+      <circle cx="110.5" cy="229.5" r="6.95"/>
+      <circle cx="110.5" cy="25.5" r="6.95"/>
+      <circle cx="127.5" cy="416.5" r="6.95"/>
+      <circle cx="127.5" cy="348.5" r="6.95"/>
+      <circle cx="144.5" cy="93.5" r="6.95"/>
+      <circle cx="161.5" cy="314.5" r="6.95"/>
+      <circle cx="195.5" cy="416.5" r="6.95"/>
+      <circle cx="195.5" cy="382.5" r="6.95"/>
+      <circle cx="212.5" cy="365.5" r="6.95"/>
+      <circle cx="212.5" cy="59.5" r="6.95"/>
+      <circle cx="229.5" cy="42.5" r="6.95"/>
+      <circle cx="229.5" cy="8.5" r="6.95"/>
+      <circle cx="263.5" cy="110.5" r="6.95"/>
+      <circle cx="280.5" cy="331.5" r="6.95"/>
+      <circle cx="297.5" cy="76.5" r="6.95"/>
+      <circle cx="297.5" cy="8.5" r="6.95"/>
+      <circle cx="314.5" cy="399.5" r="6.95"/>
+      <circle cx="314.5" cy="195.5" r="6.95"/>
+      <circle cx="331.5" cy="76.5" r="6.95"/>
+      <circle cx="348.5" cy="399.5" r="6.95"/>
+      <circle cx="348.5" cy="331.5" r="6.95"/>
+      <circle cx="365.5" cy="42.5" r="6.95"/>
+      <circle cx="382.5" cy="365.5" r="6.95"/>
+      <circle cx="382.5" cy="297.5" r="6.95"/>
+      <circle cx="399.5" cy="144.5" r="6.95"/>
+      <circle cx="399.5" cy="110.5" r="6.95"/>
+      <circle cx="416.5" cy="297.5" r="6.95"/>
+      <circle cx="416.5" cy="229.5" r="6.95"/>
+    </g>
+  </g>
+</svg>

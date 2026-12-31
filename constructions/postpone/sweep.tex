@@ -1,0 +1,160 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=22mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{blue}{HTML}{143147}
+\definecolor{sea}{HTML}{006656}
+\definecolor{fog}{HTML}{E8F4F0}
+\definecolor{slate}{HTML}{486174}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={An ordered sweep on one checkerboard color}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}Discrete geometry\enspace / \enspace Checkerboard no-three-in-line}
+\fancyhead[R]{\small\sffamily\color{sea}RESEARCH DRAFT}
+\fancyfoot[L]{\small\sffamily\color{slate}An ordered sweep\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{blue}\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\D}{D_{\rm mono}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\link}[2]{\href{#1}{#2}}
+\newcommand{\e}{\varepsilon}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\begin{document}
+\hd{An ordered sweep on one checkerboard color}
+
+How many sites of a single color can we select on an $n\times n$ checkerboard without ever selecting three on one straight line? Let $D(n,e)$ be the maximum on color $e=(x+y)\bmod 2$ for $0\le x,y<n$. We obtain a small improvement to the asymptotic lower bound.
+
+\boxit{\textbf{Proposed computer-assisted bound.} On the two inputs below, for each color $e$,
+\[
+ \liminf_{n\to\infty}\frac{D(n,e)}n\ \ge\
+ \frac{1374400022148920151847}{1197091999296000000000}
+ =1.1481156193151\ldots .
+\]
+Hence $D(n,e)\ge\lceil 1.148115n\rceil$ for all sufficiently large $n$. We have no explicit threshold.}
+
+\sub{What changed}
+The starting construction assigns each site a mass and a time. Moving some sites to the end can only reduce the number of earlier pairs that might block each site left in place. We exploit this by increasing mass in the postponed region, which lies near $(15/16,15/16)$ in the unit square.
+
+\begin{center}\includegraphics[width=.86\linewidth]{tiles.pdf}\end{center}
+{\small\color{slate}The same $120\times120$ window, in tile offsets from $(15/16,15/16)$. White tiles stay in place. Darker blue tiles are visited later. The orange scale gives the increase in density before multiplying by the common scale factor.}
+
+\sub{Inputs and limitations}
+We use \link{https://arxiv.org/abs/2612.12629}{Prellberg's ordered-sweep theorem} and \link{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/cd104994c78e1ee00438546f65556e89fe9f1cdb/followup/mono/angle160}{Alswek123's angular enclosure}. The gain over $1.148101801$ is about $13.818\cdot10^{-6}$. The proposed lower bound $\lfloor 1.5768233968\ldots n\rfloor-1$ remains open. Verification details are on page 5.
+\newpage
+\hd{1\quad The construction}
+\lead{Ordered sweep} In the form of Theorem 2 of Prellberg [1], assign the sites masses $m_p=O(1/n)$ and a total order. For some fixed $0<\e<1/4$ and all sufficiently large $n$, require
+\[
+  \sum_{p\in L}m_p\le 2-\e \quad\text{for every line }L,\qquad
+  R_p=\sum_{\substack{u\prec v\prec p\\u,v,p\text{ collinear}}}m_u m_v
+           \le (1-2\e)\log n .
+\]
+Then there is a legal set of size at least $\sum m_p-o(n)$. We apply the theorem to the positive sites, with all zero sites omitted or placed first.
+
+\sub{Starting data}
+Write $K=160$, $D=24$, $M=KD=3840$, $S=10^5$, and
+\[
+                  \gamma=\frac{73478515264}{51957118025}.
+\]
+Map sites to $p=((x+1/2)/n,(y+1/2)/n)$ and use only color $e$. In [2], the open squares of a $K\times K$ grid on the unit square have densities $\rho=h_{ij}/S$. The heights and nodal times are in \texttt{m160.dat}. The clock interpolates affinely on the two triangles of each square cut along its rising diagonal. Sites are visited in increasing clock order with fixed tie breaking and mass $\gamma\rho(p)/n$.
+
+\sub{Which sites move}
+Discard all sites on the finer $M\times M$ grid lines. Their total mass is $O_M(1)$. Each row $(i,j,b)$ after the header of \texttt{proof.dat} designates the open tile of side $1/M$ with lower left corner
+\[
+                 \left(\frac{150D+i}{M},\frac{150D+j}{M}\right)
+\]
+and its transpose if $i\ne j$. Postpone these tiles, process the groups in file order with arbitrary order inside each group, and add $b/S$ to their densities. Allow previously empty tiles. Use mass $\gamma$ times the new density divided by $n$.
+
+The $2{,}101$ groups cover $4{,}134$ disjoint tiles. Their added heights sum to $28815902$ counting transposes. Each contains $n^2/(2M^2)+O_M(n)$ centers of either color. The original heights sum to $4156569442$. Thus the total mass is $Cn+O_M(1)$ where
+\[
+ C=\frac{\gamma(D^2\cdot4156569442+28815902)}{2M^2 S}.
+\]
+All mass estimates use fixed meshes. The change to the order preserves the relative order and masses of sites left in place. Their earlier-pair loads can only decrease.
+\newpage
+\hd{2\quad Full lines and earlier pairs}
+\lead{Line loads} For ordinary primitive vector $(b,a)$ with $|a|\le b$, the shortest step on one color has major length $H=b$ if both entries are odd, and $H=2b$ otherwise. Symmetry covers exchanged coordinates. Measure chords in the major coordinate. The mass on a line is bounded by $\gamma$ times the density integral divided by $H$, plus $O_M(1/n)$ by counting samples on finitely many intervals.
+
+The largest old integral divided by $H$ is bounded by $5653451/4000000$. On lines hitting the box $[148,153]^2$ in $K$-cell units an upper bound is $1013989/800000$. The program \texttt{audit.py} checks both. For $1\le b\le7$ use $by=ax+c$. For $a\ne0$ the chord varies piecewise affinely with $c$, changing formula at integer corner intercepts. The interval hitting the box also has integer endpoints. For integer $c$ the pieces break on the $1/|a|$ mesh, so midpoint summation is exact. For $a=0$ use open-strip sums. For $b\ge8$ use $\max\rho/8$. The added density is at most one, supported inside the box. Hence the limiting line bound is
+\[
+ \gamma\max\left(\frac{5653451}{4000000},\frac{1013989}{800000}
+                  +\frac{5}{K}\right)<1.9988 .
+\]
+
+\sub{Angular integral}
+At a postponed pivot $p$ use the new density $w$ through the current group, zero on later groups, and the original density elsewhere. This includes the whole current group. Extend by zero off the square and put
+\[
+ F_p(v)=\int_{-1}^1 w(p+rv)\,dr,\quad
+ J(p)=\int_0^1\sum_{v\in\{(1,t),(1,-t),(t,1),(-t,1)\}} F_p(v)^2\,dt .
+\]
+The transfer in [2] gives $R_p\le 3\gamma^2 J(p)\log n/(2\pi^2)+O_M(1)$.
+
+Indeed in the first chart the primitive same-color steps are $(b+a,b-a)$ for coprime $0<a<b$. Their height is $H=b+a$. A line contributes at most half the square of $\gamma F_p/H+O_M(1/n)$. The squared chord has uniformly bounded variation in $t$, since for fixed $r$ the segment crosses a bounded number of tiles. For a function $g$ of bounded variation, summing $g(a/b)/b^2$ over these coprime pairs with $b\le n$ gives $(6/\pi^2)\log n\int_0^1g+O_g(1)$ by M\"obius inversion of the ordinary mesh sum. Substitution of
+$g(s)=F_p((1,(1-s)/(1+s)))^2/(1+s)^2$ gives half the chart integral by the Jacobian. The other charts follow by symmetry of directions. Axes, diagonals and summed interval-counting errors contribute $O_M(1)$.
+\newpage
+\hd{3\quad A bound for the whole pivot tile}
+For each of the $2{,}101$ groups, transposition symmetry reduces the work to one tile. Begin with its square. If its score exceeds $26950500000000000$, divide it into four children. The allowed refinement factors are $f=1,2,4,8$. Any unresolved score fails verification.
+
+\sub{Representing the chord}
+Reflect or exchange coordinates to use slope $s/N$ with $N=8192$. Write coordinates in units of $1/(Mf)$. For a pivot $(X,Y)$ and a rectangle corner $(x,y)$ put
+\[
+                        L=s(x-X)+N(Y-y).
+\]
+Intersecting the horizontal and vertical parameter intervals of a rectangle shows that $sMfS F_p$ is a signed sum of $(L)_+=\max(0,L)$. The integer height has positive sign at bottom right and top left, negative at the other two corners. Add contributions at common corners. Apply the formula separately to the original field and the signed corrections. Later tiles have a correction of minus the original height. These identities hold for $s>0$ since horizontal and vertical boundaries meet the chord in zero length.
+
+For $s=j+z$, $1\le j<N$, $0\le z\le1$, use the four pivot vertices and both bin endpoints. The argument $L$ interpolates exactly in the pivot and slope. For a positive coefficient use the eight endpoint positive parts and convexity. For a negative coefficient $c$, both $0$ and $cL$ are upper bounds for $c(L)_+$. Use $cL$ throughout when $L$ is positive at the square and bin centers and zero otherwise.
+
+\sub{Integrating the bound}
+At one pivot vertex divide the endpoint bounds by their respective $sMfS$ and round up in units of $10^{-6}$ to obtain $a,b$. In those units the vertex bound is
+\[
+ u(z)=\frac{(1-z)ja+z(j+1)b}{j+z}
+ =(1-z)a+zb+\frac{(b-a)z(1-z)}{j+z}.
+\]
+It follows that
+\[
+ \int_0^1 u(z)^2\,dz\le \frac{a^2+ab+b^2}{3}+\frac{(b-a)_+ b}{3j}.
+\]
+For $b>a$, the excess over the square of linear interpolation is at most $2b(b-a)z(1-z)/j$. For $b\le a$ the correction is nonpositive. Round both terms upward. For $0\le s\le1$ bound each original column by the largest height within vertical distance $1/N$ of the pivot square in unit coordinates. Add $120\max b_{\rm boost}/(MS)$ for all possible boosts along that chord and round up before squaring.
+\newpage
+\hd{4\quad What was verified}
+By convexity of the square the integral at each interior pivot is at most the corresponding weighted average of vertex bounds. Restore the vertex labels after each coordinate transformation. Sum over bins and charts at each vertex and take the largest value.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Refinement factor & Squares tested\\
+\midrule
+1 & 2,101\\
+2 & 5,556\\
+4 & 388\\
+8 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The maximum accepted score, attained in group 591, gives the first of the following bounds. The second is the upstream input for sites retaining their original places.
+\[
+ J_{\rm postponed}\le\frac{26950499892207848}{8192\cdot10^{12}},
+ \qquad J_{\rm original}\le\frac{26950559920549541}{8192\cdot10^{12}} .
+\]
+With $\e=10^{-11}$ both give $3\gamma^2J/(2\pi^2)\le1-3\e$, by rational arithmetic with a Machin-series lower bound on $\pi$. The fixed margins absorb the discrete errors for sufficiently large $n$. Theorem 2 of [1] now yields $D(n,e)\ge Cn-o(n)$. \hfill$\square$
+
+\sub{Reproduction and dependencies}
+The accompanying folder \texttt{postpone} contains the proof input, records, programs and replay instructions. A full C++ computation produced the new scores with signed overflow checks. A separate Python calculation with arbitrary-precision integers agreed on four groups, including the largest score and cases requiring subdivision.
+
+For the original construction we checked the hashes and arithmetic of all 32 records covering 13,151,928 triangle tests. We rely on [2] for the correctness of that geometric cover. We did not perform a full replay of those earlier tests.
+
+\sub{References}
+[1] T.~Prellberg, \link{https://arxiv.org/abs/2612.12629}{arXiv:2612.12629v1}, Theorem 2.
+
+[2] Alswek123, \link{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/cd104994c78e1ee00438546f65556e89fe9f1cdb/followup/mono/angle160}{A monochromatic all-direction sweep with coefficient 1.148101801}, \texttt{angle160}, revision \texttt{cd104994}, especially pages 2--9.
+
+\smallskip
+{\small\color{slate}Computer-assisted research draft for independent review. Developed with OpenAI Codex. No claim of priority.}
+\end{document}

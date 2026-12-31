@@ -1,0 +1,223 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=16pt]{geometry}
+\usepackage{fontspec,tikz,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\IfFileExists{fonts/Serif700.ttf}{
+\setmainfont{Serif400.ttf}[Path=fonts/,BoldFont=Serif700.ttf,ItalicFont=Italic400.ttf]
+\setsansfont{PS400.ttf}[Path=fonts/,BoldFont=PS700.ttf]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}}
+\definecolor{ink}{HTML}{302F2B}
+\definecolor{sage}{HTML}{405F51}
+\definecolor{fog}{HTML}{EBEFE8}
+\definecolor{umber}{HTML}{974D37}
+\definecolor{paper}{HTML}{FCFAF5}
+\pagecolor{paper}
+\hypersetup{colorlinks=true,urlcolor=sage,pdftitle={Maximal sets on rectangles and large extensions}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sage}Discrete geometry\enspace / \enspace Checkerboard no-three-in-line}
+\fancyhead[R]{\small\sffamily\color{umber}RESEARCH DRAFT}
+\fancyfoot[L]{\small\sffamily\color{sage}Maximal sets on rectangles\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sage}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{ink}\fontsize{21}{26}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sage}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{umber}#1.}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\e}{\varepsilon}
+\newcommand{\DM}{D_e(M,N)}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+\linespread{1.15}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\subpage}[2]{\newpage\pdfbookmark[0]{#1}{#2}\hd{#1}}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\begin{document}\color{ink}
+\pdfbookmark[0]{Maximal sets on rectangles}{p1}
+\hd{Maximal sets on rectangles}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathcal R}
+\newcommand{\board}{\{0,\dots,M-1\}\times\{0,\dots,N-1\}}
+\setlength{\parskip}{6pt}
+Take $M\le N$ and a board containing at least $\delta MN$ sites of the integer rectangle $\R=\board$, for fixed $\delta>0$. A set of sites is legal if no line in any direction contains three of its members. A maximal set is one to which no site of this board can be added.
+
+\boxit{\textbf{Theorem.} Fix $\e>0$. For all sufficiently large $M$, every maximal legal set has size at least
+\[
+                 M^{-\e}\min\big\{M,\ M^{3/4}(N/M)^{3/8}\big\}.
+\]
+In particular for $N\ge M^{5/3}$ its size is at least $M^{1-\e}$. The theorem applies to each checkerboard color and the entire grid.}
+
+\sub{How the exponent changes with the shape}
+\begin{center}
+\begin{tikzpicture}[x=11cm,y=10cm,font=\sffamily\small]
+\fill[fog] (0,.70)--(0,.75)--(.666667,1)--(1,1)--(1,.70)--cycle;
+\foreach \x/\lab in {0/1,.333333/{4/3},.666667/{5/3},1/2}{
+ \draw[ink!20] (\x,.70)--(\x,1.015);
+ \node[below] at (\x,.70) {$\lab$};}
+\foreach \y/\lab in {.75/{3/4},.875/{7/8},1/{1}}{
+ \draw[ink!25] (0,\y)--(1,\y);
+ \node[left] at (0,\y) {$\lab$};}
+\draw[thick,ink] (0,1.015)--(0,.70)--(1,.70);
+\draw[sage,very thick] (0,.75)--(.666667,1)--(1,1);
+\foreach \x/\y in {0/.75,.333333/.875,.666667/1,1/1}
+ \fill[umber] (\x,\y) circle(2.5pt);
+\node at (.5,.61) {$t$ for $N=M^t$};
+\node[sage,anchor=west] at (.51,.808) {guaranteed exponent};
+\end{tikzpicture}
+\end{center}
+The vertical coordinate is the exponent of $M$ before the arbitrarily small loss $\e$. The horizontal part is sharp at the level of powers, since every column holds at most two points.
+
+\sub{Extending a prescribed set}
+On the full grid or one color, every legal set of size at most the displayed bound extends to $(2-o(1))M$ points if $N/(M\log M)\to\infty$. A second argument gives the proposed $\lfloor\alpha M\rfloor-1$ target on one color from aspect ratio $2.15$ onward. This second statement uses the ordered sweep. The maximality bound and the first extension result use only the geometric argument below.
+
+\smallskip
+\small This note uses the notation and proofs of \emph{Short secants and large extensions}, referred to as [S]. All estimates are asymptotic. No priority claim is made.
+\normalsize
+\subpage{1\quad Measuring a direction on a rectangle}{p2}
+Write $a=N/M$. For a nonvertical line let $(b,c)$ be its primitive integer step, with $b>0$. Use the height
+\[
+           h=\max(b,|c|/a)\ge1.
+\]
+There are $O(aU^2)$ directions of height at most $U$ for $U\ge1$. There are at most $M/h$ points of the rectangle on a line besides a given point on it. If $S$ is legal of size $m\ge1$, write $E_U$ for the number of unordered nonvertical pairs of height at most $U$, and $W_a$ for the sum of $1/h$ over all nonvertical pairs in $S$.
+
+\boxit{\textbf{Pair estimate.} Uniformly in $1\le U\le 2M$ we have
+\[
+ E_U\le N^{o(1)}\left(maU+mN^{1/3}
+                +m^{3/2}\sqrt{\max(U,m^{1/3},N^{1/6})}\right). \tag{1}
+\]
+The term $maU$ accommodates pairs on conics, including graphs of quadratic polynomials with integral slopes between many of their points.}
+
+\sub{From pairs to occupied sites}
+Put $B=\max(m^{1/3},N^{1/6})$ and $T=\max(1,B/\sqrt a)$. At each point of $S$ every direction occurs at most once. Summing the direction bound dyadically, the contribution through height $T$ is $O(maT)$. Above $T$ sum $2E_U/U$ at $U=2T,4T,\ldots$ up to the first $U\ge M$, stopping immediately if $T\ge M$. The term $ma$ repeats only $O(\log N)$ times. The other terms decrease geometrically and their sum is
+\[
+ \ll N^{o(1)}(mN^{1/3}+m^{3/2}\sqrt B)/T
+ \ll N^{o(1)}m B^2/T .
+\]
+It follows that
+\[
+              W_a\le N^{o(1)}(ma+m^{4/3}\sqrt a+mN^{1/6}\sqrt a). \tag{2}
+\]
+Include vertical lines separately. The union of $S$ and its secants has at most $m+mN+MW_a$ sites. Suppose $m$ is at most the bound on page 1. For $N\le M^2$, divide (2) by $N$. The three terms before the subpower factor are at most $M^{-\e}$, $M^{-4\e/3}$ and $M^{-\e-1/12}a^{1/24}$ respectively. Thus the union has $o(MN)$ sites. For $N>M^2$ use $W_a\le m^2$ directly. No such $S$ can be maximal. It remains to prove (1).
+\subpage{2\quad Curves in the determinant argument}{p3}
+Fix a small $\eta>0$. Use the following common parameters at every stage of the descent through residue classes of [S, pp.\ 7--12], now with $n=N$.
+\[
+ u=N^\eta\max(U,m^{1/3},N^{1/6}),\quad
+ w(s)=s^{3/2}\sqrt{\min(s,u)} .
+\]
+Each translation and division of a residue class by its modulus preserves primitive directions, the two-per-column bound and the box of side $N$.
+
+\lead{Uniform curve bound} There is a fixed integer $l=l(\eta)\ge6$ such that a complex irreducible plane curve of degree $e$ meets a legal set in the box in at most
+\[
+ \begin{cases}
+ O_\eta(N^{1/3+\eta})&3\le e\le l,\\
+ O_\eta(e^2u)& l<e\le m^{1/3}.
+ \end{cases}                                                     \tag{3}
+\]
+Indeed use the arc argument on pp.\ 5--6 of [S], with monomials through degree $l$. For $3\le e\le l$ take $\lambda=1/3+\eta/2$. For fixed $e$ the degree ratio there tends to $1/e$ and for $e\ge9$ the same uniform estimate as in [S] works. For $e>l$ use $\lambda=\eta/2$ and all the monomials. The bound is $O_l(e^3N^\lambda\log N)$ in both cases. In the second case $e\le m^{1/3}$ absorbs the extra factor $e$ into $u$. The proof by graph arcs imposes no further condition on $e$.
+
+\lead{Removing points} On entering a set of size $s$, use the following deterministic rule. While the remainder has size $t\ge Ku$ and more than $\sqrt{tu}$ points on a complex irreducible curve of degree $2$ through $l$, remove all its points in one group. Break ties by any fixed rule. There are at most $2\sqrt{s/u}$ groups as in [S]. Here $K$ is a sufficiently large constant depending on $\eta$.
+
+If the final remainder has size $t\ge Ku$, the balanced sampling argument on pp.\ 7--10 of [S] applies unchanged with $d=\lfloor c_0\sqrt{t/u}\rfloor$ for sufficiently small $c_0>0$. Indeed $d\le m^{1/3}\le u$. In the rank proof the heavy components of degree at most $l$ contribute at most $a_0\sqrt{tu}$ points, where $a_0$ is their total degree or any larger bound. For the other heavy components (3) gives the same estimate per component as in [S, (4)], with $u$ in place of $n^{1/4+\eta}$.
+\subpage{3\quad A second charge at each residue class}{p4}
+For the remainder of size $t\ge Ku$, consider all children $C$, one for each residue class of size at least two modulo each prime power. In each child mark in advance the disjoint groups $D$ which the removal rule would produce on entering that child. We claim
+\[
+  \sum_C\left(w(|C|)+\sum_{D\text{ in }C}|D|^2\right)
+                    \ll_\eta w(t)\log N.                           \tag{4}
+\]
+The first term follows from [S, (10)]. The second pays at the parent for pairs that would be hard to count inside a child.
+
+\lead{Extra divisibility} Use the sample $R$ of $r=\binom{d+2}2\asymp_\eta t/u$ rows of the monomial matrix $X$ of [S]. For every prime $p$,
+\[
+ v_p(\det X_R)\gg_l
+ \sum_{j\ge1}\ \sum_{C\bmod p^j}\ \sum_{D\text{ in }C}
+                       |D\cap R|(|D\cap R|-1).                     \tag{5}
+\]
+In the recursive proof of [S, (8)], at a given block expand the polynomial columns after translation and division. Each surviving determinant term is the evaluation of monomials on the normalized block, times $p$ to the sum of their degrees and an integer coefficient.
+
+A nonzero such determinant admits a Laplace expansion by the disjoint row groups $D\cap R$ and all remaining rows, with at least one nonzero product of minors. For a group of $z$ rows the $z$ assigned monomials therefore have independent evaluations on its curve. The dimension through degree $k$ on a curve of degree $e\le l$ is at most $e(k+1)$, by subtracting multiples of its equation. The sum of the $z$ degrees is thus $\gg_l z(z-1)$, including small $z$ since only one constant monomial is available.
+
+This bounds the power of $p$ already extracted from the block. Discard the auxiliary Laplace expansion and recurse on the whole remaining monomial determinant, exactly as in [S]. Thus the lower bounds add even if the marked groups at different levels are unrelated. This proves (5).
+
+\lead{Averaging} By [S, (7)] each group contributes in expectation at least
+$(r/t)^2|D|^2/2-\sum_{i\ne j\in D}P_{ij}^2$, where $P$ is the sampling projection. The weighted deficits sum to at most $r\log N$ as each pair occurs at most once per prime power. Multiplying (5) by $\log p$ and summing gives a total at most $O_\eta(r^{3/2}\log N)$ by the determinant size. Hence the sum of $|D|^2$ is $O_\eta(t^2r^{-1/2}\log N)$, proving (4).
+\subpage{4\quad Finishing the pair estimate}{p5}
+Call a nonvertical pair short if $h\le U$. Use the following modification of the random procedure of [S, pp.\ 11--12].
+
+\lead{Pairs in the same removed group} At the root count these pairs separately. On a conic [S, p.\ 3] gives $N^{o(1)}aU$ possible partners per point since the ordinary height is at most $aU$. For degree at least three use (3). The root cost is at most
+\[
+             O_\eta\big(mN^{\eta}(aU+N^{1/3})\big).
+\]
+At every other node these pairs are handled at its parent using (4).
+
+\lead{Ordinary terminal pairs} At a node of size $s$, include short pairs with one endpoint in a removed group and the other still present immediately after its removal. An anchor $z$ outside the curve $F=0$ has at most $N^{o(1)}U$ partners there. Indeed the group has more than $l^2$ points for large $N$. Thus $F$ has an integer equation of polynomial height by the same minors argument as in [S]. The coordinate gcd divides $F(z)$. For each of its $N^{o(1)}$ possible values, only $O(U)$ columns are possible. The total is $O_\eta(N^{o(1)}sU\sqrt{s/u})$ when removals occur.
+
+Also include all short pairs left if fewer than $Ku$ points remain, and all remaining short pairs of horizontal distance at most $U$. These cost $O_K(\min(s^2,u^2)+\min(s^2,sU))$. Together the ordinary terminal pairs number at most $A_N w(s)$ for some $A_N=N^{o(1)}$. Assign each probability $1/(2A_Nw(s))$ of immediate return.
+
+\lead{Children} Put $L=C_\eta\log N$ with a sufficiently large constant. For each child $C$ allocate probability $w(|C|)/(Lw(s))$ of descending to it. Also allocate, for every short pair inside a marked group of that child, probability $1/(Lw(s))$ of choosing this child and returning that pair directly. The sum of both allocations is at most $1/2$ by (4). Unused probability means failure.
+
+Follow any permutation of the full prime powers of a pair's gcd as in [S]. A direct return replaces the last transition when both endpoints are removed together in a child. Every terminal prefix of length $j$ still has probability at least $1/(2A_Nw(m)L^j)$. When the gcd reaches one the horizontal distance is at most $U$. The permutation argument in [S] therefore bounds all pairs outside the root cost by $N^{o(1)}w(m)$. Letting $\eta$ decrease proves (1).
+\subpage{5\quad Filling almost all column slots}{p6}
+Let $S$ be a prescribed legal set of size $m$ at most the bound on page 1. Assume we use the whole rectangle or a fixed checkerboard color, with $S$ on that board. As $M$ tends to infinity suppose
+\[
+                        \frac{N}{M\log M}\longrightarrow\infty .
+\]
+Then there are at least $N^{(2-o(1))M}$ different legal extensions of $S$ of size $(2-o(1))M$. This is sharp in both leading coefficients.
+
+\sub{Sampling two sites per column}
+Independently in each column choose uniformly a pair of distinct allowed sites. Write $Y$ for the resulting $2M$ sites. Each site has probability $O(1/N)$ of being chosen. For sites in distinct columns, the events are independent.
+
+Delete every site of $Y$ in a column meeting $S$, costing at most $2m=o(M)$ sites. Also delete every site of $Y$ on a secant of $S$. The expected number of these is $o(M)$ by page 2. Thus we can retain $S$ without any vertical triple or any triple with two of its sites.
+
+\sub{Other triples}
+At any site the number of unordered pairs of other points collinear with it along nonvertical lines is at most
+\[
+                O(aM^2\log M)=O(MN\log M).
+\]
+Indeed on each dyadic height range $H\le h<2H$ there are $O(aH^2)$ directions with at most $M/H$ other sites per line. Each pair uses different columns. The expected number of pairs of $Y$ in such triples through points of $S$ is therefore $O(mM\log M/N)=o(M)$. Summing instead over all $MN$ pivot sites, the expected number of triples wholly inside $Y$ is $O(M^2\log M/N)=o(M)$. Delete one nonprescribed site for each remaining offending triple and add $S$.
+
+\sub{Counting the outcomes}
+With probability tending to one the total number deleted is $o(M)$, by Markov's inequality with a suitable deterministic cutoff. All initial samples are equally probable and number $N^{(2-o(1))M}$. Each final set determines the retained part of $Y$ after removing $S$. Its possible preimages number at most $(MN)^{o(M)}=N^{o(M)}$. This gives the count. Conversely there are only $O(N^2)$ choices per column, including zero and one site, proving sharpness.
+\subpage{6\quad The proposed target with anchors}{p7}
+Return to one checkerboard color. Put $\alpha=1.57682339687\ldots$, the middle root of $401x^3-1744x^2+2240x-768$. Use the same hypothesis on $S$ as on page 6, but now assume only $N\ge2.15 M$.
+
+\boxit{\textbf{With the sweep inputs.} For sufficiently large $M$, at least
+\[
+                            M^{0.23523 M}
+\]
+legal sets of exactly $\lfloor\alpha M\rfloor-1$ sites contain all of $S$. On the square the corresponding extensions of size exactly $\lceil1.148121M\rceil$ number at least $M^{0.108639 M}$, with the angular input of [S].}
+
+\lead{Finding space} Divide the long axis into disjoint consecutive intervals of length $L=\lceil 2.15M\rceil$, discarding the remainder. By page 2 the forbidden sites in $S$ or on its secants number $o(MN)$. The complete intervals cover at least half the board. One interval therefore contains only $o(M^2)$ forbidden sites. Translate the color as needed.
+
+\lead{Sweep} Apply the first row of the rectangle counting formula [Q] on this interval, without symmetry. It uses the orbit counting lemma with the trivial group. Choose its mass coefficient $z'>\alpha$ sufficiently close to $\alpha$. With high probability the sampled set has size $(z'+o(1))M$. The cost coefficient in that proof is at most $0.342191(z')^3$. The single and joint probabilities at distinct sites are $O(1/M)$ and $O(1/M^2)$ by the sweep estimates as on p.\ 14 of [S].
+
+Delete forbidden sites, at expected cost $o(M)$. For an anchor anywhere, even outside the interval, there are $O(M^2\log M)$ pairs of sites inside the interval aligned with it. Indeed their primitive height is $O(M)$ in ordinary coordinates and each line of height $j$ contributes $O((M/j)^2)$ pairs. The expected cost to break all such pairs is $O(m\log M)=o(M)$. These deletions cost $o(M)$ with high probability. Add $S$, then trim only nonprescribed sites.
+
+\lead{Exponent} The same preimage argument as on p.\ 14 of [S] gives an exponent per $M$ arbitrarily close from below to $\alpha-0.342191\alpha^3>0.23523$. The square assertion follows directly from [S].
+
+\small
+[Q] \emph{Counting legal placements on rectangles}, in \texttt{rectangle/quadratic/multiplicity.md}. It uses the quadratic strips and the orbit counting lemma, independently of the angular enclosure.
+\normalsize
+\subpage{7\quad Keeping a sample of a larger pattern}{p8}
+The condition on the number of prescribed sites is less restrictive when we may choose them from a larger pattern.
+
+\boxit{\textbf{Sampling theorem.} On either color let $P$ be any legal pattern with $|P|\ge \kappa M$, $\kappa>0$ fixed. Fix $0<\e<1/2$. Choose uniformly a subset $A$ of $P$ of size
+\[
+  k=\left\lfloor M^{-\e}\min\big\{M,\ M^{5/6}(N/M)^{1/4}\big\}\right\rfloor.
+\]
+With probability tending to one, $A$ can be kept in the extensions of pages 6 and 7 whenever their respective board assumptions hold, with the same counts. In particular on either color of a square we may keep $\lfloor M^{5/6-\e}\rfloor$ points in a set of size $\lceil1.148121 M\rceil$, under the inputs of [S].}
+
+\lead{Proof} We have $|P|\le2M$. For $N\le M^2$, (2) gives
+\[
+ W_a(P)\le M^{o(1)}\big(Ma+M^{4/3}\sqrt a\big),
+\]
+since $N^{1/6}\le M^{1/3}$. Sampling multiplies the expected sum by $k(k-1)/(|P|(|P|-1))=O_\kappa(k^2/M^2)$. Consequently
+\[
+ \frac{\E W_a(A)}N
+ \le M^{o(1)}\left(\frac{k^2}{M^2}
+                   +\frac{k^2}{M^{5/3}\sqrt a}\right)=o(1).
+\]
+For $N>M^2$ use $W_a(A)\le k^2=o(N)$. Thus with high probability the total area blocked by $A$ and its secants is $o(MN)$ by Markov's inequality and the vertical bound $kN$. This area estimate and $k\log M=o(M)$ are all the deletion arguments use. On the square use the proof on p.\ 14 of [S] with this same bound on blocked area.
+
+\sub{A second route to the pair bound}
+The companion note \emph{Short directions on a curve} gives an optional sharpening. In (1) drop $mN^{1/3}$ and $N^{1/6}$. Use $u=N^\eta\max(U,m^{1/3})$ and its projection lemma for the root groups. Each smooth anchor on a fixed-degree curve of degree at least three has $O_\eta(N^\eta aU)$ possible partners on that curve. Singular anchors cost $O_l(1)$ times the group size in total. The first case of (3) is then unnecessary, and the proof is otherwise unchanged. The main theorem does not require this sharpening.
+\end{document}

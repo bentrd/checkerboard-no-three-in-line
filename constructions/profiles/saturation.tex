@@ -1,0 +1,215 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=16pt]{geometry}
+\usepackage{fontspec,tikz,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\IfFileExists{fonts/Serif700.ttf}{
+\setmainfont{Serif400.ttf}[Path=fonts/,BoldFont=Serif700.ttf,ItalicFont=Italic400.ttf]
+\setsansfont{PS400.ttf}[Path=fonts/,BoldFont=PS700.ttf]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}}
+\definecolor{ink}{HTML}{302F2B}
+\definecolor{sage}{HTML}{405F51}
+\definecolor{fog}{HTML}{EBEFE8}
+\definecolor{umber}{HTML}{974D37}
+\definecolor{paper}{HTML}{FCFAF5}
+\pagecolor{paper}
+\hypersetup{colorlinks=true,urlcolor=sage,pdftitle={Saturating prescribed lines near the optimum}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sage}Discrete geometry\enspace / \enspace Checkerboard no-three-in-line}
+\fancyhead[R]{\small\sffamily\color{umber}RESEARCH DRAFT}
+\fancyfoot[L]{\small\sffamily\color{sage}Partial directions\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sage}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{ink}\fontsize{21}{26}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sage}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{umber}#1.}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\e}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}\colorlet{slate}{sage}\colorlet{sea}{sage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\link}[2]{\href{#1}{#2}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\pres}{\mathcal P}
+\begin{document}\color{ink}
+\pdfbookmark[0]{Saturating prescribed lines near the optimum}{p0}
+\hd{Saturating prescribed lines near the optimum}
+
+Fix either checkerboard color on $\{0,\ldots,n-1\}^2$. The four basic directions are the horizontal, vertical and both diagonal directions of slope $\pm1$. The height $h$ of a line is the maximum absolute coordinate of its primitive integer step. Write $\alpha=1.5768233968\ldots$ for the middle root of
+\[
+                   401t^3-1744t^2+2240t-768=0 .
+\]
+This note concerns a relaxation allowing some collinear triples. The geometric inputs are the bounded optimal density and the angular enclosure of Alswek123 [1,2]. The probabilistic input is the companion quota criterion [3].
+
+\sub{Which lines are prescribed?}
+Use the density in [1], setting each triangle contribution to zero on its boundary. For a site $i$ let $f(i)$ be this density at the cell center scaled to the unit square. Assign mass $x_i=2f(i)/n$ on the chosen color and zero elsewhere. Call a basic line \emph{heavy} if its $x$-mass is at least $2-n^{-1/2}$.
+
+\boxit{\textbf{Theorem.} There are deterministic exceptions consisting of $o(n)$ basic lines. Independently designate any of the other heavy lines with probabilities in $[0,1-\rho]$, where $0<\rho<1$ is fixed. With probability tending to one there is a placement $S$ on the chosen color satisfying all of the following.
+\begin{itemize}
+\item $|S|\ge (\alpha-o(1))n$.
+\item Every designated line has exactly two selected sites.
+\item Every line of height at most $n^{1/5}$ has at most two selected sites. Every other line has at most three.
+\end{itemize}
+On the same event there is also a distribution meeting the two line requirements almost surely, with site probabilities $(1+o(1))x_i$ uniformly.}
+
+This gives exact control on named lines of all four families simultaneously. In [2] the same size and height restrictions were obtained without these prescriptions, together with additional restrictions on triples. The designation probabilities can also tend to one sufficiently slowly by a diagonal choice of $\rho$.
+
+The exceptions are unnecessary if $n^{1/5}$ is replaced by any $n^{o(1)}$ height threshold. In this case only [1] and [3] are needed.
+
+{\small\color{slate}Research draft for independent review. Developed with OpenAI Codex. The all-direction lower bound conjecture remains open.}
+\newpage
+\pdfbookmark[0]{1   Full and reduced line capacities}{p26}
+\hd{1\quad Full and reduced line capacities}
+
+We first extend [3], Sections 1--13. Here a tested line has capacity two and an untested line has capacity three. We use no dummies.
+
+\boxit{\textbf{Quota extension.} Fix $C\ge1$ and $0<\epsilon<1/10$. Each supported site has a positive mass at most $C/n$. Designated lines are tested and have mass two. Each has a final batch of mass at least $\epsilon$, with the batches disjoint. The remaining sites form singleton groups. Order the groups with each batch later than every other supported site on its line. Assume
+\begin{itemize}
+\item all lines of height at most $(\log n)^4$ are tested,
+\item each undesignated line has mass at most $2-\epsilon$,
+\item the ordered earlier-pair sum at each site, using only tested lines, is at most $(1-\epsilon)\log n$.
+\end{itemize}
+For sufficiently large $n$, there is a law with the given site marginals exactly, meeting the quotas and respecting every capacity.}
+
+\sub{Changes to the sweep}
+Use the proof of [3] with the following changes. Simply deleting quadruples at the end could disturb the quotas. We use the notation of [3] in Sections 1--3 here, including its tilted masses $y_i$, stopping parameters $\eta,b,e$ and indicators $X_i$.
+
+Untested lines are all long for large $n$. On an untested line begin full compensation only after two selections. Thus the coefficient $a_{vi}$ in the weight update is one when that line contains two previous selections and zero before then. The monitor indicator $A_{vi}$ is one on such a line when there have been at least two selections. At the third selection every future site on the line has zero weight. The selected prefix respects both types of capacity.
+
+A group cannot put two selections on any untested line since simultaneous selections occur only on a designated line. On an untested line the factor $F_L$ stays one through the second success. Thereafter each failure decreases its reciprocal by $p_i/F_L(i)$ as in [3]. Consequently the long-line bound in [3, (2)] still holds. Keep all line budgets, including those for untested lines, freezing at the new capacity. The estimate [3, (7)] remains valid for every line.
+\newpage
+\pdfbookmark[0]{2   Checking the stopping estimates}{p46}
+\hd{2\quad Checking the stopping estimates}
+
+\sub{Costs using one witness}
+
+Keep $D(u,L)$ as in [3, (5)], using even a single earlier selection as a witness on a long line. It still dominates the updates, so the deterministic bounds and normalizer argument in [3, Sections 5--6] hold. No changes are needed for designated lines. The mixed product estimate [3, (8)] uses the bounded coefficients, common costs $Q_{vw}$ and the line budgets, all with the actual updated $A_{vi}$. In particular two active updates from the same trial are still charged to the common cost or their joining line.
+
+In bounding the tails of $D$, $Q$ and the integrated variation $V_L$, a nonzero long-line indicator still implies the existence of an earlier witness. All the upper bounds by witness sums in [3, Sections 8--10] therefore hold with the same deterministic counting estimates. The same applies to the terminal estimate of [3, Section 12] controlling trials on an excluded line. The proof of the normalizer concentration still uses at most two selections per group.
+
+\sub{Where two witnesses are needed}
+
+The individual cost $I_v$ needs a sharper estimate. Put
+\[
+                  J=(\log n)^4,\qquad H=(\log n)^{12}.
+\]
+Through height $H$ one witness suffices for the bound of [3, Section 11]. In fact the sum there over earlier witnesses has bounded contributions per group and total conditional means $O(\log\log n)$, using [3, (7)] on every line.
+
+Above $H$, dominate the cost by a sum of the following terms. All sites listed in a term lie with $v$ on its indicated line.
+\begin{align*}
+ X_j p_i&\qquad (j\prec i\prec v,\ \text{tested}),\\
+ X_j X_l p_i&\qquad (j\prec l\prec i\prec v,\ \text{untested}).
+\end{align*}
+If the cost monitor fails outside the preceding tails, this sum is at least $(1-7\eta)\log n$ for large $n$. Terms containing a witness from the exceptional group cost $O(1/H+e)$ by [3, (7)]. Indeed the at most two exceptional selections determine at most two lines through $v$. Each has at most three selections in all and hence a bounded number of witness choices.
+
+\sub{Separating terms}
+
+Choose $k=\lceil K_1\log n\rceil$ terms successively as in [3, Section 12], excluding any term with an endpoint on a line of height at most $J$ through any previous endpoint. All such excluded lines are tested, and there are $O(kJ^2)$ of them.
+\newpage
+\pdfbookmark[0]{3   Completing the quota extension}{p74}
+\hd{3\quad Completing the quota extension}
+
+On any excluded line there are at most two selected witnesses. Each one determines its line through $v$, with at most three possibilities for another witness on that line. By [3, (7)] the total weight lost for these witnesses is $O(1/H+e)$ per excluded line.
+
+For trials on an excluded line $L$ through $v$ the height precludes any loss. For $L$ not through $v$ the lost weight is at most
+\[
+                         3\sum_{i\in L,\ i\prec v}p_i A_{vi}.
+\]
+The bound uses at most three possible witness pairs. The sum without the factor three is at most $b$ outside the terminal tail of [3, Section 12]. Thus the loss over all excluded lines is $O(kJ^2(1/H+e+b))=o(1)$.
+
+\sub{The mixed moment bound}
+
+Each of the $k$ choices retains at least $(1-8\eta)\log n$ weight. All endpoints within a term are distinct and have joining heights above $H$. Endpoints in distinct terms have joining heights above $J$ by construction.
+
+Let $F$ sum the products of the $k$ term weights over this deterministic list of separated tuples, omitting exceptional witnesses. The exceptional group may still provide trial factors $p_i$. Apply [3, (8)] to at most $3k$ factors. The extra deterministic mass in the new terms is bounded by
+\[
+ \sum_{\substack{L\ni v\\ h(L)>H}}
+          \left(\sum_{i\in L}y_i\right)^3
+           = O\left(\sum_{h>H}h\cdot h^{-3}\right)=O(1/H).
+\]
+Thus, writing $R_v^{\rm test}$ for the tested earlier-pair sum,
+\[
+ \E F\le (1+o(1))\big(R_v^{\rm test}(y)+O(1/H)\big)^k
+       \le (1+o(1))\big((1-9\eta)\log n\big)^k .
+\]
+The last step uses the tilt margin $1-10\eta$ of [3, Section 2]. The mixed product error is uniform because $k e^2+k^2(b+1/J+e)=o(1)$.
+
+The lower bound $F\ge((1-8\eta)\log n)^k$ on failure now gives the required inverse polynomial probability with arbitrarily high power by taking $K_1$ sufficiently large. This is uniform even under one exceptional draw. The completion, conditioning and linear separation of [3, Section 13] only require these tails and the deterministic feasibility of completed draws. They yield the stated quota extension. \hfill$\square$
+\newpage
+\pdfbookmark[0]{4   The near-optimal input}{p104}
+\hd{4\quad The near-optimal input}
+
+Return to the masses $x_i$ on the prescribed color. Below, $x(L)$ denotes their sum along $L$. From [1] we use
+\[
+  x_i\le C/n,\quad \sum_i x_i=\alpha n+O(1),\quad x(L)\le2+O(1/n),
+\]
+and a fixed positive margin below two on every nonbasic line. These are uniform estimates. Indeed the height function $f$ is a fixed sum of nonnegative affine densities on open triangles. The lattice sums on intervals have bounded endpoint errors by bounded variation. With each summand zero on its boundary the line integrals satisfy the stated upper bounds even at exceptional offsets, by lower semicontinuity. In a family of rows or columns a positive proportion of the lines are heavy, since the axial projection density equals two on fixed outer intervals. The finitely many offsets of parallel triangle edges can be omitted from this observation.
+
+\sub{The height range}
+
+Take as tested all lines of height at most $n^{1/5}$. Use the fixed reverse removal rounds of [2] as ordered blocks. For every supported pivot, including its whole block and all previous blocks, we use the bound of [2]
+\[
+        R_v^{\rm test}(x)\le (4.9995/5)\log n+O(1).                    \tag{1}
+\]
+Here the sum includes products for distinct earlier sites on a tested line through $v$. Indeed the four-chart integral of [2] uses the entire region present before the removal round, so includes ties. The parity-weighted count in [2] gives the coefficient for a logarithmic height interval, here of length $(\log n)/5$. We use the density without the common contraction $1-\delta$ in [2], so the chord bound enters unchanged. All polygons and rounds are fixed. In particular (1) leaves fixed positive slack.
+
+For the alternate assertion with any $n^{o(1)}$ cutoff take one block containing every site. Increase the cutoff to at least $(\log n)^4$ if needed. The pair sum has upper bound $O(1+\sum_{h\le n^{o(1)}}h/h^2)=o(\log n)$ since each line of height $h$ has mass $O(1/h)$. This requires no angular calculation.
+
+\sub{How we obtain slack on the other lines}
+
+We will shrink the masses of sites lying on \emph{no} designated line. To make this work we need positive mass in two kinds of reserves. Each undesignated basic line of high mass needs a positive share available for shrinking. Each designated line needs a share in its last supported block free of other designated lines. The latter share will supply both a small mass correction and a final batch.
+\newpage
+\pdfbookmark[0]{5   Finding the reserves}{p127}
+\hd{5\quad Finding the reserves}
+
+Fix a small $\lambda>0$. For the construction using (1) subdivide the square by the finitely many edges of the triangles of [1] and the closed squares of the removal calculation of [2]. Include the boundary of the board region. Equivalently form the arrangement of their supporting lines. In each basic family, exclude from designation all lines within distance $\lambda$ of any arrangement vertex, measuring in the unit square. There are $O(\lambda n)+O(1)$ exceptions.
+
+\sub{A uniform last segment}
+
+For every remaining heavy line $L$ the last block meeting its positive sites has mass at least a constant $\beta_\lambda>0$ on $L$, for all large $n$. To see this, between consecutive critical offsets through arrangement vertices the line traverses a fixed sequence of regions. Inside a region, the density is either zero or affine and strictly positive, and the block is fixed. Each positive segment has positive integral uniformly on the compact subinterval at distance at least $\lambda$ from the critical offsets, by continuity. There are only finitely many such segments and intervals.
+
+A positive site on a crossed edge does not create an isolated later block. Its positive triangle contribution is interior to that triangle, so the neighboring segments are positive. At a square edge the site was assigned to the first removal round containing it [2]. Since the crossing is transverse and avoids all vertices, the adjacent segment inside a square of that round has the same assignment. In particular a positive segment of the last block exists. Lattice summation on the segment proves the claim. In the single-block case take no exceptions and $\beta_\lambda=1$ by heaviness.
+
+\sub{Independent designations}
+
+Fix a basic line $L$. For sites on $L$ the events of lying on no \emph{other} designated line are independent, since no other line can intersect $L$ twice. Each event has probability at least $\rho^3$. Thus, except with probability exponentially small in $n$, simultaneously
+\begin{itemize}
+\item each basic $L$ with $x(L)\ge1$ has mass at least $\rho^3/2$ avoiding all other designated lines,
+\item each designated $L$ has mass at least $\rho^3\beta_\lambda/2$ in its last block avoiding all other designated lines.
+\end{itemize}
+This follows by Hoeffding's inequality for summands of size $O(1/n)$ and a union bound over $O(n)$ lines, with $\rho,\lambda$ fixed. The first property includes the exceptional lines.
+
+For each designated $L$ take as $B_L$ all the indicated sites in the second property. These batches are disjoint and each meets only its own designated line.
+\newpage
+\pdfbookmark[0]{6   Adjusting the masses}{p149}
+\hd{6\quad Adjusting the masses}
+
+Fix an outcome with both reserve properties. For fixed $0<\delta<1/4$ multiply the masses of all sites on no designated line by $1-\delta$. This leaves the designated totals unchanged. Every undesignated basic line of initial mass at least one loses at least $\delta\rho^3/2$. Lighter lines and nonbasic lines already had fixed slack.
+
+On each designated $L$ multiply the masses in $B_L$ by
+\[
+                    1+\frac{2-x(L)}{\sum_{i\in B_L}x_i}.
+\]
+This gives exactly two on $L$ and has no effect on any other designated sum. The multiplier is $1+O_{\lambda,\rho}(n^{-1/2})$ by heaviness and the upper bound on $x(L)$. Thus the other lines retain fixed slack for sufficiently large $n$. All final masses $z_i$ satisfy
+\[
+       (1-\delta)x_i\le z_i\le (1+O_{\lambda,\rho}(n^{-1/2}))x_i
+\]
+for sufficiently large $n$. The risk bound (1) or its single-block variant retains fixed slack by positivity.
+
+Within each block put singleton sites first and its batches last, in arbitrary order. A designated line has no site in a later block, and no other batch intersects it. Thus the quota extension applies with a sufficiently small fixed $\epsilon$. It gives a law with marginals $z_i$ and the required line properties, of expected size at least $(1-\delta)\alpha n-O(1)$. Choose a realization of at least this size.
+
+Finally let $\delta$ and $\lambda$ decrease to zero sufficiently slowly, by thresholds for successive fixed values. Require all estimates at each threshold uniformly in the designation probabilities, with failure probability tending to zero. This proves the theorem, including its uniform marginal assertion. \hfill$\square$
+
+\sub{Inputs for review}
+
+The following uses the public drafts at revision \texttt{cd104994} without replaying the geometric calculations. The links give the numerical inputs and instructions.
+
+{\small
+[1] Alswek123, \link{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/cd104994c78e1ee00438546f65556e89fe9f1cdb/followup/checkerboard/wide/solid.md}{\emph{A bounded optimal density in every lattice direction}}.
+
+[2] Alswek123, \link{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/cd104994c78e1ee00438546f65556e89fe9f1cdb/followup/mono/local/heights.md}{\emph{A fifth of the logarithmic height range and arbitrary lists of lines}}, full-angle enclosure and lattice transfer. See also the \link{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/cd104994c78e1ee00438546f65556e89fe9f1cdb/followup/mono/directions.md}{parity and height summation}.
+
+[3] \emph{Prescribed line counts in an ordered sweep}, companion draft, Sections 1--14. The probability proof is a mathematical dependency.}
+\end{document}

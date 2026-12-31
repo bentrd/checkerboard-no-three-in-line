@@ -1,0 +1,589 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=16pt]{geometry}
+\usepackage{fontspec,tikz,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\IfFileExists{fonts/Serif700.ttf}{
+\setmainfont{Serif400.ttf}[Path=fonts/,BoldFont=Serif700.ttf,ItalicFont=Italic400.ttf]
+\setsansfont{PS400.ttf}[Path=fonts/,BoldFont=PS700.ttf]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}}
+\definecolor{ink}{HTML}{302F2B}
+\definecolor{sage}{HTML}{405F51}
+\definecolor{fog}{HTML}{EBEFE8}
+\definecolor{umber}{HTML}{974D37}
+\definecolor{paper}{HTML}{FCFAF5}
+\pagecolor{paper}
+\hypersetup{colorlinks=true,urlcolor=sage,pdftitle={Full columns on a rectangular checkerboard}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sage}Discrete geometry\enspace / \enspace Checkerboard no-three-in-line}
+\fancyhead[R]{\small\sffamily\color{umber}RESEARCH DRAFT}
+\fancyfoot[L]{\small\sffamily\color{sage}Full columns\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sage}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{ink}\fontsize{21}{26}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sage}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{umber}#1.}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\e}{\varepsilon}
+\newcommand{\DM}{D_e(M,N)}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\rr}{\rho}
+\newcommand{\bb}{\lambda}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\pstart}[2]{\newpage\pdfbookmark[0]{#1}{#2}\hd{#1}}
+\begin{document}\color{ink}
+\pdfbookmark[0]{Full columns on a rectangular checkerboard}{intro}
+\hd{Full columns on a rectangular checkerboard}
+{\color{sage}\sffamily A proposed exact threshold for fractional no-three-in-line}
+
+Use one prescribed color $i+j\equiv e\pmod2$ of the lattice rectangle
+$0\le i<M$, $0\le j<N$. Put a real weight in $[0,1]$ at each available site.
+Every straight line has capacity two. Write $F_e(M)$ for the first length
+$N\ge M$ allowing total weight $2M$, so every column is full.
+\[
+ \rr=\frac{3+\sqrt{33}}6,\qquad n=\lceil \rr M\rceil,\qquad
+ T=3n(n-M)-2M^2.
+\]
+\boxit{\textbf{Theorem for review.} For all sufficiently large $M$, on either color,
+\[
+ F_e(M)=n+
+ \begin{cases}
+  1 & T\in\{1,3,9\}\ \text{or}\ (T=4\ \text{and }M\text{ is odd}),\\
+  0 & \text{otherwise}.
+ \end{cases}
+\]
+The same threshold holds with only the four axial and diagonal directions constrained.
+On the positive side we can use weights $O(1/M)$ at each site, with a fixed margin below capacity on every other line.}
+
+\sub{What this tells us about actual points}
+The lower obstruction on the required length applies unchanged to sets of
+points. For instance, $94\times137$ cannot hold 188 points.
+The same obstruction occurs infinitely often. The construction proving
+sufficiency uses divisible mass. Whether the indicated length suffices
+for an actual set of $2M$ points remains a separate problem.
+
+\sub{Scope and evidence}
+The asymptotic proof gives no explicit starting width. Independent
+rational checks determine both thresholds for the all-direction fractional
+problem through $M=188$. From 2 to 188 the displayed formula fits each
+color except the odd color at $M=13$, where 19 rows suffice.
+These finite results leave a possible gap before the asymptotic range.
+For all $M\ge2$ the formula gives a necessary length for actual
+points, including the case $(13,1)$ by the companion exhaustive search
+at width 13. The last page gives an effective fractional upper bound.
+
+{\small\color{sage}Research draft developed with OpenAI Codex. The proof and exact computations are supplied for independent review. No priority claim.}
+\pstart{The moment obstruction}{gap}
+For the basic lines use the integer coordinates
+\[
+ X=2i+1-M,\quad Y=2j+1-N,\quad U=X+Y,\quad V=X-Y .
+\]
+In the main proof divide all weights and capacities by two. Each of the
+four families has total $M$ and capacity one per level. Each $X$ level
+must carry one. For each parity $d$ of $j$, the $Y$ levels with that parity
+must have total $m_d$, the number of columns with $i\equiv d+e\pmod 2$.
+
+For any shifts $a,b$ the basic identity is
+\[
+ 2(X-a)^2+2(Y-b)^2=(U-a-b)^2+(V-a+b)^2 .
+\]
+Maximize the left side in the margins separately and minimize the right.
+Call the difference $G$. Then $G\ge0$ is necessary. For $Y$ take the
+$m_d$ most distant levels from $b$ in each class. For each diagonal
+take the $M$ closest levels to its shift in its full residue class
+modulo four. These rules follow by moving mass to cheaper available
+levels, reversing the comparison for a maximum.
+
+\sub{An explicit evaluation}
+Write $S(k)=k(k^2-1)/3$ and
+\[
+ B(k,z)=4S(k)+k\,\operatorname{dist}(z+2(k-1),4\mathbb Z)^2.
+\]
+This is the sum of squares of the $k$ terms closest to zero in
+$z+4\mathbb Z$, by centering a consecutive block.
+With $k_d=\lfloor(N+1-d)/2\rfloor-m_d$ we get the bound
+\begin{align*}
+ G={}&2\bigg(S(M)+Ma^2+S(N)+Nb^2\\
+   &\hspace{20mm}-\sum_{d=0,1} B(k_d,2d+1-N-b)\bigg)\\
+   &- B(M,2e+2-M-N-a-b)\\
+   &- B(M,2e+N-M-a+b).
+\end{align*}
+For our shifts near the predicted ratio the discarded row blocks
+are interior for large $M$, giving equality in this calculation of $G$.
+Throughout the proof we need only $N=n-1,n,n+1$. The property of
+allowing $2M$ is monotone in $N$ by keeping all original indices.
+\pstart{When one more row is necessary}{res}
+If $M,N$ have the same parity use $a=b=0$. Otherwise let
+$s\in\{-1,1\}$ satisfy $s\equiv 2e+M-N+2\pmod4$. Choose $(a,b)=(s,0)$
+for even $M$ and $(0,s)$ for odd $M$.
+Put $t=3N(N-M)-2M^2$. Expanding the preceding formula gives
+$3G=2Mt+D$. In the table $z=2-(M\bmod4)$.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+$M$ & $N$ & $D$\\ \midrule
+even & even & $-8M$\\
+$0\bmod4$ & odd & $-14M$\\
+$2\bmod4$ & odd & $10M-24N$\\
+odd & $0\bmod4$ & $4M-18N$\\
+odd & $2\bmod4$ & $-20M+6N$\\
+odd & $M\bmod4$ & $10M-6N$ if $e=0$, \quad $10M-30N+24z$ if $e=1$\\
+odd & $M+2\bmod4$ & $-14M-6N$ if $e=0$, \quad $34M-30N+24z$ if $e=1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $N=n-1$ we have $t\le-1$ and $D<2M$ for large $M$. For $N=n+1$,
+$t$ grows at least linearly and $D=O(M)$. At $N=n$ only $1\le T\le17$
+can give a negative gap, since $N/M\to\rr$.
+
+\sub{A short enumeration}
+The map $(M,N)\mapsto(11M+24N,16M+35N)$ preserves $t$ and
+negates both residues modulo four. If $\rr<N/M<35/24$, its inverse
+$(35M-24N,11N-16M)$ is positive, has smaller width and still has
+ratio above $\rr$ by preservation of $t$. At $N/M\ge35/24$ one has
+$t\ge M^2/192$. Thus for $1\le t\le17$ the possible starting pairs
+are found by testing $1\le M\le57$ and $35M/24\le N\le100$.
+\[
+\begin{array}{c|l}
+t&\text{starting pairs}\\\hline
+1,3,9 &(2,3),\ (24,35),\ (6,9)\text{ respectively}\\
+4 &(1,2),\ (4,6),\ (13,19)\\
+12 &(3,5),\ (15,22),\ (48,70)\\
+16 &(1,3),\ (2,4),\ (8,12),\ (26,38),\ (37,54)
+\end{array}
+\]
+Substitution of these residues and their negatives into the table gives
+exactly the stated rule for $G<0$ already for $M\ge189$. Use $1.45<N/M<1.47$ throughout. For $(4,6)$ and its
+descendants the gap is exactly zero. The sequence from $(2,3)$ begins
+$(2,3),(94,137),(4322,6299)$ and proves the infinite obstruction.
+\pstart{Choosing compatible margins}{margins}
+We now prove sufficiency when $G\ge0$. At first take the four
+extremal margins used for the gap, allowing mixtures in ties. For a
+level vector $Z$ write $[Z]$ for its first moment in the doubled
+coordinates. We require
+\[
+ [X]=0,\qquad [U]=[Y]=-[V].
+\]
+
+\lead{Same parity} The row problem is symmetric under reversal. When
+row parities interchange, their quotas are equal. Both diagonal lattices
+are invariant under negation. Average opposite choices to make the three
+first moments zero.
+
+\lead{Even width, odd length} The row maximum still allows zero first
+moment. Both diagonal lattices have their optimal consecutive blocks tied
+between centers $s-2$ and $s+2$, since the centers are the initial
+residues plus $2(M-1)$ modulo four. A mixture gives zero in both.
+
+\lead{Odd width, even length} Diagonal centers are tied at $s\pm2$
+and $-s\pm2$, respectively. Every $|[Y]|\le M$ can therefore be matched.
+The $N/2$ levels of each row parity class are odd.
+In either class, the center of the omitted block has an odd residue
+modulo four. The nearest centers to $s$ are therefore either $s$ itself
+or the tied choices $s\pm2$. In the second case mix the two blocks
+equally. The sum of the retained first moments is
+$[Y]=-(N-M)s$ since the complete row list is centered at zero.
+This has magnitude below $M$.
+
+\sub{Spending the gap}
+If $G>0$ put $h=\lceil\sqrt{G/(16M)}\rceil$. With probability
+$G/(16Mh^2)$ translate the entire $U$ margin by $+4h$ or $-4h$ with
+equal probabilities. Use the resulting average as the target margin.
+Its first moment is unchanged and its second moment increases by $G$.
+This gives equality in the moment identity and keeps every level in
+$[0,1]$. Since $G=O(M^2)$, only $O(\sqrt M)$ levels near either endpoint
+can differ from the original full interval. All levels used actually
+meet the board color for large $M$.
+\pstart{A density with room to make corrections}{density}
+Use scaled real coordinates $(x,y)$ and put $\bb=\rr-1$. The limiting
+support of the margin constraints is
+\[
+ \calP=\{ |x|\le1,\quad \bb\le|y|\le1+\bb,\quad
+          |x+y|\le2,\quad |x-y|\le2\}.
+\]
+It consists of two convex polygons. Reflect the following first-quadrant
+density independently across both axes to define $f$ of mass four.
+Set $z=3\bb=(\sqrt{33}-3)/2$.
+\[
+\begin{array}{c|c@{\qquad}c|c}
+ C&(1-\bb,1+\bb)&F&(0,1)\\
+ G&(0,\bb)&H&(0,1+\bb)\\
+ J&(1,1)&K&(1,\bb)\\
+ L&(\bb,1)&M'&(\bb,\bb)
+\end{array}
+\]
+Each listed triangle carries constant density with total mass $(a+bz)/d$.
+The contributions add where triangles overlap.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{\qquad}lrrr@{}}
+\toprule
+Triangle & $a$ & $b$ & $d$ & Triangle & $a$ & $b$ & $d$\\\midrule
+$CFH$&17&$-12$&37 & $FGM'$&17&$-12$&37\\
+$CGJ$&362&$-175$&1776 & $GHJ$&$-1214$&1277&2368\\
+$CGM'$&$-5466$&4039&1776 & $GHK$&10&$-7$&8\\
+$CHJ$&$-2$&243&1776 & $GHL$&$-66$&51&64\\
+$CHK$&18&$-11$&48 & $GHM'$&18&$-13$&12\\
+$CJK$&18&$-11$&48 & $JKM'$&12&$-7$&12\\
+\bottomrule
+\end{tabular}
+\end{center}
+The three triangles $GHK,CHK,CJK$ tile the pentagon. Thus $f$ is
+bounded below by a positive constant on its support, up to null sets.
+For the upper bound sum all twelve first-quadrant heights to get
+$H_0=(17-5z)/2<5.07$.
+
+\sub{Projection properties}
+The density projected to $x$ or $y$ is two on its indicated intervals.
+Both projections $x\pm y$ have density one on $[-2,2]$.
+For other primitive integer normals $(p,q)$, the density of $px+qy$
+is at most $0.78\,c_{pq}$, where $c_{pq}=1+((p+q)\bmod2)$.
+All bounds here are almost everywhere. The next page details the
+finite certificate.
+\pstart{Checking every direction}{projections}
+For a triangle of mass $m$, push the mass onto a linear form taking
+values $u,v,w$ at its vertices. Its density is piecewise linear by slicing
+parallel to a side of the level strip. More explicitly, after ordering
+$u\le v\le w$, the peak is $2m/(w-u)$ at $v$ and the graph is linear
+from zero at the other endpoints, with a vertical jump for a repeated
+endpoint. This follows by similarity of the smaller triangles cut off
+at either end and normalization of the total mass.
+
+\sub{Knot arithmetic}
+At any simple knot $u$ the change of slope is
+$2m/((u-v)(u-w))$, with no jump in the density. A double knot,
+relabeled $u=v\ne w$ at either end, contributes the combined density and slope jumps
+\[
+             \frac{2m}{w-u},\qquad -\frac{2m}{(w-u)^2}.
+\]
+For the first quadrant alone, both coordinate projections have zero
+slope jumps and density jumps $+1,-1$ at the respective interval ends.
+For $p,q>0$, add the projections onto $px+qy$ and $|px-qy|$.
+This is the positive half of the full signed projection. Reflecting a
+negative knot negates its density jump and preserves its slope jump.
+At $(1,1)$ the only nonzero jump at a positive knot is a density jump
+of $-1$ at 2. Integrating from beyond the support proves the claimed laws.
+
+\sub{Oblique lines}
+With $K=\max(p,q)$, integration first in the coordinate with coefficient
+$K$ bounds each signed first-quadrant projection by $H_0/K$, since
+the other coordinate ranges over length one. Thus $3H_0/K$ bounds the
+combined density, including both signs of the difference. This suffices
+for $K\ge20$.
+
+For $K<20$, the 238 coprime ordered positive pairs other than $(1,1)$
+are covered by the same jump calculation. Taking both one-sided values
+at every positive knot and the right limit at zero, the largest density
+divided by $c_{pq}$ occurs at $(3,1)$ and is
+\[
+             \frac{-10133274+8330423z}{1669536}<0.78 .
+\]
+Run \texttt{python3 -B -S ratio.py} to check these finite identities and
+inequalities. The script uses integers with $z^2=6-3z$. It labels the
+point $M'$ by the single letter M.
+\pstart{Sampling the density}{sample}
+Write $x=X/M,\ y=Y/M,\ u=U/M,\ v=V/M$. Denote the normalized
+target at a basic line $\ell$ by $r_\ell$. Call it active if $r_\ell>0$.
+In each family the active levels are within $O(M^{-1/2})$ of the
+limiting intervals and $r_\ell=1$ throughout their interiors away
+from endpoint strips of that width. Here and below a strip width includes
+a sufficiently large constant factor. Keep every site of the specified
+color on four active lines. On each such site $P$ put
+\[
+  w_P=\prod_{\ell\ni P}r_\ell,\qquad
+  b_P=\frac{2w_P}{M} f_*(P),
+\]
+using just the four basic lines in this product.
+
+\sub{A consistent choice at edges}
+On the interior of $\calP$ use the limiting value of $f$ along a fixed
+generic translation vector transverse to every triangle edge. For sites
+on or outside a boundary facet use the trace from inside at the nearest
+boundary point. At vertices or ambiguous ties choose any incident interior
+trace. All retained sites are within $O(M^{-1/2})$ of $\calP$ by its
+linear inequalities. In particular $f_*$ lies between two positive
+constants independent of $M$.
+
+\sub{Uniform relative accuracy}
+On a basic line divide the sum of $b_P$ by its own $r_\ell$. The other
+three target factors differ from their interval indicators on only
+$O(\sqrt M)$ sites, since their coordinates are transverse. For levels
+inside the limiting intervals we therefore obtain a Riemann sum on the
+limiting chord, up to $O(M^{-1/2})$. The mesh on a fixed axial level is
+$4/M$ in the other coordinate, and on a diagonal it is $2/M$ in $x$.
+The generic trace makes the integral a one-sided projection even on
+a coincident internal edge, by bounded convergence. The projections
+give one after multiplying by the sampling factors.
+
+At or just outside an endpoint, compare with the chord on the parallel
+boundary facet, using the interior trace. The endpoints of its finitely
+many constant pieces move by $O(M^{-1/2})$ under the comparison,
+with intersections near vertices costing this same order. Indeed all
+nonparallel edges have fixed nonzero angles to the chord. The boundary
+integral is the one-sided limit from inside. Thus uniformly on active
+lines, including those of very small target,
+\[
+                 \sum_{P\in\ell} b_P/r_\ell=1+o(1).
+\]
+\pstart{Stability of the four margins}{stability}
+Let $A$ be the incidence matrix of the active lines against the retained
+sites. With $R=\operatorname{diag}(r_\ell)$ and
+$W=\operatorname{diag}(w_P)$ set
+\[
+             L=\frac1M R^{-1} A W A^{\mathsf T}.
+\]
+There are seven elementary relations in $\ker A^{\mathsf T}$. They express
+the three equalities of totals, the two first moment rules $u=x+y$,
+$v=x-y$, the identity $u^2+v^2=2(x^2+y^2)$ and equality of the
+axial parity signs $(-1)^i=(-1)^{j+e}$. Write $E$ for their span,
+using scaled coordinates.
+
+\boxit{\textbf{Stability lemma.} For all sufficiently large widths, uniformly for the margins above,
+\[
+ \|\phi\|_\infty\le C\|L\phi\|_\infty\qquad(\phi\perp E),
+\]
+where orthogonality uses the ordinary unweighted Euclidean inner product.}
+
+\sub{Compactness}
+Otherwise take widths tending to infinity and vectors $\phi\perp E$
+of supremum norm one with $\|L\phi\|_\infty\to0$. On a line the operator
+averages the sum of the four incident entries, with coefficient $1/M$
+times the three other target factors. Replace those factors by their
+limiting interval indicators at uniform cost $o(1)$ as on the preceding
+page. Missing entries may be extended by zero for this comparison.
+
+The coefficient of the line's own entry is bounded below. Every
+limiting chord has positive length, even at the ends. For an axial
+line this follows from $1-\bb>0$. For a sum level the two components
+have projection intervals $[\bb-1,2]$ and $[-2,1-\bb]$, overlapping
+in their interiors, and the extreme facets have $x$ span $\bb$.
+The difference case follows by reflection. These lengths vary
+continuously on each allowed interval, counting both components for
+a diagonal, and persist under the endpoint perturbations.
+
+For the other terms reindex each sum by the level in its own family.
+Within a fixed column parity the row indices run over intervals of step
+two and both diagonal indices over consecutive allowed levels.
+The analogous assertion holds on rows. On a diagonal each axial index
+runs by ones and the other diagonal runs through consecutive allowed
+levels.
+\pstart{The only possible limiting relations}{relations}
+For two such lines at scaled distance $\delta$ in the same interval
+and the indicated parity where applicable, the ranges differ by
+$O(M\delta+1)$ indices. Indeed each range is a bounded union of
+intervals cut out by affine inequalities with fixed slopes. Thus each
+other term, and the coefficient of the line itself, varies by
+$O(\delta)+o(1)$. Solving the line equation gives this same modulus
+for the entries of $\phi$.
+
+After passing to a subsequence the entries converge uniformly to six
+continuous functions, one for each axial parity and one for each
+diagonal family. For example interpolate on active levels, extending
+constantly to any missing endpoint. The largest gaps within the
+intervals tend to zero. The same modulus controls the levels just
+outside. The limiting supremum norm is one.
+
+\sub{From small averages to an identity}
+By the energy identity,
+\[
+ \frac1{M^2}\sum_P w_P\big((A^{\mathsf T}\phi)_P\big)^2
+            =\frac1M\phi^{\mathsf T}RL\phi=o(1).
+\]
+On every compact subset of the interior all factors are one for large
+widths. Each allowed parity class has positive lattice density.
+Continuity therefore gives throughout $\calP$, for $d=0,1$,
+\[
+ a_d(x)+b_{d+e\bmod2}(y)+c(x+y)+g(x-y)=0 .
+\]
+On either open polygon take the mixed derivative in distributions.
+It gives $c''(u)=g''(v)$. On any open product rectangle in $(u,v)$
+inside this domain both must be the same constant, by testing against
+products of smooth functions. Connectedness propagates the constant.
+The two polygons have overlapping $u$ and $v$ projection interiors,
+so $c,g$ are global quadratics with the same quadratic coefficient.
+
+Subtract the quadratic and linear relations to leave $c,g$ constant.
+The axial functions must then be constant locally. The two polygons
+share the same full $x$ interval, so even the constants on the two
+$y$ components coincide for each parity. Six constants with two
+independent constraints give exactly the three total relations and
+the parity relation. The limit therefore lies in the limiting span
+of $E$.
+
+Each of the six grids has mesh $4/M$. Orthogonality to $E$ passes
+by Riemann sums to orthogonality to this same span, which forces the
+limit to vanish. This contradicts norm one and proves the lemma.
+\pstart{Exact correction and the other slopes}{finish}
+The lemma shows $\ker A^{\mathsf T}=E$ since $R,W$ have positive
+diagonal entries and $E$ already lies in the kernel.
+Our target vector $r$ satisfies the seven relations. So does $Ab$.
+Consequently $r-Ab$ belongs to the range of $AWA^{\mathsf T}$.
+We may solve
+\[
+             L\phi=R^{-1}(r-Ab),\qquad \phi\perp E .
+\]
+The right hand side tends to zero uniformly by relative accuracy.
+The lemma gives $\|\phi\|_\infty=o(1)$.
+
+\boxit{The corrected normalized weights
+\[
+             b_P+\frac{w_P}{M}(A^{\mathsf T}\phi)_P
+\]
+have exactly the target margins. They are nonnegative because $f_*$
+has a uniform positive lower bound. On every site they are $O(1/M)$,
+so multiplying back by two meets the site cap for large widths.}
+
+\sub{Every fixed additional direction}
+Take a primitive oblique normal $(p,q)$ distinct from the diagonal
+normals up to signs. The step between sites of one color on a line
+is $c_{pq}(-q,p)$ in board indices, or $2c_{pq}(-q,p)/M$ in scaled
+coordinates. The total correction on the line is $o(1)$ uniformly
+in its offset. The initial weights sum to at most the projection
+density divided by $c_{pq}$, up to $o(1)$. Indeed the arclength mesh
+is $2c_{pq}\|(p,q)\|/M$, and the projection density is the line integral
+divided by $\|(p,q)\|$. The boundary strips cost $o(1)$ by transversality.
+On internal edges the generic trace again gives a one-sided projection.
+Only finitely many constant pieces occur on any chord, so the estimate
+is uniform. This bounds the normalized load by $0.78+o(1)$.
+
+\sub{Uniformity over all slopes}
+For $K=\max(|p|,|q|)$ a line contains at most $1+2M/K$ sites for
+large widths. Thus the site estimate gives load below $1/2$ once
+$K$ and $M$ exceed fixed constants. Only finitely many normals remain.
+Lines through at most one available site meet the bound directly.
+This proves the all-direction theorem, including the uniform slack.
+\hfill$\square$
+\pstart{The curve below the threshold}{curve}
+The stability argument also works while the total mass varies. Write
+$P_e(M,N)$ for the maximum fractional weight with all directions
+constrained. There exists an absolute $\eta>0$ such that, uniformly for
+$N/M\ge\rr-\eta$ as $M$ grows,
+\boxit{\[
+ P_e(M,N)=
+ \min\left(2M,\frac{\sqrt{33M^2+18MN+33N^2}-3(M+N)}{2}\right)
+ +O(1/M).
+\]}
+The proof gives no numerical $\eta$. By the cited square upper bound at $N=M$ the formula
+inside this minimum is too high, so this is a local result.
+
+\sub{Moment estimates}
+Work in the doubled integer coordinates with normalized total $Q$,
+so actual mass is $2Q$. For $N/M$ near $\rr$ and $Q/M$ near one
+with $Q\le M$, the asymptotic upper bound for the axial moment
+at side length $L=M,N$ is
+\[
+           \frac{L^3-(L-Q)^3}{3}+O(M).
+\]
+Indeed use the outermost levels, taking a fraction of the last as
+necessary. Regard each level as the midpoint of a cell of length two
+and density $1/2$. Integrating the square costs $O(1)$ per cell
+relative to midpoint evaluation. Replacing the partly used cells
+by the exact outer intervals of total length $2Q$ incurs $O(M)$ error
+since the exchanged mass is bounded and the absolute coordinates
+differ by $O(1)$.
+
+This estimate is also achieved to $O(M)$ with the required parity
+relation. Choose the stated column margin, then in each row parity
+select the outermost levels up to the matching column total.
+Each required total differs from $Q/2$ by $O(1)$ because the selected
+columns form two intervals apart from endpoint fractions. Thus compared
+with the unconstrained row rule we exchange only $O(1)$ mass at
+distances $N-Q+O(1)$ from the origin. Both axial first moments are
+$O(M)$ by cancellation of opposite terms up to bounded endpoint errors
+and bounded displacements.
+
+Each diagonal second moment is at least $4Q^3/3-O(M)$. Spread each
+level's mass uniformly over its cell of width four. The density is
+at most $1/4$, so the centered interval of length $4Q$ minimizes the
+integral of the square. The spreading added only $4Q/3$.
+\pstart{Matching the curve}{match}
+To build diagonal margins attaining that estimate, use the required
+first moments $[X]\pm[Y]$. Divide each by $Q$ to get a center of
+size $O(1)$. Distribute density $1/4$ on a length-$4Q$ interval
+about that center. Split each infinitesimal mass between the two
+bracketing diagonal levels using linear interpolation. This preserves
+the mean and adds at most four to the second moment per unit mass.
+Each level receives at most one, since its triangular interpolation
+function integrates to four. It receives exactly one in the interior
+away from the ends.
+
+\sub{Locating the root}
+Twice the two axial moments minus the diagonal moments now equals,
+up to $O(M)$,
+\[
+  \Gamma(Q)=\frac{2Q}{3}
+       \big(3(M^2+N^2)-3(M+N)Q-2Q^2\big).
+\]
+For arbitrary margins this expression plus $O(M)$ is an upper bound
+on the difference. Let $Q_*$ be the smaller of $M$ and the positive
+root of the bracket. Near the limiting ratio and $Q/M=1$, the derivative
+of $\Gamma$ is negative of order $M^2$. The necessary nonnegative
+gap therefore gives $Q\le Q_*+O(1/M)$, which is immediate also if
+$Q\le Q_*$. For $Q=Q_*-C/M$ with a sufficiently large absolute $C$,
+the constructed gap is nonnegative.
+
+\sub{Why a neighborhood follows}
+Along any sequence $N/M\to\rr$, this last gap is $o(M^3)$.
+Spend it by the same mixture of diagonal translates as before with
+$Q$ in place of $M$, so the displacement is $o(M)$. All four margins
+now satisfy the seven relations. They equal the same limiting interval
+indicators off endpoint strips of vanishing width in scaled coordinates,
+allowing an additional vanishing strip at $x=0$ for the central column
+vacancies. This extra strip is transverse to all lines except columns,
+where the line's own target divides out. The sampling and stability
+proofs therefore apply unchanged, with $o(M)$ exceptional indices per
+transverse line. This realizes the desired mass.
+
+The constants in the moment errors and $C$ are uniform near $\rr$.
+If there were no fixed neighborhood and starting width for this bound,
+one could choose failing widths tending to infinity and ratios tending
+to $\rr$, a contradiction. Larger ratios above that neighborhood are
+covered by the effective full-column bound on the next page.
+
+\pstart{An effective bound for every large width}{explicit}
+\boxit{For $M\ge136$ on either color we have the independent bound
+\[
+           F_e(M)\le \lceil\rr(M+3)+3\rceil .
+\]
+This construction uses the original capacity two throughout.}
+
+Put $L=M+3$. In physical board coordinates centered at the origin
+define a planar density $g(x,y)=(2/L)f(2x/L,2y/L)$ of mass $2L$.
+Its projection bounds are unchanged. Convolve with four independent
+uniform probability measures on centered segments with vectors
+\[
+                  (1,1),\quad (1,-1),\quad (2,0),\quad (0,2)
+\]
+to obtain $g_1$. A segment with vector $v$ has endpoints $\pm v/2$. Put weight $2g_1$ on the prescribed color of the
+infinite translated lattice. Each site has weight at most $4H_0/L<1$.
+
+For a basic line the segment in its direction tiles the line when
+translated by successive sites. Integrating gives total weight
+$2/c_{pq}$ times the projection density there, hence at most two.
+The density before applying this last segment is continuous because
+two other independent segments give a bounded planar kernel.
+The remaining convolution projected onto the first coordinate shifts
+it by at most two. Every board column lies in
+$|x|\le(M-1)/2=L/2-2$, so its load is exactly two.
+The support has $|y|\le\rr L/2+2$. At the stated length the first
+omitted row lies at or beyond this boundary, where continuity gives
+zero. Discarding exterior columns leaves precisely $2M$.
+
+For any oblique line first sample translates of $g$ before averaging
+over the kernel. On a triangle the number of samples in a chord
+is at most one more than its length divided by the mesh. Almost every
+translate meets at most three quadrants along the line. Thus the
+load after convolution is at most
+\[
+          2(0.78)+12H_0/L<2
+\]
+by adding at most three times each triangle's site height to the
+projection estimate. The projection bounds hold for almost every
+translate as the averaging kernel is absolutely continuous.
+
+{\small\color{sage}The sampling by four segments follows
+\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/cd104994c78e1ee00438546f65556e89fe9f1cdb/followup/checkerboard/wide/finite-rate.md}{Alswek123, \emph{The optimal error scale in the checkerboard LP}, §3}.
+See also \href{https://arxiv.org/abs/2605.09215}{Prellberg on the checkerboard problem}
+and the companion notes on rectangular moments and signed margins.}
+\end{document}

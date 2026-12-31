@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>38 is the maximum | The 25 × 25 checkerboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#14352f;font:17px/1.53 Arial,sans-serif}
+main{width:min(1060px,91%);margin:38px auto 60px}h1,h2,.formula{font-family:Georgia,serif;font-weight:400;line-height:1.07;letter-spacing:-.03em}h1{font-size:clamp(46px,7vw,87px);margin:21px 0 12px}h2{font-size:clamp(28px,3vw,39px);margin:10px 0 18px}
+header,footer{border-top:1px solid #b1bdb5;padding:16px 0}header,.tag{font:bold 12px/1.5 monospace;letter-spacing:.13em;text-transform:uppercase;color:#256a5c}
+.lede{max-width:760px;font-size:20px;margin-top:8px}article{display:grid;grid-template-columns:1.04fr 1fr;gap:6%;margin:36px 0 44px;align-items:center}
+svg{display:block;width:100%;margin:auto}figure{margin:0}p{margin:0 0 17px}button{cursor:pointer;background:transparent;color:inherit;padding:9px 16px;font:bold 14px Arial,sans-serif;border:1px solid #91a59a;border-radius:22px;margin:0 3px 12px 0}button[aria-pressed=true]{color:white;background:#154e43;border-color:#154e43}
+figcaption,footer,small{font-size:14px;color:#49645c}figcaption{text-align:center}.check{margin:24px 0 0;padding:16px 19px;background:#dfece4;border-left:3px solid #227b67;font-size:15px}
+summary{cursor:pointer;color:#196355;font-weight:bold}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+section{padding:30px 0;border-top:1px solid #b1bdb5}section>p{max-width:820px}.formula{font-size:27px;color:#176357;letter-spacing:0}a{color:#196355}
+.weights{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:25px 0}.weights div{background:#e8e8db;padding:19px;min-width:0}.weights p{margin:8px 0;font-size:15px}code{font:15px/1.65 monospace}
+@media(max-width:820px){article,.weights{display:block}figure{max-width:520px;margin:0 auto 30px}.weights div{margin:10px 0}main{margin-top:20px}.lede{font-size:18px}}
+@media print{body{font-size:14px;background:white}main{width:97%;margin:0 auto}article{display:grid;gap:3%}h1{font-size:55px}section{break-inside:avoid}.weights{display:grid}button[aria-pressed=false]{display:none}}
+.scroll{overflow-x:auto;margin-bottom:24px}table{width:100%;font-size:15px;text-align:right;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:10px 12px;border-bottom:1px solid #b1bdb5;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{background:#e8e8db;font-weight:600}td code{font-size:13px}#cases h3{margin:12px 0}
+</style></head>
+<body><main>
+<header>Discrete geometry &nbsp; / &nbsp; 25 × 25 checkerboard</header>
+<h1>38 is the maximum.</h1>
+<p class="lede">Choose points of one color on a 25 × 25 checkerboard with no three on any straight line. Both colors admit 38. An exhaustive search rules out 39 on each.</p>
+<article>
+<figure>
+<svg id="board" viewBox="-14 -13 27 27" role="img" aria-label="A 25 by 25 checkerboard with 38 selected points"></svg>
+<figcaption id="caption"></figcaption>
+</figure>
+<div>
+<div class="tag">01 &nbsp; Construction</div>
+<h2>19 opposite pairs</h2>
+<button id="even" aria-pressed="true" onclick="show(0)">Even color</button>
+<button id="odd" aria-pressed="false" onclick="show(1)">Odd color</button>
+<p>The center is (0, 0). Both coordinates range from −12 to 12. Choose one color according to whether <i>x + y</i> is even or odd. Each orange point has a partner directly across the center.</p>
+<p>For any three points, subtract the first from each of the others. If the two resulting vectors are (a, b) and (c, d), the points are collinear exactly when <i>ad − bc = 0</i>. This test catches every slope.</p>
+<details><summary>Show the 19 pairs</summary><pre id="coords"></pre><small>Include each listed point (x, y) and its opposite (−x, −y).</small></details>
+<p class="check" id="check" role="status">Checking both constructions and both upper bounds…</p>
+</div></article>
+<section>
+<div class="tag">02 &nbsp; Upper bound</div><h2>Why 40 is impossible</h2>
+<p>Give each row, column and diagonal of slope ±1 a nonnegative weight. Each line can contain at most two selected points. If every eligible point lies on lines whose weights add up to at least <i>d</i>, counting the weights at all <i>N</i> selected points gives</p>
+<p class="formula">N × d &nbsp;≤&nbsp; 2 × total line weight.</p>
+<p>Here are two sets of integer weights. Give the lines <i>x = k</i> and <i>y = k</i> weight A at index |k|, starting at index zero. For <i>x + y = k</i> and <i>x − y = k</i>, read B in order of increasing |k| of the chosen parity. All other diagonals have weight zero.</p>
+<div class="weights" id="weights"></div>
+<p>Each nonzero offset in a list represents both a positive and a negative line in each of two directions. Offset zero represents one line in each direction. Summing these weights and checking all eligible points gives an upper bound of <strong>39 for either color</strong>.</p>
+</section>
+<section>
+<div class="tag">03 &nbsp; Constraints on 39</div><h2>With a half-turn, the maximum is 38.</h2>
+<p>A 180° rotation pairs every point except the center with a distinct partner. A symmetric set of 39 must therefore contain the center. But the center and any pair of partners form a straight line. This rules out 39 under half-turn symmetry. The two constructions above attain 38.</p>
+<p><b>All four outer sides would have to be full.</b> At 39 points the even color has only 9,200 − 39 × 234 = 74 units of slack. Each outer row or column has weight 80, so even one unused slot there costs too much. The odd color has 2,440 − 39 × 62 = 22 units of slack and an outer line weighs 24. Each side must therefore contain exactly two points on either color. A corner, if chosen, counts on both incident sides.</p>
+</section>
+<section>
+<div class="tag">04 &nbsp; Computer-assisted proof</div>
+<h2>How the search excludes 39</h2>
+<p>Record the numbers of points on each diagonal of slope +1, then on each diagonal of slope −1. Each count is 0, 1 or 2. A signed version of the weights above leaves 640 ordered pairs of lists. Reflections and quarter turns reduce these to 85 cases. Testing 49 translations of the weights leaves 33. These reductions preserve every possible solution up to the board symmetries.</p>
+<div class="scroll"><table>
+<thead><tr><th>Color</th><th>Ordered pairs</th><th>After symmetry</th><th>Searched</th><th>39-point sets</th></tr></thead>
+<tbody><tr><td>Even</td><td>316</td><td>42</td><td>15</td><td>0</td></tr>
+<tr><td>Odd</td><td>324</td><td>43</td><td>18</td><td>0</td></tr></tbody></table></div>
+<p>In each case the program chooses a line that still needs a point and branches over all possibilities for its first new point. Every pair of chosen points eliminates the other sites on their line, at any slope. A branch ends if a required line runs out of sites or the remaining weight budget is too small. No branch reached 39. The two largest cases also gave the same result in separate unsplit runs.</p>
+<details><summary>Inspect all 33 search cases</summary>
+<p>Each row gives the two strings of diagonal counts, ordered by increasing intercept. The recorded calls for case 0 on each color sum 64 batches and include repeated starts.</p>
+<div id="cases"><h3>Even color</h3><div class="scroll"><table><thead><tr><th>ID</th><th>x + y</th><th>x − y</th><th>Search visits</th></tr></thead><tbody><tr><td>0</td><td><code>0002222222222222222222100</code></td><td><code>0002222222222222222222100</code></td><td>680,158,531</td></tr><tr><td>2</td><td><code>0002222222222222222222100</code></td><td><code>0002222222222222222221200</code></td><td>205,271,082</td></tr><tr><td>3</td><td><code>0002222222222222222222100</code></td><td><code>0011222222222222222222100</code></td><td>351,801,720</td></tr><tr><td>4</td><td><code>0002222222222222222222100</code></td><td><code>0002222222222222222222010</code></td><td>106,308,188</td></tr><tr><td>6</td><td><code>0002222222222222222222100</code></td><td><code>0002222222222222222212200</code></td><td>3,070,016</td></tr><tr><td>7</td><td><code>0002222222222222222222100</code></td><td><code>0012122222222222222222100</code></td><td>160,256,925</td></tr><tr><td>9</td><td><code>0002222222222222222222100</code></td><td><code>0011222222222222222221200</code></td><td>7,526,600</td></tr><tr><td>10</td><td><code>0002222222222222222222100</code></td><td><code>0012222222222222222220200</code></td><td>32,159,814</td></tr><tr><td>13</td><td><code>0002222222222222222222100</code></td><td><code>0011222222222222222222010</code></td><td>3,089,527</td></tr><tr><td>14</td><td><code>0002222222222222222222100</code></td><td><code>0012222222222222222221010</code></td><td>34,248,145</td></tr><tr><td>18</td><td><code>0002222222222222222222100</code></td><td><code>0012212222222222222222100</code></td><td>333,848</td></tr><tr><td>30</td><td><code>0002222222222222222221200</code></td><td><code>0002222222222222222221200</code></td><td>57,532</td></tr><tr><td>31</td><td><code>0002222222222222222221200</code></td><td><code>0011222222222222222222100</code></td><td>7,856,851</td></tr><tr><td>36</td><td><code>0011222222222222222222100</code></td><td><code>0011222222222222222222100</code></td><td>84,772,013</td></tr><tr><td>37</td><td><code>0011222222222222222222100</code></td><td><code>0002222222222222222222010</code></td><td>2,529,255</td></tr></tbody></table></div><h3>Odd color</h3><div class="scroll"><table><thead><tr><th>ID</th><th>x + y</th><th>x − y</th><th>Search visits</th></tr></thead><tbody><tr><td>0</td><td><code>001222222222222222222200</code></td><td><code>001222222222222222222200</code></td><td>380,812,920</td></tr><tr><td>1</td><td><code>001222222222222222222200</code></td><td><code>002122222222222222222200</code></td><td>210,192,737</td></tr><tr><td>3</td><td><code>001222222222222222222200</code></td><td><code>001222222222222222222110</code></td><td>152,105,381</td></tr><tr><td>4</td><td><code>001222222222222222222200</code></td><td><code>002222222222222222222010</code></td><td>164,844,454</td></tr><tr><td>5</td><td><code>001222222222222222222200</code></td><td><code>002212222222222222222200</code></td><td>104,601,877</td></tr><tr><td>7</td><td><code>001222222222222222222200</code></td><td><code>001222222222222222221210</code></td><td>1,673,315</td></tr><tr><td>8</td><td><code>001222222222222222222200</code></td><td><code>002122222222222222222110</code></td><td>19,883,156</td></tr><tr><td>9</td><td><code>001222222222222222222200</code></td><td><code>002222222222222222221110</code></td><td>63,021,606</td></tr><tr><td>11</td><td><code>001222222222222222222200</code></td><td><code>001222222222222222222020</code></td><td>5,290</td></tr><tr><td>12</td><td><code>001222222222222222222200</code></td><td><code>010222222222222222222110</code></td><td>2,134,731</td></tr><tr><td>15</td><td><code>001222222222222222222200</code></td><td><code>002222222222222222222001</code></td><td>1,098,462</td></tr><tr><td>16</td><td><code>001222222222222222222200</code></td><td><code>002221222222222222222200</code></td><td>10,118,339</td></tr><tr><td>25</td><td><code>002122222222222222222200</code></td><td><code>002122222222222222222200</code></td><td>106,679,597</td></tr><tr><td>27</td><td><code>002122222222222222222200</code></td><td><code>001222222222222222222110</code></td><td>18,329,953</td></tr><tr><td>28</td><td><code>002122222222222222222200</code></td><td><code>002222222222222222222010</code></td><td>76,495,640</td></tr><tr><td>38</td><td><code>001222222222222222222110</code></td><td><code>001222222222222222222110</code></td><td>8,782</td></tr><tr><td>39</td><td><code>001222222222222222222110</code></td><td><code>002222222222222222222010</code></td><td>2,797,209</td></tr><tr><td>41</td><td><code>002222222222222222222010</code></td><td><code>002222222222222222222010</code></td><td>18,478,759</td></tr></tbody></table></div></div></details>
+<p class="check">This page checks the two constructions and the upper bound of 39 in your browser. The exclusion of 39 requires the accompanying C search. The file <code>output/pdf/M25.pdf</code> in the archive explains the reduction. Run <code>python3 replay.py --full --jobs 4</code> in the archive for a complete replay.</p>
+</section>
+<footer>Computer-assisted proof draft, 29 December 2026. The exhaustive search adapts Robin Löbbecke’s <a href="https://doi.org/10.5281/zenodo.25693897">M24 computation</a>. The line-weight method follows Thomas Prellberg’s <a href="https://arxiv.org/abs/2605.09215">No-three-in-line sets on the checkerboard grid</a>, §4. See also <a href="https://arxiv.org/abs/2609.12340">Aujla, Prellberg and Sandhu</a> and <a href="https://github.com/cohenmax95/checkerboard-no-three-in-line-n24">Cohen’s boundary reduction</a>. No claim of priority is made.</footer>
+</main>
+<script>
+const half=[[[8, 0], [5, 9], [12, -6], [12, -4], [6, 8], [6, 12], [11, 1], [11, 5], [9, 7], [1, -11], [7, -5], [0, 4], [2, -12], [7, -11], [9, 9], [2, -8], [10, 2], [10, -10], [8, -6]], [[8, -11], [11, 6], [9, 10], [11, 4], [6, -11], [6, 1], [5, 12], [1, 10], [7, 8], [1, 12], [10, -5], [5, 8], [8, -7], [12, -1], [0, 9], [12, -5], [3, 6], [10, -9], [4, -7]]],cert=[[[0, 0, 0, 0, 0, 3, 8, 15, 24, 35, 48, 63, 80], [138, 136, 130, 120, 106, 93, 80, 66, 48, 26, 0, 0, 0], 234], [[0, 0, 0, 0, 0, 2, 3, 6, 8, 12, 15, 20, 24], [35, 34, 32, 29, 25, 22, 18, 13, 7, 0, 0, 0], 62]];
+const el=id=>document.getElementById(id);
+function points(p){return half[p].flatMap(([x,y])=>[[x,y],[-x,-y]])}
+function show(p){
+ const P=points(p);let svg='';
+ for(let x=-12;x<=12;x++)for(let y=-12;y<=12;y++)svg+='<rect x="'+(x-.5)+'" y="'+(-y-.5)+'" width="1" height="1" fill="'+((x+y)&1?'#c2d7ca':'#e3ece1')+'"/>';
+ for(const [x,y] of P)svg+='<circle cx="'+x+'" cy="'+(-y)+'" r=".37" stroke="#903b1c" stroke-width=".046" fill="#e46528"><title>('+x+', '+y+')</title></circle>';
+ for(const i of [-12,-6,0,6,12])svg+='<g font-size=".65" fill="#426359" text-anchor="middle"><text x="'+i+'" y="13.44">'+i+'</text><text x="-13.3" y="'+(.23-i)+'">'+i+'</text></g>';
+ el('board').innerHTML=svg;el('caption').textContent='38 points on the '+(p?'odd':'even')+' color · x increases rightward, y upward';
+ el('even').setAttribute('aria-pressed',!p);el('odd').setAttribute('aria-pressed',!!p);
+ el('coords').textContent=half[p].map(pt=>'('+pt.join(', ')+')').join('  ');
+}
+function verify(p){
+ const [A,B,d]=cert[p],P=points(p);
+ function test(ok){if(!ok)throw Error('Certificate failed')}
+ test(new Set(P.map(String)).size===38 && P.length===38 && P.every(([x,y])=>Math.max(Math.abs(x),Math.abs(y))<=12&&((x+y)&1)===p));
+ let count=0;
+ for(let i=0;i<38;i++)for(let j=0;j<i;j++)for(let k=0;k<j;k++){
+ const [a,b]=P[i],[c,e]=P[j],[f,g]=P[k];test((c-a)*(g-b)!==(e-b)*(f-a));count++;
+ }
+ const row=k=>A[Math.abs(k)],diag=k=>B[Math.floor(Math.abs(k)/2)];
+ test(d>0 && Math.min(...A,...B)>=0 && count===8436);
+ let twice=0,sites=0;
+ for(let x=-12;x<=12;x++){
+ twice+=4*row(x);
+ for(let y=-12;y<=12;y++)if(((x+y)&1)===p){sites++;test(row(x)+row(y)+diag(x+y)+diag(x-y)>=d)}
+ }
+ for(let k=-24+p;k<=24;k+=2)twice+=4*diag(k);
+ test(Math.floor(twice/d)===39 && twice-39*d<row(12));
+ el('weights').innerHTML+='<div><strong>'+(p?'Odd':'Even')+' color · '+sites+' eligible points</strong><p>A &nbsp; |k| = 0, 1, …, 12<br><code>'+A.join(' ')+'</code></p><p>B &nbsp; |k| = '+(p?'1, 3, …, 23':'0, 2, …, 24')+'<br><code>'+B.join(' ')+'</code></p><b>'+d+' × N ≤ '+twice+' &lt; '+d+' × 40</b></div>';
+}
+show(0);
+try{verify(0);verify(1);el('check').textContent='✓ Verified both colors. All 8,436 triples per construction pass, and the line weights cover all 625 sites across both colors.'}
+catch(e){el('check').textContent='Verification failed.';throw e}
+</script></body></html>

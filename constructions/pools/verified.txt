@@ -1,0 +1,8 @@
+Using recorded leaves. Use --full for exhaustion.
+Single replacement graph has 12 triangles and 352 isolated vertices.
+Pools, recursive calls, leaves, distinct leaves 26760 96629075 2354349 20548
+One-point extension counts before restoring symmetry [(0, 4288), (1, 16224), (2, 36)]
+41-sets after restoring all images 21680
+42-sets reachable with one addition 388
+Additional placements 0
+No 43-set with at least 41 points in any pair of the named sets.

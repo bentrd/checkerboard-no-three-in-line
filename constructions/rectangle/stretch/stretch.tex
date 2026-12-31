@@ -1,0 +1,273 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=16pt]{geometry}
+\usepackage{fontspec,tikz,amsmath,amssymb,booktabs,xcolor,fancyhdr,titlesec,needspace,longtable,array,calc,hyperref}
+\IfFileExists{fonts/Serif700.ttf}{
+\setmainfont{Serif400.ttf}[Path=fonts/,BoldFont=Serif700.ttf,ItalicFont=Italic400.ttf]
+\setsansfont{PS400.ttf}[Path=fonts/,BoldFont=PS700.ttf]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}}
+\definecolor{ink}{HTML}{302F2B}
+\definecolor{sage}{HTML}{405F51}
+\definecolor{fog}{HTML}{EBEFE8}
+\definecolor{umber}{HTML}{974D37}
+\definecolor{paper}{HTML}{FCFAF5}
+\pagecolor{paper}
+\hypersetup{colorlinks=true,urlcolor=sage,pdftitle={Stretching a checkerboard sweep}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sage}Discrete geometry\enspace / \enspace Checkerboard no-three-in-line}
+\fancyhead[R]{\small\sffamily\color{umber}RESEARCH DRAFT}
+\fancyfoot[L]{\small\sffamily\color{sage}Stretching a checkerboard sweep\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sage}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{ink}\fontsize{21}{26}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sage}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{umber}#1.}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\e}{\varepsilon}
+\newcommand{\DM}{D_e(M,N)}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\subpage}[2]{\newpage\pdfbookmark[0]{#1}{#2}\hd{#1}}
+\pdfstringdefDisableCommands{\def\quad{ }}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathcal C}
+\newcommand{\E}{\mathcal E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\bd}{\boldsymbol}
+\begin{document}\color{ink}
+\pdfbookmark[0]{The bound}{start}
+{\sffamily\bfseries\color{ink}\fontsize{28}{34}\selectfont Stretching a checkerboard sweep\par}
+{\sffamily\color{sage}Lower bounds on rectangles of every aspect ratio}
+\medskip
+
+Let $\DM$ be the largest number of points of color $e=(x+y)\bmod 2$ on the integer sites of an $M$ by $N$ rectangle with no three on any straight line. Put $s=N/M\ge1$ and $B=\sqrt{MN}$. Either color may be prescribed.
+
+\boxit{\textbf{Theorem.} Assuming the sweep inputs on page 2 and the full-column result on page 5, for every sufficiently large $M$ and every $N\ge M$,
+\[
+  \DM\ge\min\left\{2M,\left\lceil
+  \max\begin{cases}
+       1.0708\,B\\
+       1.148121\,B-0.16176\,(N-M)\\
+       1.148121\,M+0.345\,(N-M)
+  \end{cases}\right\rceil\right\}.
+\]
+The three expressions give a bound in terms of area, a correction for departure from a square, and a linear rule in the side lengths.}
+
+\sub{How the bounds fit together}
+\begin{center}
+\begin{tikzpicture}[x=14.5cm,y=11.6cm,font=\small\sffamily]
+\foreach \y in {1.15,1.25,1.35,1.45}{
+ \draw[ink!17] (0,\y)--(.92,\y);
+ \node[anchor=east,text=ink] at (0,\y) {\y};}
+\foreach \x/\lab in {0/1,.2/1.2,.4/1.4,.61/1.61,.8/1.8}{
+  \draw[ink!30] (\x,1.055)--(\x,1.045);
+  \node[below,text=ink] at (\x,1.045) {\lab};}
+\draw[ink!60] (0,1.055)--(.92,1.055);
+\draw[ink!40,densely dashed] (.61,1.055)--(.61,1.46);
+\draw[ink!80,dashed,line width=.9pt,domain=0:.92,samples=60] plot (\x,{1.148121+.345*\x});
+\draw[umber,line width=1.35pt,domain=0:.92,samples=60] plot (\x,{1.0708*sqrt(1+\x)});
+\draw[sage,line width=1.35pt,domain=0:.92,samples=60] plot (\x,{1.148121*sqrt(1+\x)-.162*\x});
+\fill[ink] (.61,1.148121+.345*.61) circle(1.7pt);
+\node[anchor=west,text=sage] at (.03,1.30) {Stretched square};
+\draw[sage] (.18,1.283)--(.232,1.239);
+\node[anchor=west,text=umber] at (.36,1.138) {Area};
+\draw[umber] (.372,1.15)--(.297,1.2195);
+\node[anchor=west,text=ink] at (.69,1.254) {Linear};
+\draw[ink!70] (.73,1.27)--(.773,1.413);
+\node[anchor=west,text=ink] at (.88,1.025) {$N/M$};
+\end{tikzpicture}
+
+{\small\color{sage}Guaranteed sites per unit width, before rounding. Take the highest curve.}
+\end{center}
+
+A linear stretch leaves the angular test for the sweep unchanged. The cost comes from the increased loads on a few families of lines. We first reduce the weight of entire columns. We then measure the remaining excess on the two diagonals, giving credit for the weight already removed. At $s=1.61$ a separate construction with 48 horizontal strips takes over.
+
+On squares this yields $\lceil1.148121M\rceil$. It leaves the proposed $\lfloor\alpha M\rfloor-1$ bound open, where $\alpha=1.57682339687\ldots$. There is no effective starting width.
+
+\sub{Multiplicity}
+With the counting lemma [6], for $1\le s\le3.43$ there are at least $M^{0.06075B}$ different sets of exactly the guaranteed size. Pages 6 and 7 prove this by estimating how many weighted collinear triples are removed when the lines are capped.
+
+\subpage{1\quad What survives a stretch}{geometry}
+Use unit coordinates $p=((x+1/2)/M,(y+1/2)/N)$ on the chosen color. Start with the density $\rho$, the clock and the postponed groups of \textit{Reordering the last 2,101 groups} [3]. Put
+\[
+ R=3840,\qquad S=10^5,\qquad
+ \gamma=\frac{73478515264}{51957118025},\qquad
+ f=\frac{\gamma}2\rho,\qquad \C=\int f=1.148121320918\ldots .
+\]
+The field is constant on the open squares of a fixed $R$ by $R$ mesh, symmetric under transposition and zero off the unit square. Omit sites on mesh lines. Assign $2f(p)/B$ per site. Counting the sites of either color in each tile gives mass $\C B+O(1)$ for bounded $s$.
+
+\sub{The ordered sweep criterion}
+By Prellberg [1], it suffices to assign nonnegative masses of order $1/N$ with line sums at most $2-\varepsilon$, and to order the sites so that at every positive site the sum of products of masses on earlier unordered pairs collinear with it is at most $(1-2\varepsilon)\log N$. Here $\varepsilon>0$ is fixed. Embedding the rectangle in an $N$ by $N$ square then gives a legal subset of at least the total mass less $o(N)$ sites.
+
+For a bounded field $w$ supported on the square, put $v_\theta=(\cos\theta,\sin\theta)$ and
+\[
+ J_p(w)=\int_0^\pi \left(\int_{\R}w(p+r v_\theta)\,dr\right)^2\,d\theta.
+\]
+These are the four slope charts of [3]. Passing to angle cancels the squared factor from the length of the direction vector.
+
+\lead{Affine identity} For an invertible linear map $L$, the absolute angular Jacobian at $v$ is $|\det L|/|Lv|^2$. The chord integral of $w\circ L^{-1}$ changes by the factor $|Lv|$. Thus
+\[
+       J_{Lp}(w\circ L^{-1})=|\det L|\,J_p(w).
+\]
+In physical units of $M$ take $L=\operatorname{diag}(1,s)$. For each pivot take the field $w$ majorizing its predecessors from [3], before multiplication by $\gamma$. Use the unchanged order in unit coordinates. The weight in physical coordinates is $\gamma(w\circ L^{-1})/(M\sqrt{s})$. The factor $1/s$ in its square cancels the determinant.
+
+\lead{Discrete transfer} As in [3], the earlier-pair bound is consequently
+\[
+ \frac{3\gamma^2}{2\pi^2}J_p(w)\log N+O(1)
+ \ \le\ (1-3\cdot10^{-11})\log N+O(1).
+\]
+The error is uniform for $1\le s\le32/19$. Chords meet a bounded number of polygonal pieces. At each fixed integration distance varying the slope crosses only a bounded number of edges. Hence the interval-counting and bounded-variation estimates of [3] apply with uniform constants, summing same-color primitive directions up to $N$. The angular bound uses the original enclosure [2] for ordinary pivots and [3] for postponed ones. All subsequent weight reductions preserve it.
+
+\subpage{2\quad Paying for overloaded lines}{lines}
+Write $t=1/s\in[19/32,1]$. For $u>0$ define the chord
+\[
+  F_u^+(w,z)=\int_0^1 w(x,z+u(x-1/2))\,dx.
+\]
+Use the reflected field $w(x,1-y)$ for $F_u^-$. For each sign and either field below, the chord is continuous and piecewise linear in $z$ with a bounded number of pieces. Sampling a line in the physical rectangle introduces error $O(1/M)$ in its load by counting sites on each piece.
+
+\sub{Rows and columns}
+In column $i$ of the mesh put $w_i=\int_0^1 f(x,y)\,dy$. By transposition the corresponding row integral is the same. We have $\max w_i<1.999$. Because the color step on an axis is two, the limiting row and column loads are respectively $\sqrt t\,w_i$ and $w_i/\sqrt t$. Replace $\rho$ in column $i$ by
+\[
+ \rho_t=\rho\min(1,2\sqrt t/w_i),\qquad
+ A(t)=\frac{1}{R}\sum_{i=0}^{R-1}\min(w_i,2\sqrt t).
+\]
+Use factor one at zero. This caps both loads at two and leaves mass $BA(t)+O(1)$.
+
+\sub{Slopes other than the diagonals}
+Let $(a,\pm b)$ be the shortest same-color step, with $a,b>0$. If it is not diagonal then $ab\ge3$ by parity. Majorize by the original $\rho$. For $u=bt/a\le1$ the continuum load is $\gamma\sqrt{t}\,F_u^\pm(\rho,z)/a$. For $u>1$ exchange the unit axes by symmetry, obtaining factor $\gamma/(b\sqrt t)$ and slope $1/u$. In both cases the bound with $v=\min(u,1/u)$ is
+\[
+ \frac{\gamma}{\sqrt{ab}}\sup_z \sqrt v\,F_v^\pm(\rho,z)
+ \ \le\ \frac{2.4\gamma}{\sqrt3}<2,
+\]
+by the slope estimate on the next page.
+
+\sub{The two diagonal directions}
+Their loads after the column reductions are $\gamma\sqrt t\,F_t^\pm(\rho_t,z)$. Define
+\[
+ P^\pm(t)=\int_{\R}\left(F_t^\pm(\rho_t,z)-\frac2{\gamma\sqrt t}\right)_+\,dz,\qquad
+ H(t)=A(t)-\frac\gamma2(P^+(t)+P^-(t)).
+\]
+Multiply the site masses along each line by the smaller of one and two divided by its continuum load, interpreting zero as before. Use both factors at crossings. The product loses at most the sum of the two individual losses. Parallel lines on the chosen color have offset spacing $2/N$. Riemann summation gives the loss for each family at most $(N/2)\gamma\sqrt t\,P^\pm(t)+O(1)$. Thus at least $BH(t)-O(1)$ mass remains, with every load at most $2+O(1/M)$. A fixed scaling arbitrarily close to one absorbs these errors and provides the required line slack.
+
+\subpage{3\quad From finitely many slopes to all slopes}{interpolation}
+Let $w$ be a fixed mesh field, extended by zero. Write $d_{ij}$ for the mixed difference at vertex $(i,j)/R$, taking the northeast and southwest cells positively. Let $V=\sum|d_{ij}|$. The positive differences sum to $V/2$. Integrating the signed quadrant expansion, as in [3], gives for $u>0$
+\[
+ u F_u^+(w,z)=-\sum_{ij}d_{ij}\big(z-j/R+u(i/R-1/2)\big)_+ . \tag{1}
+\]
+Reflection preserves $V$. Between the knots in $z$ the function is affine.
+
+\sub{An interpolation estimate}
+Let $u=l+rD$ with $h=l+D$, $0\le r\le1$. For a single positive part in (1), the gap below linear interpolation in $u$ is a triangle as a function of $z$. Its width is $D|i/R-1/2|$ and its height is that width times $r(1-r)$. Thus height is at most $D/8$ and area at most $D^2/32$. Only positive $d_{ij}$ can raise $uF_u$ above interpolation. The excess is bounded by $VD/16$ pointwise and $VD^2/64$ in integral.
+
+\lead{Other slopes} For $u\le3/32$, the sum of the original coarse column maxima and the change on five coarse columns give $F_u^\pm(\rho,z)\le114738457/(160S)+5/160<7.5$. For $u\ge3/32$ take $w=\rho$ with $V=1564.19696$. At 929 slopes let $b_u$ bound both chord maxima. Each adjacent pair passes
+\[
+   \left(\max(lb_l,hb_h)+VD/16\right)^2<2.4^2\,l .
+\]
+This proves the estimate on page 3 for all $0<u\le1$.
+
+\lead{Diagonal losses} On an interval $[l,h]$ use one mesh field $w$ rounded above $\rho_h$. This dominates all $\rho_u$ there. Write $P_w^\pm$ for the excess using $w$ in place of $\rho_u$. Since $\sqrt u$ is concave, taking the positive part of $uF_u-2\sqrt u/\gamma$ gives
+\[
+ uP^\pm(u)\le (1-r)lP_w^\pm(l)+rhP_w^\pm(h)+VD^2/64 .
+\]
+Here $V$ is computed for $w$. Also $uA(u)$ is an average of minima of $uw_i$ and $2u^{3/2}$. The second derivative of the latter is at most $3/(2\sqrt l)$. Taking the minimum preserves the resulting lower interpolation bound. Consequently $uH(u)$ is at least the interpolant of the two endpoint values
+\[
+  uA(u)-\gamma u(P_w^+(u)+P_w^-(u))/2
+\]
+less the error $D^2(\gamma V/64+3/(16\sqrt l))$. This estimate is uniform even at slopes where many chords change formula simultaneously.
+
+\subpage{4\quad The three formulas}{formulas}
+Put $c=1.148121$, $a=1.0708$, $k=0.16176$, $b=0.345$. Multiply each desired coefficient per $B$ by $t$. This gives the functions
+\[
+       ct-k\sqrt t(1-t),\qquad at,\qquad
+       \sqrt t\,\big(ct+b(1-t)\big).
+\]
+All are convex on $[19/32,1]$. For the third, $3(c-b)t>b$ there. At both ends of each of the 1,008 intervals, the lower endpoint expression on page 4 minus its error exceeds the first function by more than $1.9\cdot10^{-7}$. On every interval meeting $t\ge1/1.61$ the same comparison holds for all three. By convexity it holds throughout. Division by $t$ gives the same positive margin or more. This is sufficient for the fixed scaling on page 3 and the $o(N)$ loss in the sweep.
+
+\sub{Continuing past the stretch}
+Use \textit{Quadratic strip profiles} [4] with an additional row of data. For $1.61\le s\le2$, take the 48 pairs of integers in \texttt{middle.txt} divided by $10^8$. On each successive horizontal strip the density has the form $q+p(X^2-1/3)$ in horizontal coordinate $-1\le X\le1$. The row order and normalization are exactly those of [4] for an interval of ratios.
+
+The interval checker of [4] gives mean $q>1.0708019$, bounds the diagonals with 461 boxes and checks both extreme pivot coordinates in 3,255 subintervals. The upper coefficient of $\log M$ in the earlier-pair bound is below $0.9999994$. The check includes the other directions. This gives $aB$ with positive slack throughout this interval, independently of [2].
+
+For $2\le s\le3.43$ take $1.0744B$ by [4], using its stronger row beyond 3. On each of the intervals $[1.61,2]$ and $[2,3.43]$, the corresponding multiple of $\sqrt s$ exceeds $c+b(s-1)$ at both endpoints. It therefore dominates the linear rule throughout. For $s\ge32/19$ the decreasing expression $c-k(s-1)/\sqrt s$ is below $a$. All three bounds now hold up to $s=3.43$. For larger ratios the full-column argument of [4] and [5] gives exactly $2M$.
+
+\sub{Some consequences}
+At $s=1.2$ the corrected square bound gives more than $1.225M$, and at $s=1.5$ it gives more than $1.325M$. Throughout $1\le s\le1.5$ the linear coefficient $b$ can be increased to $0.354$ since $c/(1+\sqrt{1.5})-k>0.354$. The separate profile of [4] already guarantees $\lceil1.577M\rceil$ at $s\ge2.15$. The new estimates cover the part nearest the square where a single horizontal sweep is less effective.
+
+\subpage{5\quad How many placements?}{energy}
+Assume also the counting lemma [6]. For every $1\le s\le3.43$ and sufficiently large $M$, let $k$ be the integer on the right of the theorem on page 1. There are at least
+\[
+                          M^{0.06075 B}
+\]
+distinct labeled legal sets of \emph{exactly} $k$ sites, on either color. This also holds with $k$ replaced by $\lceil 1.0708B\rceil$. For the proof let $z$ denote either desired size per $B$ before rounding.
+
+\sub{Energy of the trimmed field}
+First take $s\le1.61$, so $a\le z\le c$. Write the site weights after the column and diagonal reductions as $2g(p)/B$, and scale down to $\int g=m=z+\eta$ with $\eta>0$ arbitrarily small and fixed. Page 5 allows this uniformly while retaining fixed slack. For a field $0\le w\le f$ put
+\[
+             \E(w)=\frac{2}{\pi^2}\int w(p)J_p(w)\,dp .
+\]
+By [3], $\E(f)<1.039483$. The total product mass $T$ of unordered collinear triples satisfies $T/(B\log M)\le\E(g)+o(1)$. Indeed apply the transfer on page 2 to full chords with the field $2g$ and sum over all pivots with their weights. Each triple is counted three times. This gives exactly the stated factor. The diagonal multipliers on page 3 are uniformly Lipschitz as functions of offset because $t\ge19/32$ and the chords have uniformly bounded slopes. Thus the product with the mesh field has bounded variation on all segments. The transfer still applies. The pivot Riemann sums converge uniformly by compactness in $t$ and scale, using continuity of $J_p$ by dominated convergence away from directions lying along a mesh edge.
+
+\sub{A lower bound for the energy removed}
+For a field $0\le w\le f\le9$ of mass $u$ and a pivot $p$ inside the unit square let $L(\theta)$ be the larger distance to the boundary along the two rays. Then $\int_0^\pi L^2\le2$ by the polar area formula. Write $F(\theta)$ for the full chord integral. Adding the two rays at radius $r$ gives a function at most 18 on $[0,L]$. Its first moment is at most $LF-F^2/36$, by filling from the outer end. Integration and Cauchy give
+\[
+ u\le\sqrt{2J_p(w)}-J_p(w)/36,\qquad
+ J_p(w)\ge \tfrac12u^2(1+u/36).
+\]
+For the second inequality first use $J_p\ge u^2/2$, then square the first inequality with $J_p/36$ moved to the left. This controls the cost of the trimmed columns and diagonals without requiring a second computation of the full angular integral.
+
+\subpage{6\quad From energy to a count}{count}
+The integral defining $\E$ is a cubic in the field. Integrate first in $p$ along each family of parallel lines to obtain the integral of the cubed chords over angle and perpendicular offset. The derivative in direction $v$ is therefore $(6/\pi^2)\int v(p)J_p(w)\,dp$. Integrating along the segment from $g$ to $f$, using $f-g\ge0$ and page 6, gives
+\[
+ \E(g)\le\E(f)-\frac1{\pi^2}
+       \left(\C^3-m^3+\frac{\C^4-m^4}{48}\right).
+\]
+
+By the counting argument of [3,6] with no symmetry imposed, the logarithm to base $M$ of the number of placements at size $(m+o(1))B$ is at least
+\[
+                 \left(m-\E(g)-o(1)\right)B.
+\]
+Here the ambient side $N$ can be used in place of $M$ since their logarithms differ by a bounded amount. The triple cost enters because each collinear triple is counted once at its last pivot. Trim to the specified size. The number of possible supersets lost per output is at most $M^{(2\eta+o(1))B}$ by listing the deleted sites. Letting $\eta$ approach zero gives a limiting lower exponent per $B$ at least
+\[
+ z-1.039483+\tfrac1{10}
+       \left(c^3-z^3+\frac{c^4-z^4}{48}\right).
+\]
+We used $\pi^2<10$ and $\C>c$. This last expression is increasing for $a\le z\le c$, and exceeds $0.06075$ already at $a$.
+
+\sub{Counting on the longer rectangles}
+For $1.61\le s\le3.43$, the relevant horizontal profile has mass strictly greater than $zB$ before rounding, as shown on page 5. Use the first or the second interval there, and the stronger profile from [4] at $s\ge3$. The count of [6] for these profiles has limiting exponent per $B$ at least
+\[
+                           z-\kappa z^3.
+\]
+The computation in [6] bounds $\kappa$ by $0.758763$ for the last two intervals starting at $2$ and $3$. Applying the same computation to \texttt{middle.txt} gives $\kappa<0.727221$. The sufficient bound $a\le z\le 1.078$ follows immediately from page 5. Thus $z-\kappa z^3\ge a-0.758763(1.078)^3>0.12$.
+
+These counts concern labeled placements on a prescribed color. There is no counting claim here at the full-column maximum for arbitrary longer rectangles.
+
+\subpage{7\quad Reproducing the calculation}{replay}
+Work in \texttt{rectangle/stretch} in the accompanying archive. The first command is needed only to fetch the pinned inputs. The last two commands check the previous long-board estimates. See [3] for the angular and triple enclosures and [6] for the previous counts.
+\begin{verbatim}
+python3 -B ../../postpone/inputs.py ../../postpone/upstream
+python3 -B check.py --replay
+python3 -B ../quadratic/check.py
+python3 -B ../quadratic/ranges.py
+\end{verbatim}
+
+\lead{Slope calculation} In \texttt{clip.cpp} the input heights are in units of $1/S$. For an interval with right endpoint $h$ the exact cap on a column total in these units is $4\sqrt h\,RS/\gamma$. Replace it by $\lceil 2\sqrt{2h}\,RS\rceil$, which is at least as large since $\gamma>\sqrt2$. Round each reduced cell height up. Adjacent columns identical before this operation remain identical. A zero vertical difference also stays zero. These observations allow the program to skip corners that cannot contribute.
+
+At slope $u=j/16384$ sort the knots in (1), dropping the common translation $u/2$. Multiply knot coordinates by $16384R$ to make them integral. Integrate the changes in derivative and divide the resulting integer chord value by $jRS$. Round the chord up and the threshold $2/(1.41422\sqrt u)$ down to multiples of $10^{-6}$. The latter is below the true threshold. Trapezoids on positive parts of the resulting endpoint differences give upper bounds by convexity. Round the total integral up in the same units.
+
+The sum of absolute integer corner coefficients is checked below $2.2\cdot10^8$. Knot differences are at most $2R\cdot16384$. Their products, as well as ten times the chord numerator bounded by $120jRS$, fit in signed 64 bits. Threshold tests and sums of trapezoids use signed 128-bit arithmetic. Replay enables signed overflow traps. The Python script checks the inputs, the interpolation inequalities, the new strip profile and the final comparisons with rational arithmetic and integer square roots.
+
+\sub{Sources and scope}
+{\small
+{}[1] T. Prellberg, \href{https://arxiv.org/abs/2612.12629}{ordered sweeps}, Theorem 2.\\
+{}[2] Alswek, \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/cd104994c78e1ee00438546f65556e89fe9f1cdb/followup/mono/angle160}{angle160}, original angular enclosure. Used as an input.\\
+{}[3] \textit{Postponing small squares}, \textit{Reordering the last 2,101 groups} and counts in \texttt{postpone/reordered}.\\
+{}[4] \textit{Quadratic strip profiles}, \texttt{rectangle/quadratic}.\\
+{}[5] \textit{Prescribed line counts in an ordered sweep}, Sections 1--13.\\
+{}[6] Counting arguments in \texttt{symmetry/count.md} and \texttt{rectangle/quadratic/multiplicity.md}.}
+
+{\small\color{sage}Research draft developed with OpenAI Codex for independent verification.}
+\end{document}

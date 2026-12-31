@@ -1,0 +1,163 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=16pt]{geometry}
+\usepackage{fontspec,tikz,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\IfFileExists{fonts/Serif700.ttf}{
+\setmainfont{Serif400.ttf}[Path=fonts/,BoldFont=Serif700.ttf,ItalicFont=Italic400.ttf]
+\setsansfont{PS400.ttf}[Path=fonts/,BoldFont=PS700.ttf]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}}
+\definecolor{ink}{HTML}{302F2B}
+\definecolor{sage}{HTML}{405F51}
+\definecolor{fog}{HTML}{EBEFE8}
+\definecolor{umber}{HTML}{974D37}
+\definecolor{paper}{HTML}{FCFAF5}
+\pagecolor{paper}
+\hypersetup{colorlinks=true,urlcolor=sage,pdftitle={Cropping a modular hyperbola}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sage}Discrete geometry\enspace / \enspace Checkerboard no-three-in-line}
+\fancyhead[R]{\small\sffamily\color{umber}RESEARCH DRAFT}
+\fancyfoot[L]{\small\sffamily\color{sage}Modular crops\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sage}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{ink}\fontsize{21}{26}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sage}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{umber}#1.}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\e}{\varepsilon}
+\newcommand{\DM}{D_e(M,N)}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\begin{document}\color{ink}
+\pdfbookmark[0]{Cropping a modular hyperbola}{p1}
+\hd{Cropping a modular hyperbola}
+On the integer rectangle $0\le x<M$, $0\le y<N$, fix either color $e$ given by $x+y\equiv e\pmod 2$. Let $\DM$ be the largest size of a set of such sites with no three collinear. We give explicit coordinates for a lower bound. Assume $M\le N$ throughout.
+
+\boxit{\textbf{Finite rectangular bound.} Let $p$ be any odd prime with
+$2p\le N$ and $1\le r=2p-M\le(p-1)/2$. Define
+\[
+ L=\left\lceil
+ \frac{2r-1+\sqrt{(2r-1)^2+4(p-1)r(2r-1)}}{2(p-1)}\right\rceil .
+\]
+Then $\DM\ge M-2+L$. The same parameters work on both colors.}
+
+For example, at $M=3{,}000$ and $N=4{,}002$ the prime $1{,}999$ gives at least $3{,}031$ points. The proof uses just two possible positions for the part of the board that we discard.
+
+\sub{The starting set}
+For any nonzero $k$ modulo $p$ and arbitrary shifts $a,b$, keep every site of the requested color on the $2p$ square satisfying
+\[
+             (x+a)^2-(y+b)^2\equiv k\pmod p.
+\]
+This is the translated version of the
+\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/cd104994c78e1ee00438546f65556e89fe9f1cdb/followup/mono/conic.md}{single-conic construction}.
+The two factors $u=x+a+y+b$ and $v=x+a-y-b$ take the $p-1$ values $(u,k/u)$ with $u\ne0$. Each residue pair $(x,y)$ has four lifts and exactly two per color. Thus there are $2p-2$ points per color.
+
+A triple of collinear points would have determinant zero modulo $p$. Three distinct residues are impossible since a line meets $uv=k$ in at most two points. If two residues agree, their lifts on one color differ by $(p,\pm p)$ up to sign. The entire line fixes one of $u,v$ exactly. Modulo $p$ this fixes the other factor too, so a third point would require a third lift of that color.
+
+\sub{Counting the losses}
+Write $\chi$ for the quadratic character modulo $p$, with $\chi(0)=0$. Column $x$ has exactly $1+\chi((x+a)^2-k)$ points of either color. Each possible $y$ residue lifts once to the desired parity. Row $y$ likewise has $1+\chi((y+b)^2+k)$ points. Subtracting these counts for all deleted lines gives a lower bound even if the deleted strips intersect.
+
+\newpage
+\pdfbookmark[0]{Two windows and a second moment}{p2}
+\hd{Two windows and a second moment}
+Take $M=2p-r$ and use the first $2p$ rows. The last $r$ columns can be made to have any consecutive residues $I$ for $x+a$ by translating $a$. Write
+\[
+ S_I(k)=\sum_{t\in I}\chi(t^2-k).
+\]
+The remaining point count is exactly $M-2-S_I(k)$. Use the intervals of $r$ residues starting respectively at
+\[
+             -\lfloor r/2\rfloor,\qquad \lfloor(p-r+1)/2\rfloor
+\]
+and call them $I,J$. The first contains zero. The second avoids both $I$ and $-I$, since $2r+1\le p$. Thus no square value occurs in both lists.
+
+\sub{A negative correlation}
+For unequal $u,v$ in the field we have
+\[
+ \sum_k\chi(u-k)\chi(v-k)=-1.
+\]
+Indeed, for $k\ne v$ the ratio $(u-k)/(v-k)$ takes each field value other than one exactly once. Summing over the \emph{nonzero} $k$ now gives
+\[
+ \sum_{k\ne0}(S_I(k)+S_J(k))=-(2r-1),\qquad
+ \sum_{k\ne0}S_I(k)S_J(k)=-r^2-r(r-1).
+\]
+The terms removed at $k=0$ are respectively $2r-1$ and $r(r-1)$.
+
+Let $B$ be the largest of $-S_I(k),-S_J(k)$ as $k$ runs over nonzero residues. The first identity gives $B>0$. Each product $(B+S_I(k))(B+S_J(k))$ is nonnegative. Summing shows
+\[
+            (p-1)B^2-(2r-1)B-r(2r-1)\ge0.
+\]
+As $B$ is an integer it is at least $L$. This proves the bound. A table of squares and a scan of the two windows finds suitable parameters in $O(pr)$ elementary operations.
+
+\sub{Fixed aspect ratios}
+Fix $\lambda>1$ and assume $N\ge\lambda M$. Put $s=\min(\lambda,4/3)$ and take the largest prime $p\le \min(N/2,(2M-1)/3,sM/2)$. The prime number theorem gives $p\sim sM/2$ and $r\sim(s-1)M$. Therefore
+\[
+  \DM\ge M+\left(\frac{2(s-1)}{\sqrt{s}}-o(1)\right)\sqrt M .
+\]
+The interest here is the finite bound and the simple coordinates. Existing probabilistic bounds are stronger asymptotically.
+
+\newpage
+\pdfbookmark[0]{Trimming two strips}{p3}
+\hd{Empty strips on a square}
+The square presents a different difficulty. Cutting the same number of rows and columns should lose twice as many points as cutting just the columns. For carefully chosen parameters we can make almost all of the deleted lines empty.
+
+\boxit{\textbf{Symmetric intervals.} Let $h\ge1$ be an integer with $2h^2<p$. If
+\[
+             \frac{p}{4^h}>h\sqrt p+2h,
+\]
+each color on the square of side $2p-2h-1$ admits at least $2p-6$ points.}
+
+\sub{Proof}
+Take $a=b=h+1$, so that on either axis the omitted residues range from $-h$ to $h$. Seek a nonzero parameter $k$ with
+\[
+    \chi(t^2-k)=\chi(t^2+k)=-1\qquad (1\le t\le h).
+\]
+There are $d=2h$ linear polynomials in $k$ here with distinct roots by $2h^2<p$. For each polynomial $f$ form the factor $(1-\chi(f(k)))/2$. Their product is between zero and one and vanishes at $k=0$. Away from the $d$ roots it is the indicator of success.
+
+Sum the expanded product over the field. The constant term gives $p/2^d$. For a product of $j\ge1$ distinct factors inside a character, the Weil bound for a squarefree polynomial gives an error of at most $(j-1)\sqrt p$ before normalization. Thus the number of good parameters is at least
+\[
+ \frac p{2^d}
+ -\frac{\sqrt p}{2^d}\sum_{j=1}^d \binom dj(j-1)-d
+ \ \ge\ \frac p{4^h}-h\sqrt p-2h.
+\]
+Only the zero residue on each axis may cost points, at most four altogether.
+
+\sub{Examples and size of the gain}
+At $p=853$, $h=8$, $k=390$, direct substitution gives no losses even at zero. Thus $1{,}704$ sites fit on side $1{,}689$ on each color. Here a direct check succeeds even though the sufficient inequality above fails.
+
+For large $p$ take $h=\lfloor\frac14\log_2p-\log_2\log_2p\rfloor$. The left side of the inequality is at least $\sqrt p(\log_2 p)^2$. This gives a gain of $(1/2-o(1))\log_2 p$ beyond the side length for every sufficiently large prime. A separate draft studies what happens with two freely translated intervals.
+
+\newpage
+\pdfbookmark[0]{Finite lower bounds}{p4}
+\hd{Finite lower bounds}
+A short list of parameter choices plus additional sites gives the following finite result, independently of any large-prime estimates.
+
+\boxit{\textbf{Computation.} On either prescribed color of the square,
+\[
+ D_e(n,n)\ \ge\
+ \begin{cases}
+ n+\lfloor\sqrt n\rfloor & 6\le n\le4{,}096,\\
+ n & 4{,}097\le n\le32{,}768.
+ \end{cases}
+\]
+The same bound with $n=M$ holds for every $N\ge M$ by embedding.}
+
+\sub{What the verifier checks}
+For sides 6 through 27, the file \texttt{small.txt} gives a separate set of points on each color. Larger sizes use consecutive intervals with an anchor square of side at most the first requested size. A placement at the anchor works throughout an interval if its count reaches the largest required value there.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Type of certificate & Records\\ \midrule
+Small boards, one color at a time & 44\\
+Modular crops using only the two sums & 5,199\\
+Modular crops with extra sites & 381\\ \bottomrule
+\end{tabular}
+\end{center}
+
+Pure crops use the loss sums on page 1. For the other crops the checker constructs the modular points and verifies each of the $15{,}435$ additions explicitly. All augmented anchors have even side length, so reflection in a midline gives the other color. In the small examples the base is empty and every point is treated as an addition.
+
+To add $P$, check distinctness, the coordinate bounds and the color. For each earlier point $Q$, divide $Q-P$ by the greatest common divisor of its absolute coordinates and normalize the first nonzero entry to be positive. These directions must all be distinct. Any forbidden triple involving an added site would fail at its last addition.
+
+\sub{Reproduction}
+Run \texttt{python3 -B crop.py} with the two text files beside the script. Supply a side length and \texttt{--color 0} or \texttt{--color 1} to emit coordinates. Use \texttt{windows.py} for the rectangular formula. The finite computations do not extrapolate to larger sides and do not establish the proposed lower bound $\lfloor1.5768233968\ldots\,n\rfloor-1$.
+\end{document}

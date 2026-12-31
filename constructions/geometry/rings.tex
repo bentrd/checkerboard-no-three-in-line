@@ -1,0 +1,176 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=16pt]{geometry}
+\usepackage{fontspec,tikz,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\IfFileExists{fonts/Serif700.ttf}{
+\setmainfont{Serif400.ttf}[Path=fonts/,BoldFont=Serif700.ttf,ItalicFont=Italic400.ttf]
+\setsansfont{PS400.ttf}[Path=fonts/,BoldFont=PS700.ttf]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}}
+\definecolor{ink}{HTML}{302F2B}
+\definecolor{sage}{HTML}{405F51}
+\definecolor{fog}{HTML}{EBEFE8}
+\definecolor{umber}{HTML}{974D37}
+\definecolor{paper}{HTML}{FCFAF5}
+\pagecolor{paper}
+\hypersetup{colorlinks=true,urlcolor=sage,pdftitle={Counting points on concentric diamonds}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sage}Discrete geometry\enspace / \enspace Checkerboard no-three-in-line}
+\fancyhead[R]{\small\sffamily\color{umber}RESEARCH DRAFT}
+\fancyfoot[L]{\small\sffamily\color{sage}Diagonal counts\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sage}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{ink}\fontsize{21}{26}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sage}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{umber}#1.}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\e}{\varepsilon}
+\newcommand{\DM}{D_e(M,N)}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\EE}{\widetilde{\mathbb E}}
+\newcommand{\subpage}[2]{\newpage\pdfbookmark[0]{#1}{#2}\hd{#1}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\bb}{\mathbb}
+\newcommand{\TT}{^{\mathsf T}}
+\newcommand{\calH}{\mathcal H}
+\begin{document}\color{ink}
+\pdfbookmark[0]{Counting points on concentric diamonds}{rings}
+\hd{Counting points on concentric diamonds}
+{\sffamily\color{sage}A necessary condition for the proposed lower bound}
+
+Take an $n\times n$ board with sites numbered from 0 to $n-1$ on
+each axis. Select $m$ sites of a single checkerboard color with
+no three collinear. Assume
+\[
+ m\ge\lfloor\alpha n\rfloor-1,\qquad
+ \alpha=1.57682339687\ldots ,
+\]
+where $\alpha$ is the middle root of $401x^3-1744x^2+2240x-768$.
+Let $D_t$ count the selected sites at Manhattan distance at most
+the integer $t$ from the center. A ring consists of the sites at
+one distance exactly. Let $b_t$ be the number of diagonals with
+absolute label at most $t$, and put $c_t=2(b_t-b_{t-1})$.
+
+\boxit{\textbf{For every $n\ge100$ and either color} the following
+inequalities hold simultaneously for every integer
+$\lfloor(n-1)/2\rfloor\le t\le 3n/5$:
+\[
+               2b_t-m-8\ \le\ D_t\ \le\ 2b_t-m.
+\]
+At $t=\lfloor(n-1)/2\rfloor$ the 8 can be replaced by 6.
+Among rings with $n/2\le t\le 3n/5$, the \emph{total} shortfall
+from $c_t$ points per ring is at most eight. Here $c_t=4$ on even
+boards. On odd boards the accessible rings have $c_t=8$, and the
+others have $c_t=0$. Each full accessible ring has two points on
+each of its supporting diagonals.}
+
+\sub{The central diagonals}
+Use labels $S=x+y+1-n$ and $H=x-y$. On one color a label belongs
+to just one family if $n$ is even. For odd $n$, both families use
+the same parity. Count lines from the two families separately.
+Each line has two slots. An empty line costs two vacancies.
+
+For $n\ge100$, among all the lines on the chosen color with absolute
+label at most $0.24n$, there are at most \textbf{three vacancies}
+in total. Thus at most one line is empty. For a placement of
+$\lfloor\alpha n\rfloor$ points or more with $n\ge200$, at most one vacancy occurs.
+
+These are restrictions on any proposed construction. They apply even
+when only rows, columns and the two diagonal directions have capacity
+two.
+
+{\small\color{sage}Research draft developed with OpenAI Codex. The derivation
+uses the four-direction prices of Prellberg and Alswek123. No priority claim.}
+\subpage{From prices to diagonal counts}{price}
+On the chosen color, give every line two slots. Let $v_t$ be
+the number unused on diagonals of absolute label at most $t$.
+For the range used here the number of such lines is
+\[
+ b_t=\begin{cases}
+  2t+1&n\text{ even},\\
+  2t+2&n\text{ odd and }t\equiv e\pmod2,\\
+  2t&n\text{ odd and }t\not\equiv e\pmod2,
+ \end{cases}
+\]
+where $e=(x+y)\bmod 2$. Indeed $H\equiv e$ and $S\equiv e+1-n$
+modulo two. Each label of the right parity occurs. Every site has
+$|S|+|H|\le n-1$ and Manhattan distance $\max(|S|,|H|)$.
+For $t\ge\lfloor(n-1)/2\rfloor$ each site hits at least one of the
+counted lines. Those with distance at most $t$ hit two. Thus
+\[
+                  m+D_t=2b_t-v_t.
+\]
+At $t\ge n/2$, subtracting the previous identity gives the ring
+population $c_t-(v_t-v_{t-1})$. The shortfalls telescope.
+
+\sub{Price input}
+Pages 5--7 of the companion \emph{Dyadic obstructions on the
+checkerboard} give nonnegative prices for the four families.
+Each selected site uses slots of total price at least $T$,
+where $0<T<0.79646$. Page 2 of \emph{Moments of a near-optimal
+placement} bounds the sum of all slot prices by
+$\alpha nT+4/(3n)$. Thus the unused price is at most
+\[
+              (\alpha n-m)T+4/(3n)
+       \ <\  2\cdot0.79646+4/(3n).
+\]
+Each unused diagonal slot at label $u$ costs $P(1-|u|/n)$.
+The relevant lower bounds are
+\[
+\begin{array}{c|ccc}
+ |u|/n\text{ at most}&0.24&0.50&0.60\\ \hline
+ \text{price strictly above}&0.4024&0.25&0.184
+\end{array}
+\]
+For $n\ge100$ the budget is less than $1.607$. The entries rule
+out 4, 7 and 9 vacancies respectively. With $m\ge\lfloor\alpha n\rfloor$
+the budget is less than $0.804$ for $n\ge200$, ruling out two vacancies in the first column.
+
+\subpage{Explicit prices and a density statement}{proof}
+Here are checks on the numerical bounds using the notation of
+\emph{Dyadic obstructions}. Put $p=1-\alpha/2$,
+$a=\ell-p$ and $\lambda=1-d=c-p$. Its parameter bounds give
+\[
+ 0.21158<p<0.21159,\quad 0.58395<a<0.58397,
+ \quad 0.33069<\lambda<0.33071 .
+\]
+The three pieces of the price on $p\le z\le1$ simplify to
+\[
+P(z)=
+\begin{cases}
+ (z-p)(2a-z+p),&z\le c,\\
+ \lambda(2a-\lambda)+a(z-c),&c\le z\le d,\\
+ P(1)-(1-z)^2,&d\le z,
+\end{cases}
+\qquad P(1)>0.46 .
+\]
+For the last equality expand the quadratic using $a+j=2\lambda$.
+The lower bound at 1 follows from the companion arithmetic check.
+All three pieces are increasing, since $\lambda<a$. The bounds
+in the table follow by substitution of $z=0.76,0.50,0.40$.
+For the latter two values use
+$(z-0.21159)(1.16790-z+0.21159)$. This proves the claims on page 1.
+
+\sub{When every line in a central band must be occupied}
+Write $\theta=\alpha n-\lfloor\alpha n\rfloor$. For $m$ at least
+the original target and $r\le0.33$ the same argument gives
+\[
+      (P(1)-r^2)\,v_{\lfloor rn\rfloor}
+               \le (1+\theta)T+\frac4{3n}.
+\]
+\boxit{For $n\ge400$ with $\theta\le0.05$, all diagonals of absolute
+label at most $n/5$ must be occupied and at most one has a single
+point. Indeed the right hand side is below $0.84$ while each slot
+costs more than $0.42$.}
+
+The sides satisfying this sufficient condition have natural density
+$1/20$ by equidistribution of irrational rotations. The rational
+root theorem gives irrationality, since $401$ is prime and the
+interval $(1.57682,1.57683)$ contains no multiple of $1/401$.
+
+{\small\color{sage}The numerical inputs can be checked with
+\texttt{python3 -B geometry/check\_prices.py}. The original price
+sources are cited in the two companion notes. These statements give
+necessary conditions and do not prove existence.}
+\end{document}

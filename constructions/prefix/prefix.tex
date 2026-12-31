@@ -1,0 +1,194 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=22mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{blue}{HTML}{143147}
+\definecolor{sea}{HTML}{006656}
+\definecolor{fog}{HTML}{E8F4F0}
+\definecolor{slate}{HTML}{486174}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={Averaging prefixes of an ordered sweep}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}Discrete geometry\enspace / \enspace No-three-in-line}
+\fancyhead[R]{\small\sffamily\color{sea}RESEARCH DRAFT}
+\fancyfoot[L]{\small\sffamily\color{slate}Sweep limits\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{blue}\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\D}{D_{\rm mono}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\link}[2]{\href{#1}{#2}}
+\newcommand{\e}{\varepsilon}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}[1]{{\bf1}_{\{#1\}}}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\Gg}{\mathcal G}
+\newcommand{\mmm}{\mathcal M}
+\begin{document}
+\hd{Averaging prefixes of an ordered sweep}
+
+On the $n$ by $n$ square grid give the sites a total order and masses $0\le m_i\le C/n$ for fixed $C\ge1$. Suppose every row and column has mass at most $2+o(1)$ and suppose uniformly at each positive site
+\[
+ R_v=\sum_{\substack{j\prec i\prec v\\j,i,v\text{ collinear}}}m_jm_i
+       \le (1+o(1))\log n .
+\]
+Write $M_n=n^{-1}\sum m_i$. For the one-color result assume in addition that all supported sites have the same parity of $x+y$ and every diagonal of slope $\pm1$ has mass at most $2+o(1)$.
+
+\boxit{\textbf{Proposition, using the analytic inputs in [1--3].}
+\[
+ \limsup M_n <
+ \begin{cases}
+  1.359673-0.0512/C & \text{on one checkerboard color},\\
+  1.86671-0.0797/C & \text{on the ordinary grid}.
+ \end{cases}
+\]
+For one color with $C=4$, the upper bound is $1.346873$.}
+
+\sub{Which part of the proof changes?}
+Alswek [1] uses an initial segment of the sweep, called a prefix, to strengthen an average bound on the ordinary grid to $1.86671-0.078/C$. For one color, [2] gives $1.3597$ under an average risk condition. We use its projection estimates on the rotated checkerboard. Both calculations here use the stronger pointwise hypothesis above.
+
+The change is to use a distribution of prefixes. The coefficients in a line inequality can then vary across the prefixes. This improves the deduction from the same quadratic estimate. All three inputs are research drafts. We have replayed the projection checks used here and give a separate rational verifier for the new constants.
+
+\lead{Batches} The same result applies when groups are processed together, provided each nonsingleton group is on a line of bounded mass and comes last on that line. Break ties arbitrarily. Two points from a previous group cannot lie on a line with a later pivot. Any new pairs counted at a pivot in a tied group are on its own line, adding only $O(1)$ to its risk.
+
+\lead{Scope} The question is how much mass can satisfy the sufficient sweep condition of Prellberg [4]. These are limits on that condition. They do not upper-bound the size of an arbitrary legal placement. In particular the proposed lower bound $\lfloor1.5768233968\ldots n\rfloor-1$ on one color remains open.
+
+{\small\color{slate}Research draft for independent review. Developed with OpenAI Codex.}
+\newpage
+\hd{1\quad The mixture inequality}
+Let $X$ have probability density $6(2-x)/x^4$ on $[1,4/3]$. Direct integration gives
+\[
+             \E X=9/8,\qquad \E X^{-2}=2061/2560.
+\]
+If $A\ge0$, $v$ is real and $0\le B_x\le A$ is a measurable function of $x$, then
+\[
+ A^3-\E B_X^3\ \ge\
+    3vA-2v_+^{3/2}-\sqrt{v_+}\,\E[X B_X^2].                          \tag{1}
+\]
+For $v\le0$ this is immediate. Otherwise scale $A,B$ by $\sqrt v$ to reduce to $v=1$. At fixed $x$, the maximum of $b^3-xb^2$ over $0\le b\le A$ is attained at an endpoint. So it suffices to show
+\[
+                       A^2\,\E(A-X)_+\le A^3-3A+2 .
+\]
+For $A\le1$ the left side vanishes and the right side is $(A-1)^2(A+2)$. Between $1$ and $4/3$ equality holds. Indeed the derivative of $\E(A-X)_+$ is the distribution function $1+3/A^2-4/A^3$ there, giving $A-3/A+2/A^2$ for the expectation. Above $4/3$ the difference of the right and left sides is $(3A-4)^2/8$.
+
+\sub{Why use several prefixes?}
+With just one prefix, the coefficient $X$ of the quadratic penalty in (1) would have to be at least $9/8$, by setting $A=B=4/3$ at $v=1$. The distribution above permits smaller coefficients on some prefixes. We will choose their masses proportional to $X^{-2}$. The resulting improvement in the size of the subtracted term, relative to using the optimally sized single prefix with the same estimates, is
+\[
+            \frac{2061/2560}{(8/9)^2}=1.018927\ldots .
+\]
+This comparison concerns the quadratic penalty. The overall change in the ceiling is much smaller.
+
+\newpage
+\hd{2\quad Summing the inequality over lines}
+
+Pass to a subsequence with $M_n\to M$. We can assume $M>1$. Let the prefix for $x$ contain the first $a(x)n$ units of mass, stopping after the site that reaches this threshold. Here $0<a(x)<1$ and the overshoot is at most $C/n$.
+
+For a collection of primitive integer normals $w$, one per direction with $\|w\|_\infty\le n$, consider all levels $\ell$ meeting the grid. We may pad with additional empty levels. Write $A_\ell$ for total mass and $B_\ell(x)$ for prefix mass. In the checkerboard case these normals refer to the rotated coordinates described in Section 4. Set
+\[
+          \langle f\rangle_n=\frac{\pi^2}{6n\log n}\sum_\ell f_\ell .
+\]
+
+\lead{The cubic upper bound} The mass product of each collinear triple of distinct sites is counted at its latest site. Subtracting the prefix leaves triples whose latest site is outside it. Thus
+\[
+ \langle A^3-B(x)^3\rangle_n\le \pi^2(M_n-a(x))+o(1).             \tag{2}
+\]
+Indeed on each line the correction for repeated sites in the cube is at most $3(C/n)A_\ell^2$. For a normal of height $h=\|w\|_\infty$ the site spacing gives $A_\ell=O_C(1/h)$. Summing over levels and the $O(h)$ normals of height $h$, then over $h\le n$, gives $O_C(n)$ total correction. Thus the error in (2) is uniform.
+
+\lead{The quadratic input} Use equation (3) of [1], with the normalization in [3]. It gives
+\[
+ \limsup_n\left\langle \frac{B_\ell(x)^2}{|w|}\right\rangle_n
+ \le D\sqrt C\,a(x)^{3/2},\qquad D=\frac{1.19\cdot16}{3\cdot1.77245}.
+                                                               \tag{3}
+\]
+Here $|w|$ denotes Euclidean length and $1.77245<\sqrt\pi$. The input applies to the array $nm_i$ on the prefix, zero elsewhere, with all normals allowed. Restriction follows by positivity. The same height count gives a uniform $O_C(1)$ bound for the left side before taking limits, allowing integration of the limsup upper bound by reverse Fatou.
+
+\newpage
+\hd{3\quad Choosing the mass of each prefix}
+
+Suppose there are real $v_\ell$ with fixed constants $S>\pi^2$, $K>0$, $L>0$ such that
+\[
+ \liminf_n\langle 3v A-2v_+^{3/2}\rangle_n\ge SM-K,
+ \qquad |w|\sqrt{(v_\ell)_+}\le L.                                    \tag{4}
+\]
+Take $P=(355/113)^2>\pi^2$. In both applications $S>P$. By (1)--(4),
+\[
+ (S-P)M\le K-\E\big[P a(X)-LD\sqrt C\,X a(X)^{3/2}\big].
+\]
+Replacing $\pi^2$ by $P$ on the right of (2) is valid as $M>1$. For each $x$ maximize the bracket by taking
+\[
+             U=\left(\frac{2P}{3LD}\right)^2,\qquad
+             a(x)=\frac{U}{Cx^2}.
+\]
+In each case $U<1$. The result is
+\[
+                M\le\frac{K}{S-P}
+                   -\frac{P U}{3C(S-P)}\frac{2061}{2560}.              \tag{5}
+\]
+
+\sub{The ordinary grid}
+Use all primitive normals of height at most $n$. In the notation of [1], Section 4, take $v_\ell=g/|w|^2$. Indeed its line function is $|w|A_\ell$, so the projection estimates in [1] are exactly (4) with
+\begin{align*}
+ c&=1.867,\qquad z=0.3983753546458099,\quad E=10^{-12},\\
+ H&=0.041374155293,\qquad G=0.708097118847,\\
+ S&=12c^2(2z-E),\qquad K=48c^2 H+8c^3G,\qquad L=1.171c.
+\end{align*}
+The upper bound for $L$ uses the Bernstein estimate in the verifier of [1]. These constants give $U<0.707$ and the ordinary bound on the first page by rational arithmetic.
+
+\newpage
+\hd{4\quad The one-color calculation}
+On a single color use coordinates $((i+j)/2,(i-j)/2)$, translated so both minima are zero. They are integral after translation and fit in an $n$ by $n$ grid. This bijection onto the image preserves collinearity, site weights, total mass and prefixes, as required in (3).
+
+Take the four charts of original primitive normals $N=(b,\pm a)$ or $(\pm a,b)$ for $0<a<b\le n/2$. Let $e=2$ if both entries are odd and $1$ otherwise. The new normal is
+\[
+  w=(N_1+N_2,N_1-N_2)/e,\qquad
+  |w|=\sqrt2\,b\sqrt{1+t^2}/e,\qquad t=a/b.
+\]
+It is primitive because any common divisor before division divides $2N_1$ and $2N_2$. Distinct directions stay distinct, and the new heights are at most $n$. The cutoff $n/2$ has the same leading logarithm as $n$.
+
+\sub{Using the projection table}
+Use \texttt{dm5} of [2], pages 14--16, with its notation $s=(1-t)/2$, offset $W_\ell$ and nonnegative piecewise linear function $q_s$. Put
+\[
+ \lambda=0.67986,\qquad v_\ell=\lambda^2(e/b)^2 q_s(W_\ell).
+\]
+Our $v_\ell$ is the square of the tangent parameter in [2]. The two projection inequalities there, before optimizing $\lambda$, give
+\begin{align*}
+ \liminf_n\langle v A\rangle_n&\ge 8\lambda^2(ZM-F),\\
+ \limsup_n\langle v^{3/2}\rangle_n&\le16\lambda^3G,
+\end{align*}
+where $Z=2.841300$, $F=3625461/15500000$ and $G<2.669247$. Only this step needs the four basic line capacities.
+
+Thus $S=24\lambda^2 Z$ and $K=24\lambda^2 F+32\lambda^3(2.669247)$ work in (4). Since $|w|^2v_\ell=2\lambda^2(1+t^2)q_s(W_\ell)$, the bin maxima give $L=2.8392$. Formula (5) now yields $M<1.359673-0.0512/C$. \hfill$\square$
+
+\newpage
+\hd{5\quad Verification and references}
+
+\lead{The numerical check} Run \texttt{check.py} with the path to the fixed \texttt{dm5.dat} as its only argument. It checks the hash, the $F$ integral by the trapezoid rule, and the upper bound for $G$ by exact upper sums of the integrals on each linear piece. For endpoints $a<b$ in table units the mean of the power $3/2$ on the piece before scaling is
+\[
+                      \frac{2(b^2\sqrt b-a^2\sqrt a)}{5(b-a)}.
+\]
+For equal endpoints use $a\sqrt a$. The program encloses roots with integer square roots and rescales by $10^{-9}$. In bin $j$ starting at zero, use $t\le1-j/72$ to bound $L$. The two moments of $X$ and the final substitutions into (5) are checked with rational numbers. The verifier uses $\pi<355/113$ and $\pi>3.14159$.
+
+\lead{What was replayed} For [2] both of its spatial programs gave the lower bound $2.841300$ for the pointwise test. Their leaf counts were $56{,}190$ and $116{,}502$. For [1] the supplied verifier passed the tree arithmetic and the polynomial projection estimates. This numerical verification still relies on the analytic arguments of [1--3], including the reduction of arbitrary arrays to periodic profiles for (3).
+
+\sub{References}
+{\small
+The links to Alswek's repository use revision \texttt{cd10499}. They are draft results developed with OpenAI Codex. The companion README gives reproduction commands.
+
+[1] Alswek, \link{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/cd104994c78e1ee00438546f65556e89fe9f1cdb/followup/sweeps/proof.md}{\emph{A prefix bound for arbitrary ordered grid sweeps}}, 13 December 2026. Sections 2--4 give the quadratic estimate, the one-prefix line inequality and the ordinary dual.
+
+[2] Alswek, \link{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/cd104994c78e1ee00438546f65556e89fe9f1cdb/followup/mono/barrier}{\emph{Which directions force a triple?}}, 17 December 2026. Theorem 4 and its projection estimates.
+
+[3] Alswek, \link{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/cd104994c78e1ee00438546f65556e89fe9f1cdb/followup/sweeps/periodic.md}{\emph{Reduction of ordered grid sweeps to finite periodic tables}}, 13 December 2026. Sections 2--4.
+
+[4] T. Prellberg, \link{https://arxiv.org/abs/2612.12629v1}{\emph{A discrete wavefront construction for the no-three-in-line problem}}, 7 December 2026. Theorem 2.
+}
+\end{document}

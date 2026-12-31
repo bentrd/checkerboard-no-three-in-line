@@ -1,0 +1,615 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=16pt]{geometry}
+\usepackage{fontspec,tikz,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\IfFileExists{fonts/Serif700.ttf}{
+\setmainfont{Serif400.ttf}[Path=fonts/,BoldFont=Serif700.ttf,ItalicFont=Italic400.ttf]
+\setsansfont{PS400.ttf}[Path=fonts/,BoldFont=PS700.ttf]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}}
+\definecolor{ink}{HTML}{302F2B}
+\definecolor{sage}{HTML}{405F51}
+\definecolor{fog}{HTML}{EBEFE8}
+\definecolor{umber}{HTML}{974D37}
+\definecolor{paper}{HTML}{FCFAF5}
+\pagecolor{paper}
+\hypersetup{colorlinks=true,urlcolor=sage,pdftitle={What local tests can certify}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sage}Discrete geometry\enspace / \enspace Checkerboard no-three-in-line}
+\fancyhead[R]{\small\sffamily\color{umber}RESEARCH DRAFT}
+\fancyfoot[L]{\small\sffamily\color{sage}Local tests\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sage}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{ink}\fontsize{21}{26}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sage}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{umber}#1.}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\e}{\varepsilon}
+\newcommand{\DM}{D_e(M,N)}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\EE}{\widetilde{\mathbb E}}
+\newcommand{\subpage}[2]{\newpage\pdfbookmark[0]{#1}{#2}\hd{#1}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\bb}{\mathbb}
+\newcommand{\TT}{^{\mathsf T}}
+\newcommand{\calH}{\mathcal H}
+\begin{document}\color{ink}
+\pdfbookmark[0]{What local tests can certify}{start}
+\hd{What local tests can certify}
+{\sffamily\color{sage}No three in line on a checkerboard \quad / \quad Research draft}
+
+Take any subset of the $n\times n$ lattice as available sites. A placement
+selects sites with at most two on every straight line. We are particularly
+interested in the sites of one prescribed parity of $i+j$ and a proposed
+size of $\lfloor\alpha n\rfloor-1$, with $\alpha=1.57682339687\ldots$ the
+middle root of $401t^3-1744t^2+2240t-768$.
+
+\boxit{\textbf{The finite result.} On the $28\times28$ board, size 43
+passes all the following tests with one common table of first and second
+moments.
+\begin{itemize}
+\item Fixed cardinality, including after conditioning on one site.
+\item A positive semidefinite moment matrix and all pairwise products
+of the original linear slacks.
+\item An honest probability law on every set of four sites and on every
+line together with any one extra site, reproducing the entire first
+and second moment table on that set.
+\end{itemize}
+These local laws need only agree up to order two.}
+
+In particular the specified tests cannot settle whether 43 is
+impossible. In fact the table itself cannot come from any distribution
+over legal placements of size 43. A short proof on page 14 uses just
+one diagonal and a list of integer weights.
+
+\sub{Two results for growing boards}
+For diffuse fractional weights of linear mass $m$, the positive
+semidefinite pair test admits $m-O(1)$ for large boards. A separate
+construction passes a Sherali--Adams test using $r$ sites at a time
+at size $m-O(r)$ for $r\le n^{1-\varepsilon}$, and at size
+$m-O(r\sqrt{\log n})$ over a larger range.
+In particular fixed orders in this linear hierarchy leave only a
+bounded loss from $\alpha n$ on the checkerboard, using the cited
+fractional result. The two constructions have different guarantees.
+
+{\small\color{sage}Developed with OpenAI Codex. The mathematical arguments
+and computational certificates are supplied for independent review.
+No priority claim.}
+\subpage{The pair test at side 28}{pair}
+Use Boolean variables $Z_i$ indexed by available sites, with $Z_i^2=Z_i$.
+A table $(x,Y)$ defines a linear evaluation $\EE$ on polynomials of
+degree at most two by
+\[
+ \EE 1=1,\quad \EE Z_i=x_i,\quad \EE Z_i Z_j=Y_{ij}.
+\]
+For a line $L$ write $U_L=\sum_{i\in L} Z_i$ and $a_L=\EE U_L$.
+The pair test at size $k$ requires
+\[
+ Y=Y\TT,\quad Y_{ii}=x_i,\quad \sum_i x_i=k,\quad
+ Y\one=kx,\quad Y-xx\TT\succeq0.
+\]
+It also requires nonnegative evaluations of the slacks
+$Z_i,1-Z_i,2-U_L$ and of every product of two such slacks.
+These requirements are necessary by evaluating at any one placement.
+Every square of a real affine polynomial has nonnegative evaluation.
+
+\sub{Four sites at a time}
+The exact certificate for $k=43$ has
+\[
+  0<x_i<0.256,\qquad 0<3Y_{ij}<\min(x_i,x_j)\quad (i\ne j).
+\]
+Also $Y_{ij}>0.01$ for distinct sites with both $x_i,x_j\ge0.2$.
+On a set $B$ of at most four sites give each pair probability $Y_{ij}$
+of being the entire selection. Give singleton $i$ probability
+$x_i-\sum_{j\in B\setminus\{i\}}Y_{ij}$ and the empty set the rest,
+\[
+                     1-\sum_{i\in B}x_i+\sum_{i<j\in B}Y_{ij}.
+\]
+The singleton weights are positive. If the total of the $x_i$ exceeds one,
+there are four sites and each has $x_i>0.2$. The six pair terms then
+sum to more than $0.06$, exceeding the possible deficit of $0.024$.
+Hence this is a genuine probability distribution on legal selections.
+
+\sub{An entire line}
+The same formula on $L$ specifies the unique law on subsets of size at
+most two with these moments. The singleton probabilities are
+$\EE[Z_i(2-U_L)]$ for $i\in L$. Nonnegativity of the empty probability
+$\EE[(2-U_L)(1-U_L)]/2$ is checked separately. Two-site and shorter
+lines need no separate test, since their capacity slacks are sums of
+site slacks and nonnegative constants.
+\subpage{One extra site on every line}{flow}
+Let $L$ contain at least three sites and $v$ be outside $L$. A triple
+from $L\cup\{v\}$ is collinear only if it lies on $L$.
+Add two dummy vertices to represent vacancies in the two slots on
+the line. Form a symmetric zero-diagonal matrix $P$ of edge weights.
+For real sites put $P_{ij}=Y_{ij}$ for $i\ne j$. Split the singleton
+probability of each $i$ equally between its edges to the two dummies.
+Give the edge between the dummies the empty probability. The total
+over unordered edges is one.
+
+\boxit{\textbf{Joint law criterion.} Put $d_i=Y_{iv}$ for real $i\in L$ and
+give each dummy the same demand
+\[
+                     d_* = x_v-\tfrac12\sum_{i\in L}Y_{iv}.
+\]
+It suffices to find a directed flow matrix $F$ with $0\le F\le P$
+entrywise and both row and column sums $d$.}
+
+Indeed $Q=(F+F\TT)/2$ is symmetric with those same sums.
+Give each unordered edge mass $Q_{ij}$ with $v$ selected and
+$P_{ij}-Q_{ij}$ without it. The first collection has total mass
+$\sum d_i/2=x_v$ including the dummy demands. Forgetting the dummies
+now gives all requested moments. Conversely any such extension gives
+a feasible flow by splitting the dummy assignments symmetrically.
+
+\sub{Finite verification}
+Take a left and right copy of the vertices. Give source and sink arcs
+capacities $d_i$ and give each left-to-right arc capacity $P_{ij}$.
+After multiplication by twice the common denominator all capacities
+are integers. The verifier sends $\sum d_i$ units in unscaled terms.
+At full flow every source and sink arc is saturated. Reverse arcs in
+the residual graph permit cancellation.
+
+The checker generates 6,517 lines of at least three sites and verifies
+all 2,529,610 choices of a line and an outside site. The shorter lines
+were already covered by the four-site law.
+Independent reflection in one coordinate transfers the even-color
+certificate to the odd color.
+
+\lead{Scope} For example, a quadratic inequality valid for every
+legal subset of one line and one outside site must pass. Local laws on
+different sets need not give the same third moments, even on a common
+noncollinear triple.
+\subpage{Auditing the finite certificate}{audit}
+Order the 392 even-color sites lexicographically in zero-based
+coordinates. The file \texttt{pair.xz} lists the side, size and
+denominator $d=10^9$, then upper triangular entries of an integer
+matrix $W$ in row order. Keep the first representative of each orbit
+under transposition of the board and rotation by $180^\circ$.
+This gives 19,502 entries. These are exploratory rounded values.
+Only the corrected rational table is used for the proof.
+
+\sub{Restoring the row sums}
+Write $b=392$, $k=43$, $r_i=kW_{ii}-\sum_j W_{ij}$ and $R=\sum_i r_i$.
+Set $x_i=Y_{ii}=W_{ii}/d$ and for distinct $i,j$ set
+\[
+ dY_{ij}=W_{ij}+\frac{r_i+r_j-R/(b-1)}{b-2}.
+\]
+The additions have row sums $r_i$. With common denominator
+$D=d(b-1)(b-2)$ the verifier works entirely with integers.
+
+\sub{Positivity without floating point}
+The verifier proves $Y$ positive definite. The row equations give
+$\one\TT Y\one=k^2$, so Cauchy--Schwarz in this inner product
+implies $Y-xx\TT\succeq0$.
+
+Start with $DY$. At each step require a positive first pivot $a$.
+For remaining column $b'$ and block $H$ form
+\[
+ H-\big\lfloor b'(b')\TT/a\big\rfloor -s I,
+\]
+where the floor is entrywise and $s$ is the new order. This is a
+lower bound in positive semidefinite order for the Schur complement.
+Indeed the discarded fractional parts form a symmetric matrix of
+operator norm at most $s$ by the row sum bound. Positive pivots to
+the end therefore suffice by backwards induction.
+
+\sub{Line constraints}
+For a pair of line slacks the verifier checks
+$\sum_{i\in L,j\in H}Y_{ij}\ge 2(a_L+a_H)-4$ whenever the right side is
+positive. Otherwise entrywise nonnegativity suffices. For a repeated
+line use positivity of squares. In total 465,103 distinct line pairs
+require this test. The complete replay instructions accompany the code.
+\subpage{What happens at higher orders}{sa}
+Consider the linear relaxation with $0\le Z_i\le1$, $U_L\le2$
+on every line, and $\sum Z_i=K$. Define the order-$r$ test as follows.
+Give every monomial involving at most $r$ distinct sites a consistent
+value, using $Z_i^2=Z_i$. Require $\EE 1=1$ and nonnegative values
+for all products of at most $r$ literals $Z_i$ or $1-Z_i$.
+Multiply any original linear inequality or equation by any product
+of at most $r-1$ literals and require it under the same linear
+evaluation. This specifies the degree convention for the
+Sherali--Adams relaxation here. It does not impose a semidefinite test.
+
+\sub{Input for the two asymptotic results}
+Suppose weights $w_i$ on available lattice sites satisfy
+\[
+  0\le w_i\le C/n,\quad A_L=\sum_{i\in L}w_i\le2,\qquad
+  m=\sum_i w_i\ge c n
+\]
+for fixed $c,C>0$. We have $m\le2n$ by the column bound.
+All constants below may depend on $c,C$. Omit zero-weight sites,
+setting their variables to zero afterwards.
+
+\boxit{\textbf{Theorem 1.} For all sufficiently large $n$ and integers $r\ge2$ in
+the ranges below, the order-$r$ test passes at an integer size $K$ with
+\[
+ K\ge
+ \begin{cases}
+ m-O_\varepsilon(r),& r\le n^{1-\varepsilon},\ \varepsilon>0\text{ fixed},\\
+ m-O(r\sqrt{\log n}), & r\le c_0 n/\sqrt{\log n},
+ \end{cases}
+\]
+where $c_0>0$ is a sufficiently small constant.
+Every moment of a monomial containing a collinear triple vanishes.}
+
+\sub{The idea}
+Construct an actual random legal set of exactly $r$ points. We choose
+its law to bound the probability of extending any prescribed subset.
+The resulting moments can be rescaled to mass $K$, simultaneously
+for all degrees through $r$. There is no assumption that the rescaled
+moments extend to a joint law on the whole board.
+\subpage{Controlling extensions of every small set}{ext}
+For distinct sites $v,i$ write $h_{vi}$ for the largest absolute
+coordinate of the primitive integer direction from $v$ to $i$.
+The number of directions of height $h$ is at most $8h$, and each
+line in such a direction has weight at most $2C/h$.
+For $\tau\ge1$ call a set $S$ admissible if it is legal and satisfies
+\[
+           \sum_{\{u,v\}\subseteq B}\frac1{h_{uv}}\le\tau|B|
+                      \quad\text{for every } B\subseteq S .
+\]
+This is hereditary. Give an admissible set weight
+\[
+ W(S)=\prod_{i\in S} w_i\prod_{\{i,j\}\subseteq S}\gamma_{ij},
+ \qquad
+ \gamma_{ij}=
+ \begin{cases}
+  1/2 & A_{L_{ij}}>1,\\
+  1   & \text{otherwise}.
+ \end{cases}
+\]
+Set $W(S)=0$ for all other sets. For admissible $S$, $|S|<r$, we claim
+\[
+           \sum_{v\notin S}\frac{W(S\cup\{v\})}{W(S)}\ge m-\Delta,
+           \tag{1}
+\]
+with $\Delta=O(r)$ in the first range using $\tau=1$,
+and $\Delta=O(r\sqrt{\log n})$ in the second using
+$\tau=\sqrt{\log n}$.
+
+\sub{Counting the losses}
+Omitting $S$ costs at most $Cr/n$. At each of its sites only boundedly
+many lines have mass above one, since they have bounded height.
+Excluding these entire lines costs $O(r)$ and removes any new penalty
+factor. Lines through two sites of $S$ cost at most $2C\tau r$
+by the hereditary bound applied to $S$ itself.
+
+For a new point $v$ it suffices to have
+$B_v=\sum_{i\in S}1/h_{vi}\le\tau$ to preserve the bound on all
+subsets. In the second range the total mass of exceptions is at most
+\[
+ \frac1\tau\sum_{v\notin S}w_v B_v
+       \le \frac{|S|}{\tau}\sum_{h=1}^n 8h\frac{2C}{h^2}
+       =O(r\sqrt{\log n}).
+\]
+The remaining sites contribute their full weight to (1).
+\subpage{A second moment saves the logarithm}{second}
+For $\tau=1$ expand $\sum_{v\notin S} w_v B_v^2$.
+The terms using the same $i\in S$ twice contribute in total at most
+\[
+           |S|\sum_{h=1}^n 8h\frac{2C}{h^3}=O(r).
+\]
+For distinct $i,j\in S$ the terms on their joining line have sum at
+most $2C/h_{ij}^3$ per ordered pair. Summing costs $O(r)$, since
+$1/h^3\le1/h$ and $S$ is admissible. For the other terms we use
+the following uniform estimate, also used in the companion
+repeated-trial argument:
+\[
+           \sum_{v\notin L_{ij}}\frac1{h_{vi}h_{vj}}\le n^{o(1)}.
+           \tag{2}
+\]
+Here the sum may run over the whole square grid. Multiplication by
+$C/n$ and summation over ordered pairs gives $O(r)$ for
+$r\le n^{1-\varepsilon}$. Thus the mass where $B_v>1$ is $O(r)$,
+proving (1).
+
+\sub{Proof of (2)}
+On a lattice line missing $j$, write $v=v_0+ta$ with primitive
+step $a$ of height $H$. For $g=\gcd(v-j)$, the gcd of the two
+coordinates, we have
+\[
+        g\mid\det(v_0-j,a)\ne0.
+\]
+We need only lines containing at least two board sites, so $v_0$
+can be on the board and the determinant is at most $2n^2$ in
+absolute value. The divisor bound gives $n^{o(1)}$ possible $g$.
+For each, primitivity fixes $t$ in one residue class modulo $g$.
+If $h_{vj}\le B$, then $v$ is within maximum distance $gB$ of $j$,
+so there are at most $1+2B/H$ such $t$.
+
+Take dyadic bins $h_{vi}\in[A,2A)$, $h_{vj}\in[B,2B)$ with $A\le B$.
+There are $O(A^2)$ possible lines through $i$. Off $L_{ij}$ they miss
+$j$, so each gives at most $n^{o(1)}O(B/A)$ choices of $v$ by the
+preceding count. Each contributes at most $1/(AB)$. Sum over bins
+and exchange $i,j$ to prove (2).
+\subpage{Rescaling a random legal set}{scale}
+Choose $T$ of size $r$ with probability proportional to $W(T)$.
+By (1) every admissible subset of size at most $r$ occurs with
+positive probability, taking $c_0$ small and $n$ sufficiently large.
+For admissible $S$ of size $s<r$ and $v\notin S$,
+\[
+ \Pr(v\in T\mid S\subseteq T)\le
+ \frac{(r-s)w_v}{m-\Delta}\prod_{i\in S}\gamma_{iv}.
+\]
+Indeed, sum the weights of all $(r-1)$-sets containing $S$ times
+their extension sums (1), omitting zero-weight sets. Every $r$-set
+containing $S$ occurs $r-s$ times. The part extending by $v$ counts
+each $r$-set containing $S\cup\{v\}$ once and has extension factor
+at most $w_v\prod_{i\in S}\gamma_{iv}$.
+
+Take $K=\lfloor(m-\Delta)(1-Cr/n)\rfloor$, which is at least $r$ for
+large $n$ in the stated ranges. With falling factorials define
+\[
+ y_S=\EE\prod_{i\in S}Z_i
+    =\frac{(K)_s}{(r)_s}\Pr(S\subseteq T).
+\]
+The ratio $y_{S+v}/y_S$ is at most
+$(1-Cr/n)w_v\prod_{i\in S}\gamma_{iv}$ when defined. Zero moments
+remain zero on extensions. Also
+$\sum_{v\notin S} y_{S+v}=(K-s)y_S$, giving the cardinality equations.
+
+\sub{Conditioning on absent sites}
+Write $y_{S,B}$ for the evaluation also requiring a disjoint list $B$
+absent. For $s+|B|\le r$ one has
+\[
+               (1-C|B|/n)y_S\le y_{S,B}\le y_S.
+\]
+Induct on $|B|$ using
+$y_{S,B+b}=y_{S,B}-y_{S+b,B}$ and the ratio bound.
+This proves all literal inequalities. For $s+|B|<r$ with positive
+denominator it also gives
+\[
+   y_{S+v,B}/y_{S,B}\le w_v\prod_{i\in S}\gamma_{iv},\qquad v\notin S\cup B .
+\]
+On a line disjoint from $S$ the sum is at most two. With one site of
+$S$ the added sum is at most one by the penalty. With two, all additions
+vanish. This proves Theorem 1.\hfill$\square$
+\subpage{A positive semidefinite construction}{psd}
+\boxit{\textbf{Theorem 2.} Under the same assumptions on $w$, there is
+an integer $K\ge m-O(1)$ passing the pair test for all large $n$.
+One can also realize the resulting moments on every line with one
+extra site and on every set of at most $\delta n$ arbitrary sites,
+for some $\delta>0$. Each of these laws is local.}
+
+\sub{Scaling and notation}
+Choose a sufficiently large constant $B$ depending only on $c,C$.
+Put $K=\lfloor m-2B\rfloor$ and $x_i=K w_i/m$. Every line has mass
+$a_L=\sum_{i\in L}x_i$ and slack $\lambda_L=2-a_L\ge B/n$ since $m\le2n$.
+Let $H$ have one indicator row for each heavy line, defined by $a_L\ge1/2$.
+There are at most $J=O_C(1)$ heavy lines through a site by the height
+bound, and at most $2JK$ altogether. Write $\Lambda$ for the diagonal
+matrix of heavy slacks and $h_i$ for column $i$ of $H$.
+
+\sub{Controlling the variances}
+Temporarily choose positive $d_i$ with
+$|d_i/x_i-1|\le D_0/n$, where the constant $D_0$ will be fixed below.
+Put $D=\operatorname{diag}(d)$, $t=\sum d_i$, $b=Hd$ and
+\[
+ P=D-dd\TT/t,\qquad R=\Lambda+HPH\TT,\qquad
+ V=P-PH\TT R^{-1}HP .
+\]
+Then $P,V$ are positive semidefinite and annihilate $\one$.
+For $P$ this is weighted centering. For $V$ take the Schur complement of
+$R$ in the block matrix with rows $(P,PH\TT)$ and $(HP,R)$,
+which is a congruence of $P$ plus a positive semidefinite term.
+We will obtain $\operatorname{diag}V=x-x^2$ entrywise, then set
+$Y=xx\TT+V$.
+
+\sub{Key estimate}
+Every entry of $R^{-1}-I/2$ can be made arbitrarily small by choosing
+$B$ large enough and then $n$ large. Importantly, the required choice of
+$B$ is independent of $D_0$.
+\subpage{An entrywise inverse estimate}{entry}
+Write $E=R-2I$. Off the diagonal, entries are $O(1/n)$ because
+distinct lines meet in at most one site and $b_L b_{L'}/t=O(1/n)$.
+Here the constants need only $c,C$ for $n$ sufficiently large given
+$B,D_0$. On the diagonal $E_{LL}=b_L-a_L-b_L^2/t=O_{D_0}(1/n)$.
+Thus each row of $E$ has squared Euclidean norm at most
+$C_1/n+O_{D_0}(1/n^2)$ with $C_1$ independent of $D_0,B$.
+Since $\|R^{-1}\|_2\le n/B$, the identity
+\[
+ R^{-1}=\tfrac12 I-\tfrac14 E+\tfrac14 E R^{-1}E
+\]
+proves the key estimate by Cauchy--Schwarz.
+
+\sub{From heavy lines to individual sites}
+Put $z_i=h_i-b/t$ and
+\[
+ T_{ij}=1/t+z_i\TT R^{-1}z_j,\qquad V_{ij}=d_i\mathbf1_{i=j}-d_i d_j T_{ij}.
+\]
+Each $z_i$ has $\ell^1$ norm at most $2J$. The entries of $b/t$ are
+$O(1/n)$. Taking $B$ and $n$ sufficiently large as above, we may
+simultaneously require the three entrywise errors
+\[
+ \left|R^{-1}_{LH}-\tfrac12\mathbf1_{L=H}\right|,\qquad
+ \left|(R^{-1}z_i)_L-\tfrac12\mathbf1_{i\in L}\right|,\qquad
+ \left|T_{ij}-\tfrac12 h_i\TT h_j\right|
+\]
+to be below $0.01$. In the first expression the second subscript denotes
+a heavy line. The final comparison uses
+$|z_i\TT z_j-h_i\TT h_j|=O(1/n)$.
+
+\sub{Choosing the diagonal exactly}
+Consider the continuous map on the box for $d$ with coordinates
+\[
+                d_i\longmapsto x_i(1-x_i)+d_i^2T_{ii}.
+\]
+We have $0\le T_{ii}\le J/2+1$ and $d_i\le2x_i$ for large $n$.
+Thus $D_0=C(2J+6)$ suffices for the map to preserve its box.
+Brouwer's fixed point theorem now gives $V_{ii}=x_i(1-x_i)$.
+The cardinality identities follow from $V\one=0$.
+\subpage{Checking capacity products}{products}
+Use the fixed point just constructed. For distinct sites $i,j$,
+$h_i\TT h_j$ is zero or one, so for large $n$
+\[
+             0.45 x_i x_j\le Y_{ij}\le 1.05 x_i x_j .
+\]
+This gives all products of site slacks since $\max x_i\le C/n$.
+It also realizes the moments on any set of at most $\delta n$ sites
+by the pair, singleton and empty probabilities on page 2. Indeed the
+sum of the $x_i$ there is at most $1/2$ if $\delta C\le1/2$,
+and each singleton has positive probability.
+
+\sub{Products involving a heavy line}
+Direct multiplication gives
+\[
+ VH\TT=PH\TT R^{-1}\Lambda,\qquad
+ HVH\TT=\Lambda-\Lambda R^{-1}\Lambda .
+\]
+In particular for a heavy line $L$,
+\[
+ \EE[Z_i(2-U_L)]
+   =\lambda_L\big(x_i-d_i (R^{-1}z_i)_L\big).
+\]
+The right hand side lies between $0.45\lambda_L x_i$ and
+$1.05\lambda_L x_i$, and is at most $\lambda_L$. This covers both
+site slacks. For distinct heavy lines $L,L'$ the product of their slacks
+has evaluation $\lambda_L\lambda_{L'}(1-R^{-1}_{LL'})>0$.
+Moreover
+\[
+ \EE[(2-U_L)(1-U_L)]/2
+          =\lambda_L^2(1-R^{-1}_{LL})/2\ \ge\ 0.24\lambda_L^2 .
+\]
+Thus the full line law has nonnegative entries.
+
+\sub{Light lines}
+For a light line $F$, $a_F<1/2$. We have
+$\EE[Z_i U_F]\le x_i(1+1.05a_F)<2x_i$. The other site slack follows
+from $\EE[(1-Z_i)U_F]\le a_F<2(1-x_i)$. A light line has positive
+empty probability since $1-a_F>0$. Two light lines have nonnegative
+slack product by $a_F+a_{F'}<2$. Finally for heavy $L$,
+\[
+       \EE[U_F(2-U_L)]\le1.05 a_F\lambda_L<2\lambda_L.
+\]
+Together with positivity of squares this proves all the pair tests.
+\subpage{Extending the line law}{extension}
+We verify the extra assertion of Theorem 2 for an outside site $v$.
+A light line $F$ can be treated directly. To place total probability
+$x_v$ with $v$ selected, take probability $Y_{iv}$ from the singleton
+of each $i\in F$ and take $x_v-\sum_{i\in F}Y_{iv}$ from the empty
+selection. The latter is nonnegative since $1.05a_F<1$. There is
+enough empty mass since $x_v<1/2$. Each singleton has probability
+at least $x_i(1-1.05a_F)$, more than $Y_{iv}$ for large $n$.
+Leave all remaining mass without $v$.
+
+\sub{Heavy lines and two dummy vertices}
+For a heavy line $L$ use the flow construction on page 3.
+Here write $q_i$ for the demand divided by $x_v$ including the dummy
+demands. Then $\sum q_i=2$. For real $i$, $q_i\le1.05x_i$.
+For either dummy
+\[
+ q_*=\frac{\EE[Z_v(2-U_L)]}{2x_v}\le 1.05\lambda_L/2 .
+\]
+Since $\lambda_L\le1.5$, every $q_i\le0.8$ for large $n$.
+All edge capacities for distinct vertices satisfy
+\[
+                         P_{ij}\ge 0.3 q_i q_j .
+\]
+For real pairs this follows from $Y_{ij}\ge0.45 x_i x_j$. A
+real-to-dummy edge has at least $0.225\lambda_L x_i$ and the
+dummy-to-dummy edge has at least $0.24\lambda_L^2$.
+
+For left indices $I$ and right indices $J'$, the cut condition for
+the desired flow is
+\[
+ \sum_{i\in I,\ j\in J'} P_{ij}\ge
+                  x_v\big(q(I)+q(J')-2\big).
+\]
+Here $q(I)$ denotes a sum. For a positive right side the larger sum
+is at least one. Supposing $q(J')\ge q(I)$, the left side is at
+least $0.3q(I)(q(J')-0.8)\ge0.06q(I)$, while the right side is at
+most $x_v q(I)$. Take $n$ large enough for $x_v\le0.06$ and interchange
+the sides for the other case.
+Max-flow min-cut proves existence and completes Theorem 2.\hfill$\square$
+\subpage{Applications to checkerboards}{use}
+\sub{A test with a known answer}
+On side 25 the companion exhaustive computation gives a maximum
+of 38 on both colors. On the odd color, the second certificate
+\texttt{side25.xz} passes the order-two test of page 5 at size 39,
+including the positive semidefinite condition as an extra requirement.
+It also gives the law of page 2 on every individual line. To check it,
+use the procedure of page 4 with the odd color, $b=312$, $k=39$,
+and the denominator in the file. There are 12,324 orbit entries and
+4,086 lines with at least three sites.
+
+This example is weaker than the side-28 result. For the two lines
+$y-x=15,19$, the product of the slacks has evaluation
+$-626105090094148/37599900001542560$.
+It fails the stronger pair test. We have no conclusion about other
+possible tables at size 39 under that stronger test.
+
+\sub{Squares and rectangles}
+The fractional checkerboard construction [1] gives
+$m=\alpha n-O(1/n)$ on either color with the required site bound.
+Theorem 1 therefore allows $\alpha n-O_r(1)$ for fixed $r$ and
+$\alpha n-o(n)$ whenever $r=o(n/\sqrt{\log n})$. Theorem 2 allows
+$\alpha n-O(1)$ separately. Neither estimate controls the constant
+well enough to pass the specific integer $\lfloor\alpha n\rfloor-1$
+for all $n$.
+
+On an $M\times N$ rectangle with $M$ sufficiently large and $N$ at
+least the fractional threshold of [2], use its $2M$-mass construction
+on the first such rectangle. Pad with zero weights in a square of
+side $2M$. For fixed $r$ the resulting order-$r$ bound is at least
+$2M-O_r(1)$, and the pair test allows $2M-O(1)$. Padding is harmless
+because the outside sites are assigned zero.
+
+\sub{Sources}
+{\small
+[1] Alswek123, \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/cd104994c78e1ee00438546f65556e89fe9f1cdb/followup/checkerboard/wide/finite-rate.md}{The optimal error scale in the checkerboard LP}. External
+input for the square application. See also T. Prellberg,
+\href{https://arxiv.org/abs/2605.09215}{arXiv:2605.09215}, Conjecture 2.
+
+[2] Companion drafts \emph{Full columns on a rectangular checkerboard},
+\emph{The $25\times25$ checkerboard} and the repeated-trial argument
+in \texttt{quotas/rounds} for the divisor estimate.
+
+[3] H. D. Sherali and W. P. Adams, \emph{A hierarchy of relaxations
+between the continuous and convex hull representations for zero-one
+programming problems}, SIAM J. Discrete Math. 3 (1990), 411--430.
+}
+\subpage{One diagonal separates the table}{separate}
+On the even color of side 28 let $L$ be the line $x+y=26$.
+The table specifies a probability that no point of $L$ is chosen.
+Since a legal selection has size at most two on $L$, this probability
+is forced by the first two moments, as on page 2. Its value is
+\[
+  1-\sum_{i\in L} x_i+\sum_{i<j\in L}Y_{ij}
+           =\frac{762490092}{152490000000000}>0.
+\]
+We show that this probability must be zero in every distribution on
+legal placements of size 43.
+
+\sub{Integer line weights}
+Use the following three lists, indexed from zero. The weights come
+from the companion finite calculation in \texttt{prices.py}, with negative
+entries raised to zero.
+\[
+\begin{aligned}
+ A&=(240,198,160,126,96,70,48,30,16,6,0,0,0,0),\\
+ P&=(0,0,0,68,128,180,224,260,294,328,360,384,400,408),\\
+ Q&=(0,0,0,64,120,168,208,240,274,310,338,358,370,374).
+\end{aligned}
+\]
+Reflect $A,P$ to length 28 by appending their reversals. Reflect $Q$
+to length 27 by appending its reversal without the first entry.
+Give the column and row of $(x,y)$ weights $A_x,A_y$ and its diagonals
+weights $P_{(x+y)/2},Q_{13+(x-y)/2}$. Direct substitution on the 392
+sites gives
+\[
+    A_x+A_y+P_{(x+y)/2}+Q_{13+(x-y)/2}\ \ge\ 694.
+\]
+The sum of twice the weights of all lines is
+$4\sum A+2\sum P+2\sum Q=43\cdot694+762$.
+Since every line has capacity two, selecting 43 sites leaves at most
+762 units of unused weight. Missing $L$ alone would waste
+$2\cdot408=816$. This proves the claim without any search.
+
+\boxit{\textbf{What the contradiction means.} The specified pair table
+passes every test on pages 2--4 but it cannot be a mixture of legal
+placements of size 43. This separates the relaxation from the true
+convex hull. It does not exclude other tables or decide whether a
+legal placement exists.}
+\end{document}

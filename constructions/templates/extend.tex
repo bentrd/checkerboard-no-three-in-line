@@ -1,0 +1,188 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=16pt]{geometry}
+\usepackage{fontspec,tikz,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\IfFileExists{fonts/Serif700.ttf}{
+\setmainfont{Serif400.ttf}[Path=fonts/,BoldFont=Serif700.ttf,ItalicFont=Italic400.ttf]
+\setsansfont{PS400.ttf}[Path=fonts/,BoldFont=PS700.ttf]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}}
+\definecolor{ink}{HTML}{302F2B}
+\definecolor{sage}{HTML}{405F51}
+\definecolor{fog}{HTML}{EBEFE8}
+\definecolor{umber}{HTML}{974D37}
+\definecolor{paper}{HTML}{FCFAF5}
+\pagecolor{paper}
+\hypersetup{colorlinks=true,urlcolor=sage,pdftitle={Keeping prescribed points}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sage}Discrete geometry\enspace / \enspace Checkerboard no-three-in-line}
+\fancyhead[R]{\small\sffamily\color{umber}RESEARCH DRAFT}
+\fancyfoot[L]{\small\sffamily\color{sage}Prescribed points\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sage}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{ink}\fontsize{21}{26}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sage}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{umber}#1.}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\e}{\varepsilon}
+\newcommand{\DM}{D_e(M,N)}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\subpage}[2]{\newpage\pdfbookmark[0]{#1}{#2}\hd{#1}}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\begin{document}\color{ink}
+\pdfbookmark[0]{Keeping prescribed points}{p1}
+\hd{Keeping prescribed points}
+
+On the integer sites of a square of side $n$, numbered from zero, fix either color $(x+y)\bmod 2$. Call a set \emph{legal} if it uses that color and no line in any direction contains three of its sites. Given a legal set $A$, let $E_n(A)$ be the largest size of a legal set containing every point of $A$.
+
+\boxit{\textbf{Extension theorem.} For all sufficiently large $n$, uniformly on both colors,
+\[
+ |A|\le n^{2/3}/25\qquad\Longrightarrow\qquad E_n(A)\ge\lceil1.008n\rceil .
+\]
+For $|A|=o(n^{2/3})$ the lower bound is $1.04033n$. With the additional angular enclosure in [3] it becomes $1.1481156193151n$. Neither estimate gives a usable threshold for $n$.}
+
+\sub{How much of the board can the prescribed points block?}
+For a line $L$ through two sites of one color write $H(L)$ for the maximum absolute coordinate in the shortest step on that color. A primitive integer direction $(u,v)$ gives that step if $u+v$ is even. Otherwise double it. Define
+\[
+  W(A)=\sum_{\{a,b\}\subset A}\frac1{H(L_{ab})},\qquad m=|A|.
+\]
+There are at most $j(j+1)$ unoriented directions of height at most $j$. Indeed $[-j,j]^2$ contains $2j(j+1)$ nonzero integer vectors with even coordinate sum, and each direction needs two opposite vectors. At each $a\in A$ all $m-1$ directions to partners are distinct by legality.
+
+To maximize the reciprocal sum, fill height $h$ with up to $2h$ directions before moving to the next height. This is an upper bound since the cumulative capacities are $j(j+1)$. More explicitly, giving every partner weight $1/(j+1)$ and paying only the positive excess gives
+\[
+ \sum_{b\ne a}\frac{1}{H(L_{ab})}
+ \le \frac{m-1}{j+1}+\sum_{h=1}^j 2h\left(\frac1h-\frac1{j+1}\right)
+ =j+\frac{m-1}{j+1}\le 2\sqrt m
+\]
+for $j=\lfloor\sqrt m\rfloor$. Hence $W(A)\le m^{3/2}$. The secants through pairs of prescribed points cover at most $n W(A)$ other sites of the chosen color, since each has at most $n/H$ sites besides its endpoints.
+
+\subpage{1\quad Extending the set}{p2}
+\lead{Input} Suppose ordered weights $x_i\le C/n$ on the chosen color have total mass $X$, line loads at most $2-10^{-11}$ and earlier-pair risk
+\[
+ \sum_{j<i<v,\ i,j,v\ {\rm collinear}}x_i x_j\le (1-10^{-11})\log n
+\]
+at every positive site $v$, where $1\le C\le100$. The ordinary sweep supplies a random legal set $B$ with
+\[
+ x_i(1-O(n^{-5}))\le\Pr(i\in B)\le x_i,\qquad
+ \Pr(i,j\in B)\le K x_i x_j\quad(i\ne j).
+\]
+Here and below constants may depend on fixed sweep parameters. For clarity these estimates follow by using the section \emph{The sweep with anchors fixed} of [1] with empty anchor set, $y=x$ and the given order. The initial geometric bounds there are immediate in this case. The line masses are at most $2C/h$, all anchor pressures vanish and the sets $U_v$ consist of finitely many short lines. The stopped singleton martingale gives the two marginal bounds, with possible loss at most $n^{1-2\eta}O(n^{-6})$. Equation (7) for two success factors gives the joint bound since $h(i,j)\ge1$. No independence between sites of $B$ is assumed.
+
+\lead{Deletion} Remove from $B$ all points of $A$ and all sites on its secants. The expected loss is at most $Cm/n+C W(A)$. For every pair left collinear with a site of $A$, remove one endpoint. There are at most $2h$ directions of height $h$ by the same vector count, since the shell at height $h$ contains $4h$ nonzero even-sum vectors. For each $a\in A$ the expected number of pairs to treat is at most
+\[
+ \sum_{h=1}^{n-1}2h\cdot\frac12 (n/h)^2 K(C/n)^2
+ \le KC^2(1+\log n).
+\]
+After these deletions it is safe to add all of $A$. Taking expectations proves
+\[
+ \boxed{\quad E_n(A)\ \ge\ m+X-CW(A)-O(m\log n+n^{-4}).\quad}
+\]
+The bound holds for every legal $A$. Its three-point restrictions have all been accounted for according to the number of prescribed sites in the triple.
+
+\subpage{2\quad Numerical bounds and random subsets}{p3}
+\lead{Five strips} Use the real weights in Sections 14--16 of [2], in increasing row order with arbitrary order on a row. Omit dummies and multiply all weights by $0.99999$. The first-strip load drops from $2$ to $1.99998$. Every other line already has fixed slack. Before scaling, the pair-risk coefficient is bounded above by $3(3.286)/\pi^2<0.999$ up to $o(1)$, including a bounded contribution from the pivot row. The site bound $C=4$ holds for large $n$ since $0.99999\cdot 2/\lfloor n/2\rfloor\le4/n$ eventually. The total is at least
+\[
+ 0.99999\cdot\tfrac12(2.1-1.6\cdot1.67\cdot0.085^2)n-O(1)
+ >1.040336\,n.
+\]
+At $m\le n^{2/3}/25$ the secant loss is at most $4n/125=0.032n$. The other error is $o(n)$. This proves the first assertion. When $m=o(n^{2/3})$ both losses are $o(n)$.
+
+\lead{Larger input} With the angular enclosure in [3] the same argument takes $C=18$ and $X=cn+O(1)$, where
+\[
+ c=1374400022148920151847/1197091999296000000000
+ >1.1481156193151.
+\]
+Its limiting line load is below $1.9988$ and its earlier-pair bound is at most $(1-2\cdot10^{-11})\log n$ for large $n$. Thus for $m\le n^{2/3}/100$ the bound is at least $1.1301n$, and for $m=o(n^{2/3})$ it gives the stated larger coefficient.
+
+\lead{Arbitrary patterns} Let $S$ be any legal pattern, $|S|\ge\kappa n$ with $\kappa>0$ fixed. Independently keep each point with probability $q=n^{-1/4}/100$. With probability tending to one we can keep all the sampled points in a set of size $1.039n$, or $1.143n$ with [3]. Indeed $|A|\sim q|S|$, and
+\[
+ \mathbb E W(A)=q^2 W(S)\le 2^{3/2}n/10^4 .
+\]
+Disjoint edges contribute zero covariance. The identical and adjacent terms give variance at most $q^2 W(S)+q^3\sum_{a\in S}(2\sqrt{|S|})^2=o(n^2)$. Apply Chebyshev and the boxed inequality. In particular a suitable extension agrees with $S$ on at least $\kappa n^{3/4}/200$ sites. Under a bounded multiplicity assumption on differences, [4] gives agreement on a fixed positive fraction of $S$.
+
+\subpage{3\quad A finite rectangle with prescribed points}{p4}
+For $M,N\ge1$ fix a legal $A$ on one color of the $M$ by $N$ rectangle. Take any odd prime $p$ with $2p\ge\max(M,N)$. Let $V$ consist of all remaining sites of this color off every line through two members of $A$. Join two distinct sites of $V$ when their line contains a prescribed point. We seek an independent set in this graph that itself contains no collinear triple.
+
+\lead{Modular selection} Choose $a,b$ uniformly modulo $p$ and independently choose $k$ uniformly among the nonzero residues. Keep sites in $V$ with
+\[
+ (x+a)^2-(y+b)^2\equiv k\pmod p.
+\]
+The selected sites are legal [5]. In coordinates $u=x+y,v=x-y$ the equation has the form $(u+s)(v+t)=k$ with independent uniform shifts. A line cannot contain three distinct solution residues. Two lifts of the same residue on one color differ by $(p,\pm p)$ up to sign. Their line fixes a factor, hence fixes the other factor modulo $p$, and there are at most two such lifts.
+
+Each vertex occurs with probability $\pi=(p-1)/p^2$. Given that $i$ occurs, its shifted factors are independent uniform nonzero residues. For $j\ne i$ let $\Delta u,\Delta v$ be the differences in the two coordinates modulo $p$. Then
+\[
+ q_{ij}=\Pr(j\text{ occurs}\mid i\text{ occurs})=
+ \begin{cases}
+  1&\Delta u=\Delta v=0,\\
+  0&\text{exactly one is zero},\\
+  (p-2)/(p-1)^2&\text{otherwise}.
+ \end{cases}
+\]
+Indeed in the last case the first factor can take any nonzero value except $-\Delta u$, and the second is then uniquely determined and nonzero.
+
+\lead{Independent set} Put $t_i=\sum_{j\sim i}q_{ij}$. Let $\phi$ linearly interpolate the values $1/(d+1)$ for integers $d\ge0$. This is convex. In any induced graph, repeatedly take a minimum-degree vertex and delete its closed neighborhood. Each step removes at most one unit from the sum of reciprocal degrees-plus-one, since every removed vertex has degree at least the minimum and the remaining contributions cannot decrease. Hence the selected independent set has size at least that sum. Take conditional expectations at each vertex and use Jensen's inequality. Some choice of the shifts and $k$ therefore gives a legal extension of size at least
+\[
+             \boxed{\quad |A|+\left\lceil\pi\sum_{i\in V}\phi(t_i)\right\rceil .\quad}
+\]
+
+\subpage{4\quad A second-moment improvement}{p5}
+Fix $i\in V$. Given that $i$ occurs, let $d$ be its degree among the selected sites. Then $d\le m$, because each prescribed point gives at most one neighbor on its line with $i$. Each edge has just one such point by construction of $V$.
+
+\lead{Counting} Use the differences $(u,v)$ in the two factors from $i$ to its neighbors in the full graph. Ignore neighbors for which exactly one difference is zero. Let $z$ count the zero pairs and let the other $g$ pairs form a multiset $P$ of pairs with both entries nonzero. Put $D=(p-1)^2$. Write $C$ for the number of unordered pairs of equal entries of $P$, and $G$ for the number of unordered pairs in $P$ differing in all three quantities $u,v,u/v$. Then
+\[
+ \begin{aligned}
+ D\,\mathbb E d&= z D + g(p-2),\\
+ D\,\mathbb E\tbinom{d}{2}
+    &=\tbinom{z}{2} D +(zg+C)(p-2)+G .
+ \end{aligned}
+\]
+Indeed given nonzero factors $U,V'$ at $i$, occurrence of the neighbor requires
+$v U+u V'=-uv$. Equal pairs impose one equation. Distinct pairs with equal ratio are incompatible. Otherwise the equations have a unique solution, which has a zero component exactly when the two pairs have equal first or equal second coordinate.
+
+\lead{Quadratic minorant} For each $q=0,\ldots,m-1$ and integer $0\le d\le m$,
+\[
+ \frac1{1+d}=
+ \frac{2q+2-d}{(q+1)(q+2)}+
+ \frac{(d-q)(d-q-1)}{(q+1)(q+2)(1+d)}.
+\]
+Replace the last $1+d$ by $1+m$ for a lower bound. Take expectations and maximize over $q$ separately at each vertex. This improves or matches $\phi(t_i)$ since the first term alone interpolates at $q,q+1$. For $m=0$ simply take one.
+
+\lead{Two prescribed points} When $m=2$, the two edge classes are matchings. Every component is a path or an even cycle. Greedy takes at least half the nonisolated vertices and all isolated vertices, since each step in a path removes at most two and a cycle first becomes an odd path. Thus for the sum one can use the expected contributions $1-\tfrac12\mathbb E d+\tfrac12\mathbb E\binom d2$.
+
+At $28$ by $28$ with $(5,23),(16,20)$ fixed and $p=17$, the bound before rounding and adding the prescribed pair rises from $82539/4624$ to $167055/9248$. This raises the guarantee from $20$ to $21$ points.
+
+\subpage{5\quad A rectangular example}{p6}
+Prescribe $(0,6)$ and $(0,10)$ on the even color of a $27$ by $28$ board. The available sites lie in the other $26$ columns. At $p=17$ the formula gives
+\[
+ |V|=364,\qquad 2+\left\lceil\frac{251503}{13872}\right\rceil=21.
+\]
+At $(a,b,k)=(0,0,2)$ the greedy algorithm reaches $22$, including the two prescribed points. This example illustrates the guarantee. The true maximum under those prescriptions may be higher.
+
+\begin{center}
+\begin{tikzpicture}[x=3.0mm,y=3.0mm]
+\fill[fog] (-.6,-.6) rectangle (26.6,27.6);
+\foreach \x in {0,...,26}{\foreach \y in {0,...,27}{
+\ifodd\numexpr\x+\y\relax\else\fill[ink!34] (\x,\y) circle (.28mm);\fi}}
+\draw[umber!60,thick] (0,-.55)--(0,27.55);
+\foreach \x/\y in {0/6,0/10}\fill[umber] (\x,\y) circle(1.33mm);
+\foreach \x/\y in {1/13,1/21,2/6,6/0,7/9,7/25,10/8,10/26,11/17,15/11,15/23,16/4,17/7,17/27,18/4,19/11,19/23,23/17,24/8,24/26}\fill[sage] (\x,\y) circle(1.17mm);
+\foreach \x in {0,6,12,18,24,26}\node[below,font=\scriptsize\sffamily] at (\x,-.75){\x};
+\foreach \y in {0,6,10,16,22,27}\node[left,font=\scriptsize\sffamily] at (-.75,\y){\y};
+\fill[umber] (30,23) circle(1.3mm) node[right=2mm,font=\small\sffamily,ink] {2 prescribed};
+\fill[sage] (30,20) circle(1.17mm) node[right=2mm,font=\small\sffamily,ink] {20 added};
+\node[right,align=left,font=\small\sffamily] at (29.3,12){$x^2-y^2\equiv2$\\modulo $17$\\[6pt]Origin at\\lower left};
+\end{tikzpicture}
+\end{center}
+
+\sub{Proofs and verification}
+{\small
+The following paths are relative to the \texttt{templates} directory of the research archive. The finite calculation uses \texttt{python3 seeded.py 27 28 -{}-seed 0 6 -{}-seed 0 10 -{}-fraction}. Its final check tests every triple by determinants.
+
+{}[1] \texttt{anchors.md}, the stopped sweep and joint probability estimates, following \href{https://arxiv.org/abs/2612.12629}{Prellberg's ordered sweep}.\\
+{}[2] \texttt{../quotas/quotas.pdf}, Sections 14--16, and \texttt{../quotas/profile.py}.\\
+{}[3] \texttt{../postpone/sweep.pdf}, using \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/cd104994c78e1ee00438546f65556e89fe9f1cdb/followup/mono/angle160}{Alswek123's angular enclosure}.\\
+{}[4] \texttt{templates.md}, bounded multiplicities of ordered differences.\\
+{}[5] \texttt{../crops/crops.pdf}, the translated single-conic construction.
+}
+\end{document}

@@ -1,0 +1,576 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=16pt]{geometry}
+\usepackage{fontspec,tikz,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\IfFileExists{fonts/Serif700.ttf}{
+\setmainfont{Serif400.ttf}[Path=fonts/,BoldFont=Serif700.ttf,ItalicFont=Italic400.ttf]
+\setsansfont{PS400.ttf}[Path=fonts/,BoldFont=PS700.ttf]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}}
+\definecolor{ink}{HTML}{302F2B}
+\definecolor{sage}{HTML}{405F51}
+\definecolor{fog}{HTML}{EBEFE8}
+\definecolor{umber}{HTML}{974D37}
+\definecolor{paper}{HTML}{FCFAF5}
+\pagecolor{paper}
+\hypersetup{colorlinks=true,urlcolor=sage,pdftitle={Why one modular cubic falls short}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sage}Discrete geometry\enspace / \enspace Checkerboard no-three-in-line}
+\fancyhead[R]{\small\sffamily\color{umber}RESEARCH DRAFT}
+\fancyfoot[L]{\small\sffamily\color{sage}Modular curves\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sage}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{ink}\fontsize{21}{26}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sage}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{umber}#1.}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\e}{\varepsilon}
+\newcommand{\DM}{D_e(M,N)}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\EE}{\widetilde{\mathbb E}}
+\newcommand{\subpage}[2]{\newpage\pdfbookmark[0]{#1}{#2}\hd{#1}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\bb}{\mathbb}
+\newcommand{\TT}{^{\mathsf T}}
+\newcommand{\calH}{\mathcal H}
+\begin{document}\color{ink}
+\pdfbookmark[0]{Why one modular cubic falls short}{start}
+\hd{Why one modular cubic falls short}
+{\sffamily\color{sage}A restriction on constructions for one checkerboard color}
+
+Take $k$ distinct sites of one color of an $M\times N$ rectangle,
+with no three collinear on any real line. Use coordinates from zero.
+Suppose the sites reduce modulo a prime $p$ to points on a single
+absolutely irreducible plane cubic over $\mathbb F_p$. The equation
+may vary with the board. There may be many lifts of each residue pair.
+
+\boxit{\textbf{Theorem 1.} For squares of side $n$, as $n,p\to\infty$ in any
+relative sizes,
+\[
+                             k\le(9/8+o(1))n .
+\]
+This includes singular irreducible cubics. On rectangles, writing
+$L=(M+N)/2$ and taking $L,p\to\infty$,
+\[
+             k\le\left(\frac{9-\sqrt{33}}4+\frac13+o(1)\right)L .
+\]
+The coefficient is approximately $1.14719$. Both conclusions
+allow an additional $o(L)$ selected sites off the curve.}
+
+The square upper coefficient $1.125$ is below the available
+unrestricted lower coefficient $1.1481$ [1]. In particular this
+construction cannot give $\lfloor\alpha n\rfloor-1$, with
+$\alpha=1.57682339687\ldots$ as in Prellberg's checkerboard problem.
+We impose no finite-field arc condition on the reductions.
+
+\sub{Two extensions}
+For bounded-degree curves we give the same bounds if an appropriate
+projection has full symmetric geometric monodromy. For a class of
+cubics with four independent quadratic characters the square bound
+improves to $185/192+o(1)$ times $n$. For generic cubics it falls
+below $0.9n$. We supply an explicit example
+and an integer check of the geometric hypothesis.
+
+The first step counts lifts of one residue point. The second step
+charges entire groups of residue points to the same parallel lines.
+The combination is stronger than counting the number of projection
+values alone.
+
+{\small\color{sage}Research draft developed with OpenAI Codex. The results are
+proposed for independent review. No priority claim.}
+
+\subpage{Counting lifts of one residue pair}{lifts}
+Assume $M\le N$. Put $B=(9-\sqrt{33})/2$ for rectangles and take
+$B=19/12$ on squares. For now suppose $p=O(L)$. The only
+directions used in counting are the two axes and the two diagonals.
+
+For a pair of residues $P=(a,b)$ with representatives in
+$\{0,\ldots,p-1\}$, its lifts have the form
+\[
+  (a+p i,b+p j),\qquad 0\le i<m_a,\quad 0\le j<n_b .
+\]
+Here $m_a$ is $\lfloor M/p\rfloor$ plus the indicator of
+$a<M\bmod p$. Define $n_b$ similarly using $N$. Either side can
+be zero. Since $p$ is odd for large $p$, the lifts lie on color
+$e-a-b\bmod2$ if the original color was $e$. Translation and
+dilation preserve the line capacities.
+
+\sub{An averaging rule}
+Suppose $\mathcal P$ is a subset of the curve's rational points
+satisfying
+\[
+  \#(\mathcal P\cap(I\times J))
+       =\beta\,|I|\,|J|/p+O(\sqrt p\log^2 p)                 \tag{1}
+\]
+for intervals of representatives or their restrictions to one
+parity. The error is uniform. The number of selected sites reducing
+into $\mathcal P$ is at most
+\[
+                            B\beta L+o(L).                  \tag{2}
+\]
+Zero side lengths contribute nothing. Otherwise [2] bounds the count by $B(m_a+n_b)/2$.
+In the square case use the nearly square bound of [2].
+There is one possible exception, a $5\times5$ box of lifts.
+On its two colors the bounds are 7 and 8, averaging $7.5<5B$.
+For this box type, (1) on the four parity combinations gives counts
+equal up to $O(\sqrt p\log^2 p)$, so the averaged bound suffices.
+
+Partition the residue square by the two length thresholds and the
+two parities. The main term in (2) follows from
+$\sum_a m_a=M,\ \sum_b n_b=N$. The total error is
+$O((1+L/p)\sqrt p\log^2 p)=o(L)$ under $p=O(L)$.
+This rule is important even when $p$ is comparable to the side length.
+\subpage{Distribution in boxes}{boxes}
+We give the external estimates used in (1). All degrees and cover
+degrees in this note are bounded by absolute constants, or in
+Theorem 2 by constants depending on a fixed degree bound.
+
+\sub{A curve with extra coordinates}
+Take a geometrically irreducible curve of bounded complexity over
+$\mathbb F_p$ with a nonconstant map of bounded degree to the original
+plane curve. Count its rational points whose images are in $I\times J$,
+with repetitions. Deleting a bounded number of points is allowed.
+The count is
+\[
+                        |I|\,|J|/p+O(\sqrt p\log^2 p).
+\]
+In fact pass to the smooth projective model. Its genus and the pole
+degrees of both coordinates are bounded. The zero frequency contributes
+the claimed main term by Hasse--Weil. For every other frequency the
+phase $a x+b y$ is nonconstant because the plane curve is nonlinear
+and the image is dense. Its pole degree is bounded independently of
+$p$, so for large $p$ it cannot equal $f^p-f$ plus a constant. The
+additive character estimate on curves [3] gives $O(\sqrt p)$.
+Completing the two interval indicators costs $O(\log^2 p)$ since the
+normalized Fourier coefficients of each arithmetic progression have
+$\ell^1$ norm $O(\log p)$ by the geometric series. This proves the
+estimate also for intervals restricted by parity.
+
+\sub{Primes large compared with the board}
+If $p/L\to\infty$ then the total number of candidate sites is $o(L)$
+by the box argument of [4]. Here are its two ranges. Enclose the
+board in the square $Q$ of side $l=2L$. Through $p\le l^{3/2}$
+the preceding count on the original curve gives
+$O(l^2/p+\sqrt p\log^2 p)=o(l)$. For $p>l^{3/2}$ use the difference
+incidence estimate [5, Corollary 8.3] with $Q+Q$ and $Q$. For each
+$u\in Q$ on the curve $C$ all $l^2$ pairs $(u+v,v)$ with $v\in Q$
+are counted. Thus
+\[
+             l^2|C\cap Q|\ll l^{8/3}+l^2+l^4/p=o(l^3).
+\]
+This is the only use of [5]. In proving asymptotic bounds we can
+now work under $p=O(L)$. Indeed any countersequence has a subsequence
+with this property or one with $p/L\to\infty$.
+
+\subpage{When several residues share a line}{general}
+Let $t$ be $x$, $x+y$ or $x-y$ when $M\le N$. On a prescribed
+color the integer levels of $t$ are contained in an arithmetic
+progression of length at most $L+1$ and step one or two.
+The fourth coordinate $y$ is also allowed on squares.
+
+\boxit{\textbf{Theorem 2.} The upper bounds of Theorem 1 hold for
+any absolutely irreducible nonlinear curve of bounded degree
+if one such $t$ gives a map of degree $d\ge2$ with geometric
+monodromy the full symmetric group $S_d$. Here $d$ is the degree
+of the projection, which can be below the plane degree.}
+
+This condition means that over the algebraic closure of the constant
+field the splitting group of the generic fiber acts as all permutations
+of the $d$ points. Let $R(u)$ count the rational points above the
+residue $u$ of $t$. Ignore the bounded number of exceptional values
+containing a branch, a singularity or a point at infinity. Those
+levels together hold $O(1+L/p)=o(L)$ selected sites. Write $\pi_j$
+for the probability that a uniform permutation of $d$ letters has
+exactly $j$ fixed letters.
+
+\sub{Two statistics}
+For $1\le h\le d$ consider ordered $h$-tuples of distinct points
+in the same fiber, over the open set of good values. This curve
+is geometrically irreducible by transitivity of $S_d$ on the
+ordered tuples. More explicitly, on the finite étale locus its
+geometric components correspond to the orbits of the geometric
+Galois group on the generic tuple fiber. The curve has bounded
+complexity by the degree bound. One may also bound the genus by
+Riemann--Hurwitz since ramification is tame for large $p$, the
+degree is at most $d!$ and the number of branch values is bounded.
+
+Count the tuples by $t$ in any interval progression of residues.
+The same Fourier proof as on page 3 for the single nonconstant
+coordinate $t$ gives
+\[
+            \sum_{u\in I}(R(u))_h=|I|+O(\sqrt p\log p)
+\]
+for the falling factorial. These are also the factorial moments of
+the number of fixed letters, since there are $(d)_h$ ordered lists
+and each list is fixed with probability $1/(d)_h$.
+\subpage{Counting singletons separately}{count}
+The factorial moments through $d$, together with the total number
+of values, determine all the counts by linear inversion. Hence
+$R(u)=j$ occurs on $\pi_j|I|+O(\sqrt p\log p)$ levels. Split the
+progression of actual integer levels into full periods modulo $p$
+and a final progression. Since $p$ is odd, step two also has
+period $p$. At most
+\[
+             (1-\pi_0-\pi_1)L+o(L)
+\]
+of these levels have $R\ge2$. Each such level allows two selected
+sites in total, irrespective of how many residue points it contains.
+
+The residue points alone in their fiber satisfy (1) with
+$\beta=\pi_1$. Indeed the number of ordered $h$-tuples with the
+first point in the box is $|I||J|/p+O(\sqrt p\log^2 p)$ by page 3.
+For a rational point with fiber size $R\ge1$ its coefficient in
+the following linear combination is
+\[
+ \sum_{h=1}^d \frac{(-1)^{h-1}}{(h-1)!}(R-1)_{h-1}
+                      =\mathbf1_{\{R=1\}}.
+\]
+The main term multiplier $\sum_{j=0}^{d-1}(-1)^j/j!$ is exactly
+$\pi_1$ by inclusion-exclusion. Applying (2) to these points and
+adding the other levels gives
+\[
+           k/L\le 2-2\pi_0-(2-B)\pi_1+o(1).
+\]
+
+\sub{Which degree gives the largest coefficient?}
+Write $E_l=\sum_{j=0}^l(-1)^j/j!$. Then $\pi_0=E_d$ and
+$\pi_1=E_{d-1}$. At $d=2$ the bound is 1. At $d=3$ it is
+\[
+                    \frac13+\frac{B}{2},
+\]
+giving both stated constants. At $d=4$ the expression is
+$5/4-(2-B)/3$, smaller for either choice of $B$. For $d\ge5$
+both $E_d,E_{d-1}$ are at least $11/30$, again giving a smaller
+answer. This proves Theorem 2.\hfill$\square$
+
+\subpage{Finding a usable projection}{smooth}
+Work over an algebraic closure, in characteristic greater than
+three. The three allowed parallel families $x,x+y,x-y$ have distinct
+centers of projection on the line at infinity. We claim at least
+one works in Theorem 2 for every irreducible plane cubic.
+
+A center on a smooth point of the cubic gives a degree-two
+projection on its normalization, automatically with group $S_2$.
+A center off the curve gives degree three. Its transitive geometric
+group is either $S_3$ or cyclic of order three. In the latter case
+the degree-three map is itself Galois, so each ramified fiber consists
+of a single point with ramification index three. This follows also
+from the inertia groups since ramification is tame.
+
+\sub{Smooth plane cubics}
+In genus one, Riemann--Hurwitz gives three such fibers for a cyclic
+projection. Choose coordinates with that center at $[1:0:0]$.
+Divide by the leading coefficient and complete the cube by translating
+the first coordinate by a linear form in the other two. The equation
+becomes
+\[
+                 X^3+A(Y,Z)X+B(Y,Z)=0,
+\]
+with $A$ binary quadratic and $B$ binary cubic. Each totally ramified
+fiber gives a distinct $[Y:Z]$ at which the cubic in $X$ has a
+triple root. The root is zero in this normalization, so $A$ vanishes
+at all three values and is identically zero.
+
+In the original coordinates, the directional derivative of the
+homogeneous equation toward that center is therefore a scalar times
+the square of a linear form. The derivatives for centers on a fixed
+line form a pencil of quadrics. It is a genuine pencil because a
+vanishing directional derivative would make the cubic a binary form
+in suitable coordinates and hence reducible. At most two members are
+squares up to scaling. Indeed in the span of two independent squares
+any combination using both has rank two. This leaves an allowed
+center even if both exceptional centers occur on the line at infinity.
+\subpage{Singular irreducible cubics}{singular}
+In genus zero, Riemann--Hurwitz gives exactly two totally ramified
+fibers for any cyclic degree-three projection. Their corresponding
+lines pass through the center, each meeting the cubic in a single
+point of its normalization with multiplicity three.
+We count the possible lines directly.
+
+Move the singular point to $[0:0:1]$. There is only one singular
+point, since the line through two would meet the cubic with
+multiplicity at least four. The form is $ZQ_2(X,Y)+Q_3(X,Y)$ with
+$Q_2\ne0$, and $Q_2,Q_3$ have no common linear factor. The parameter
+$[X:Y]$ identifies the normalization with the projective line.
+
+\sub{Two tangent directions at the singular point}
+Put $Q_2=XY$ by a change of variables, absorb its multiples into $Z$
+and scale to get $XYZ+X^3+Y^3=0$. Both pure cubic coefficients were
+nonzero by irreducibility. Every line through the singular point
+meets both branches, so cannot be totally ramified for an external
+projection. The smooth locus is the graph
+\[
+                 X=t,\qquad Y=1,\qquad Z=-t^2-1/t,\quad t\ne0 .
+\]
+A triple tangent requires $-2-2/t^3=0$. Thus at most three lines
+are available. A cyclic center must be an intersection of two.
+On a fixed line there can be at most two such distinct intersections,
+since the three vertices of a nondegenerate triangle are noncollinear.
+If there are two, their joining line is itself a triple tangent,
+so it does not contain the singular point.
+
+\sub{One tangent direction at the singular point}
+With $Q_2=X^2$, complete the cube in $Y$ and absorb the remaining
+multiples of $X^2$ into $Z$ to get $X^2Z+Y^3=0$. On $X=1$ the graph
+$Z=-Y^3$ has just one triple tangent. At the singular point only
+its tangent $X=0$ can have contact three. Hence at most one external
+cyclic center is possible.
+
+Even counting the singular point itself as unusable, in both cases
+at most two centers on a fixed line are unusable. This finishes
+Theorem 1.\hfill$\square$
+\subpage{Using all four directions on squares}{independent}
+For a cubic $F(x,y)=0$ and direction $v$ write
+\[
+  F(P+tv)=F(P)+b_v(P)t+a_v(P)t^2+c_v t^3,\qquad
+  D_v=a_v^2-4c_v b_v .
+\]
+Use the four directions $(0,1),(1,0),(1,1),(1,-1)$. Suppose every
+$c_v$ is nonzero. Assume also that no product of a nonempty
+subcollection of the four $D_v$ is a square in the function field
+of the curve over the algebraic closure.
+
+\boxit{\textbf{Theorem 3.} Under these additional hypotheses, on
+squares the bound improves to
+\[
+                             k\le(185/192+o(1))n .
+\]
+For example $x^3+2y^3+xy+x+3y+1=0$ has the required properties
+for every sufficiently large prime.}
+
+Outside boundedly many points and exceptional levels the line in
+direction $v$ through $P$ meets the curve in two other distinct
+rational points precisely when $D_v(P)$ is a nonzero square.
+Call this a collision in direction $v$. Each of the 16 sign patterns
+of the four characters satisfies (1) with $\beta=1/16$. Indeed choose
+$\eta_v$ equal to one or a nonsquare according to the desired sign.
+The cover defined by $z_v^2=\eta_vD_v$ for all four directions is
+geometrically irreducible of degree 16 on the open curve, by
+independence of the square classes. It has 16 rational preimages at
+a point with that pattern and none at other good points. Apply page 3.
+We may suppose $p=O(n)$ as before.
+
+Write $k_j$ for the number of selected sites with exactly $j$
+collisions after omitting the exceptional levels, which contain
+$o(n)$ selected sites. Equation (2) gives
+$k_0\le Bn/16+o(n)$ and $k_1\le4Bn/16+o(n)$ with $B=19/12$.
+Each projection has group $S_3$, because a cyclic cover would split
+the residual quadratic on the curve. Thus at most $n/6+o(n)$ levels
+in each direction have three rational points by page 5.
+Consequently
+\[
+ k\le k_0+\tfrac12 k_1+\tfrac12\sum_j j k_j+o(n)
+ \le (3B/16+2/3)n+o(n).
+\]
+Here each of the four directions charges at most $2n/6+o(n)$ to the
+sum with weights $j$. This proves the claimed coefficient.
+
+\subpage{Checking a concrete example}{example}
+Consider
+\[
+                F=x^3+2y^3+xy+x+3y+1.
+\]
+We give a finite certificate that the square-class condition in
+Theorem 3 is nonvacuous. For $v=(u,w)$ the three coefficients are
+\[
+\begin{aligned}
+ b_v&=3ux^2+6wy^2+uy+wx+u+3w,\\
+ a_v&=3u^2x+6w^2y+uw,\qquad c_v=u^3+2w^3.
+\end{aligned}
+\]
+Form $R_v(x)=\operatorname{Res}_y(F,D_v)$ using degrees three
+and two. Each has degree at most six by the total degree bounds.
+The script \texttt{check\_generic.py} gives the following
+lists of coefficients in ascending order modulo 101.
+\[
+\begin{array}{c|rrrrrrr}
+ v&0&1&2&3&4&5&6\\ \hline
+ (0,1)&68&57&49&52&79&0&90\\
+ (1,0)&94&0&45&32&73&0&94\\
+ (1,1)&86&48&49&100&22&78&39\\
+ (1,-1)&51&77&60&40&37&59&94
+\end{array}
+\]
+All have degree six, are squarefree and are pairwise coprime.
+These nonvanishings hold over the rationals and persist outside
+finitely many primes, as do the conditions $c_v\ne0$.
+
+\sub{Why the certificate suffices}
+For the vertical direction $D_v=-12y^2-8(x+3)$.
+Eliminating $y$ gives a nonzero constant times the discriminant of
+$2y^3+(x+3)y+x^3+x+1$ in $y$, by substitution of
+$y^2=-2(x+3)/3$. A singular affine point would give a multiple
+root of that discriminant, since $F=F_x=F_y=0$ there. Equivalently,
+differentiate the discriminant formula for the depressed cubic.
+At infinity $X^3+2Y^3$ has three simple roots. Thus the cubic is
+smooth, hence absolutely irreducible by B\'ezout.
+
+Each resultant root gives an affine intersection of $F=0$ with
+$D_v=0$, since the leading coefficient of $F$ in $y$ is constant.
+Six distinct roots account for the entire B\'ezout number of six,
+so these are six simple zeros on the curve. The other quadratics
+are nonzero at all six by coprimality. Each nonempty product therefore
+has a zero of odd order and cannot be a square.\hfill$\square$
+\subpage{A stronger bound for generic cubics}{generic}
+We can also count the collisions of all three points on a line
+\emph{jointly}. This gives a coefficient below $0.9$ on squares.
+
+For the four directions $v$ in the order of Theorem 3, parametrize
+the line at level $u$ by $P_v(u,t)$, respectively
+\[
+           (u,t),\quad (t,u),\quad (u+t,t),\quad (u+t,-t).
+\]
+For each pair of directions $v,w$ form
+\[
+ R_{v,w}(u)=\operatorname{Res}_t
+     \big(F(P_v(u,t)),D_w(P_v(u,t))\big).
+\]
+Use degrees three and two, padding the second polynomial if necessary.
+These resultants have degree at most six in $u$.
+
+\boxit{\textbf{Theorem 4.} Suppose the projective cubic is smooth and
+every $c_v$ is nonzero. For each fixed $v$ assume the four $R_{v,w}$
+are squarefree of degree six and pairwise coprime. With $L,p\to\infty$
+as in Theorem 1 and $B$ as on page 2,
+\[
+ k\le\left(\frac{445}{768}+\frac{207B}{1024}+o(1)\right)L.
+\]
+The coefficient is $11053/12288=0.899495\ldots$ on squares and
+$0.908467\ldots$ on general rectangles.}
+
+\sub{How often the hypotheses hold}
+The example on page 9 works here too. The script
+\texttt{check\_generic.py} uses the four parametrizations above
+and checks all sixteen resultants modulo 101. For each $v$ it
+finds four degree-six polynomials with no repeated or shared roots.
+The smoothness check on page 9 also works modulo 101.
+
+Each required nonvanishing is a polynomial condition on the ten
+coefficients of $F$. Use the homogeneous cubic discriminant for
+smoothness and the leading coefficients, discriminants and pairwise
+resultants for the four groups. Their product, including the $c_v$,
+is nonzero at the example modulo 101. Thus the example works for all
+sufficiently large primes. By the polynomial zero bound in ten
+variables, at most $O(p^9)$ of the $p^{10}$ coefficient vectors fail
+the hypotheses for such primes.
+
+\subpage{Nine signs on a split fiber}{ninesigns}
+Fix $v$ and write $P_i=P_v(u,t_i)$ for the three points in a generic
+fiber. By the product formula for the resultant,
+\[
+ R_{v,w}=c_v^2\prod_{i=1}^3 D_w(P_i),\qquad
+ R_{v,v}=c_v^4\operatorname{disc}_t F(P_v(u,t)).
+\]
+Indeed $D_v(P_i)=c_v^2(t_j-t_k)^2$ for the other two indices.
+The squarefree discriminant up to scaling gives geometric group
+$S_3$, since the group is transitive and contains an odd permutation.
+
+The four $D_w$ are independent modulo squares on the original curve
+by the six simple zeros argument on page 9. On the curve of
+\emph{ordered} triples of distinct points of this fiber, the nine
+functions $D_w(P_i)$ with $w\ne v$ are independent modulo squares
+over the algebraic closure as well. To see this, take a root of
+$R_{v,w}$. It avoids $R_{v,v}$, so the three points are distinct
+and the ordered cover is unramified there. The product formula
+and simplicity of the root give a simple zero on exactly one sheet.
+No other direction vanishes over this level. By ordering the points
+we can put this zero at any chosen index $i$. Thus each function
+has a simple zero away from the zeros of the other eight.
+
+\sub{Counting the patterns}
+The ordered cover is geometrically irreducible by the $S_3$ action.
+Remove the finitely many exceptional levels as before. Prescribe
+any of the $2^9$ sign matrices and adjoin nine square roots after
+the twists of page 8. This gives a geometrically irreducible cover
+of degree $2^9$ of the ordered curve. A rational ordered triple has
+$2^9$ rational preimages for that sign matrix and none otherwise.
+
+Consequently, for each matrix the ordered triple count with $u$ in
+a progression $I$ is $|I|/512+O(\sqrt p\log p)$ by pages 3 and 4.
+With the first point in a box $I\times J$ instead, the count is
+$|I||J|/(512p)+O(\sqrt p\log^2 p)$. Here the map to the first point
+is dominant and the box may include parity restrictions.
+
+\subpage{Sharing the cost of each point}{sharing}
+Assume $p=O(L)$ by page 3. Count the sites with no collisions
+separately. Their number is at most $BL/16+o(L)$ by (2) and the
+four independent signs on the original curve. Charge each other site
+with $j$ collisions a weight $1/j$ in each of its collision directions.
+
+Fix $v$. In a split fiber sort the three collision counts as
+$J_1\le J_2\le J_3$. Let $\pi$ denote the probability of a given
+sorted type when sorting three independent copies of
+$1+\operatorname{Bin}(3,1/2)$. The added one counts direction $v$ itself.
+By the nine-sign count, the fraction of matrices of this type is
+$\pi$. Each split fiber has six orderings. Thus on a progression
+of $l_v$ actual integer levels there are $\pi l_v/6+o(L)$ levels
+of this type, by the period argument on page 5.
+
+If $J_1<J_2$, the unique point with count $J_1$ satisfies the box
+rule (1) with $\beta=\pi/6$ as the fiber varies over this type.
+Indeed a fraction $\pi/3$ of matrices have this type and place
+that point first. Each such point occurs in two orderings with it
+first. Hence its class contributes at most $B\pi L/6+o(L)$ sites.
+
+Each level holds at most two sites. Charge all at rate $1/J_2$
+and add the excess rate only for the unique minimum, if any.
+The charge for this direction and type is at most
+\[
+ \frac{\pi}{6}\left[\frac{2l_v}{J_2}
+      +BL\left(\frac1{J_1}-\frac1{J_2}\right)\right]+o(L).
+\]
+The four progression lengths sum to at most $M+N+2(L+1)=4L+2$.
+Writing $E_i=\mathbb E(1/J_i)$, we conclude
+\[
+  \frac{k}{L}\le\frac{B}{16}
+      +\frac46\big[BE_1+(2-B)E_2\big]+o(1).
+\]
+Sorting the $8^3$ ordered draws from the list $(1,2,2,2,3,3,3,4)$
+gives $E_1=1319/2048$ and $E_2=445/1024$, also checked by the
+script. Substitution proves Theorem 4.\hfill$\square$
+
+\subpage{Scope, sources and checks}{sources}
+\sub{Consequences}
+A construction from one absolutely irreducible cubic cannot reach
+the proposed square target along any sequence with both parameters
+growing. On a near-optimal square placement at least
+$(\alpha-9/8-o(1))n$ sites must be outside any such equation,
+even if the equation and prime are chosen after seeing the placement.
+This follows by applying the theorem to the subset on the curve.
+
+For instance this treats the small-prime range where taking
+multiple lifts is unavoidable. Multiple lifts can also be chosen
+without any modular parametrization. The argument only requires that
+the reductions of the counted sites belong to the same curve.
+Reducible unions and a prime that stays bounded are outside the
+theorem. The results neither determine the best cubic coefficient
+nor resolve unrestricted existence.
+
+\sub{Dependencies}
+[1] Alswek123, \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/cd104994c78e1ee00438546f65556e89fe9f1cdb/followup/mono/angle160}{one-color angular lower bound}.
+Used for comparison only. See also the
+\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/cd104994c78e1ee00438546f65556e89fe9f1cdb/followup/mono/conic.md}{single-conic bound} for an earlier projection argument,
+and T. Prellberg, \href{https://arxiv.org/abs/2605.09215}{arXiv:2605.09215}.
+
+[2] Companion draft, \emph{A perimeter bound for checkerboards},
+Sections 1, 2 and 5. The matching theorem used for sharpness
+there is unnecessary here.
+
+[3] E. Bombieri, \href{https://doi.org/10.2307/2373048}{On exponential sums in finite fields},
+Amer. J. Math. 88 (1966), Theorem 5. We also use the Hasse--Weil
+bound, Riemann--Hurwitz, and the correspondence between finite
+étale covers and permutation actions.
+
+[4] Companion draft, \emph{Concentration on the checkerboard},
+Section 3. Its large-prime argument follows the
+\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/cd104994c78e1ee00438546f65556e89fe9f1cdb/followup/arcs/curves/box.tex}{box estimate} of Alswek123.
+
+[5] Le Quang-Ham, \href{https://arxiv.org/abs/2609.33327v1}{A planar algebraic Zarankiewicz theorem over prime fields}, preprint, Corollary 8.3.
+
+\sub{Reproducing the arithmetic}
+In this folder run \texttt{python3 -B check\_generic.py}.\par
+In the project root run \texttt{python3 -B rectangle/perimeter.py}.\par
+The scripts verify the example and the small rectangle estimates.
+The asymptotic arguments and cited theorems require mathematical review.
+\end{document}

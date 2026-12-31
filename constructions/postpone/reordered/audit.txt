@@ -1,0 +1,9 @@
+Upstream SHA-256 checks passed for all 33 data files
+Largest old line ratio 5653451/4000000 box estimate 1013989/800000 new bound 6490737274965251/3247319876562500
+Upstream records 13151928 tests, 11502346 leaves, max angular ratio 26950559920549541/8192000000000000
+Coefficient 2748813694986004713683/2394183998592000000000 1.1481213209187595 corner sum bound 1176820006
+coarse groups 2101 remaining 338
+fine groups 338 remaining 0
+Group 1 pivot -11 24 visits 5 angular score 26932940054788056
+Group 190 pivot -7 26 visits 9 angular score 26944595904714357
+PASS conditional on the original angular records and the sweep theorem

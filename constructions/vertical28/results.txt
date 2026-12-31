@@ -1,0 +1,5 @@
+singles 1 exterior -1 patterns 392 trees 21 nodes 199224 hits 0
+singles 3 exterior -1 patterns 9891700 trees 1092 nodes 1010374 hits 0
+singles 5 exterior 2 patterns 1330031 trees 50242 nodes 9700502 hits 0
+singles 5 exterior 1 patterns 14975142 trees 35661 nodes 3250229 hits 0
+singles 5 exterior 0 patterns 32444866 trees 2056 nodes 79512 hits 0

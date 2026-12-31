@@ -1,0 +1,6 @@
+__pycache__/
+/search
+/fast
+/run/
+*.o
+/build/

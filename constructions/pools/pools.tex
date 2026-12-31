@@ -1,0 +1,104 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=22mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{blue}{HTML}{143147}
+\definecolor{sea}{HTML}{006656}
+\definecolor{fog}{HTML}{E8F4F0}
+\definecolor{slate}{HTML}{486174}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={Recombining 42-point placements}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}Discrete geometry\enspace / \enspace Checkerboard no-three-in-line}
+\fancyhead[R]{\small\sffamily\color{sea}RESEARCH DRAFT}
+\fancyfoot[L]{\small\sffamily\color{slate}Combining pairs\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{blue}\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\D}{D_{\rm mono}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\link}[2]{\href{#1}{#2}}
+\newcommand{\e}{\varepsilon}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}[1]{{\bf1}_{\{#1\}}}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\Gg}{\mathcal G}
+\newcommand{\mmm}{\mathcal M}
+\begin{document}
+\hd{Recombining 42-point placements}
+On a $28\times28$ board choose sites of a single checkerboard color. Every straight line may contain at most two chosen sites. We ask whether one can reach 43 points by mixing two known 42-point placements, then adding a few points elsewhere.
+
+\boxit{\textbf{Computational result.} Let $\mathcal P$ be the collection of 388 placements on the even color specified below. If $S$ is a legal 43-point placement on that color then
+\[
+  \big| S\setminus (P\cup Q)\big|\ge 3\qquad (P,Q\in\mathcal P).
+\]
+Reflecting one coordinate gives the identical result for the corresponding collection on the odd color.}
+
+\sub{Which placements are included?}
+Number the rows and columns from $0$ to $27$. We work with $x+y$ even, encoding $(x,y)$ by $14x+\lfloor y/2\rfloor$. Use the following four inputs in the accompanying archive.
+\begin{itemize}
+\item The 252 placements in \texttt{halfturn28/sets.txt}. Each record lists a profile number and 21 sites on the left half, each paired with its image under the half-turn $i\mapsto391-i$.
+\item The \link{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/main/followup/checkerboard/boards}{public example of Alswek123} in \texttt{boards/28even.json}.
+\item The nine further examples in \texttt{legal42/boards.txt}.
+\item The 24 examples in \texttt{harvest28/boards.txt}.
+\end{itemize}
+Close the collection under transposition and the half-turn. The resulting 388 distinct sets together use 388 of the 392 even sites. Our result requires only these input sets and their legality. It is independent of whether the half-turn census was exhaustive.
+
+\sub{Reducing to a finite test}
+Take the union $U=P\cup Q$ for each of the $\binom{388}{2}=75\,078$ unordered pairs of different inputs. Equal inputs add nothing to the test because every single input lies in such a union. Deduplication leaves 74\,968 unions, ranging in size from 43 to 84. Each image of a union is also on this list. Retaining the lexicographically least sorted list in each orbit under the two generators leaves 26\,760 unions.
+
+If $S$ violates the displayed bound, some union contains a legal 41-subset $T$ of $S$. A board symmetry takes that union to a retained one. We therefore enumerate every legal 41-subset of every retained union. Then we allow \emph{both} remaining points anywhere on the same color. No balance between the two inputs is imposed.
+\newpage
+\hd{How to discard branches}
+At any stage let $B$ be the chosen sites, $A$ the sites still available in $U$, and $r=41-|B|$. Whenever a site is chosen, delete from $A$ every other site on a line through it and a previous choice. The test for a triple uses the exact integer determinant of two difference vectors.
+
+\sub{A price identity}
+Use the rows, columns, both families of $45^\circ$ diagonals and all other lines through at least three sites of $U$. Each such line $j$ contains at most four sites of $U$, since each input is legal. Its residual capacity is $c_j=2-|B\cap j|$. Write $h_j=|A\cap j|$. Once $h_j\le c_j$, discard the line from the price calculation. Choosing a site on it decreases $h_j$ by at least one and $c_j$ by exactly one. Otherwise $c_j$ stays fixed and $h_j$ cannot increase.
+
+For arbitrary nonnegative integer prices $w_j$ on the retained lines, use fee $F=4096$ and define
+\[
+ s_i=F-\sum_{j\ni i} w_j,\qquad
+ b=\sum_j c_j w_j+\sum_{i\in A}(s_i)_+-rF,\qquad
+ (x)_+=\max(0,x).
+\]
+For any feasible completion $E\subseteq A$ with $|E|=r$, expanding $rF$ as a sum over $E$ gives the exact identity
+\[
+ b=\sum_j (c_j-|E\cap j|)w_j+
+   \sum_{i\in A\setminus E}(s_i)_++\sum_{i\in E}(-s_i)_+ .
+\]
+\boxit{Each term is nonnegative. Reject if $b<0$. A site with $s_i>b$ is mandatory, since omitting it would exceed the budget. A site with $s_i<-b$ is forbidden for the analogous reason.}
+
+\sub{Traversal}
+Start with the entire union available. Record a sorted set when $r=0$. Reject when $|A|<r$. Otherwise test the prices and choose one available site. Explore inclusion and omission except when one of the tests rules the corresponding choice out. This partitions the feasible completions, and the number of available sites strictly decreases. By induction the enumeration misses no legal 41-subset.
+
+The choice of prices and the order of branching affect running time only. The solver transfers the prices from a node to its children, setting discarded prices to zero. This reuses work when only a few sites have disappeared.
+\newpage
+\hd{Checking the extensions}
+For each distinct 41-set $T$ in the transcript, the verifier uses a second method to construct the forbidden lines. For a pair of sites with difference $(a,b)$, divide by $\gcd(|a|,|b|)$ to obtain a primitive step. Double that step if its coordinate sum is odd. All other sites of the same color on this line are found by stepping in both directions up to the board boundary.
+
+Delete $T$ and every site on any of its $\binom{41}{2}=820$ secants from the 392-site board. Denote the remaining set by $H(T)$. Each member can be added alone. Two distinct members $p,q$ work together if and only if the line $pq$ misses $T$, since any new forbidden triple would have to contain both additions. Test every such pair.
+
+\boxit{The 96\,629\,075 calls produced 2\,354\,349 occurrences of legal 41-sets. There are 20\,548 distinct ones before restoring symmetry. Of these, 4\,288 have no extension, 16\,224 have one, and 36 have two. In all 36 cases the line through the two extensions meets $T$. Restoring symmetry gives 21\,680 legal 41-sets in the unions.}
+
+\sub{The family is closed under repeated mixing}
+The extension lists give a stronger conclusion. Every legal 42-set with at least 41 points in $P\cup Q$ is already in $\mathcal P$. Indeed remove one point, choosing the outside point if it exists. This gives one of the tested 41-sets up to symmetry. The verifier restores all images of its one-point extensions and checks membership. Inductively one can repeat the operation arbitrarily often without obtaining any new 42-set.
+
+\sub{Where a single replacement is possible}
+Join two of the 388 placements when they share exactly 41 sites. The 16\,296 single deletions give 16\,260 distinct sets. Exactly 36 of those sets occur twice and the rest occur once. Thus there are 36 edges. Their unions are just 12 distinct sets of size 43, each with a single forbidden triple. Each supplies three adjacent placements by deleting one member of its triple, and the twelve triangles have disjoint vertex sets. The other 352 placements are isolated.
+
+In fact these are the only 43-site sets on this color with exactly one collinear triple and at least \emph{42} sites in a union of two inputs. Removing any one of the three offending sites leaves a legal 42-set with at least 41 points in the union, hence a member of $\mathcal P$. The original set is the union of two adjacent members.
+
+\sub{Reproducing the calculation}
+Run \texttt{python3 -B pools/check.py --full} from the root of the archive. The shorter run without \texttt{--full} tests all recorded extensions and adjacencies, but does not check the completeness of the enumeration.
+
+{\small\color{slate}Research draft for independent review. Developed with OpenAI Codex. The test does not decide the unrestricted 43-point question.}
+\end{document}

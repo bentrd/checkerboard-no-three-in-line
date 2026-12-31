@@ -1,0 +1,69 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=16pt]{geometry}
+\usepackage{fontspec,tikz,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\IfFileExists{fonts/Serif700.ttf}{
+\setmainfont{Serif400.ttf}[Path=fonts/,BoldFont=Serif700.ttf,ItalicFont=Italic400.ttf]
+\setsansfont{PS400.ttf}[Path=fonts/,BoldFont=PS700.ttf]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}}
+\definecolor{ink}{HTML}{302F2B}
+\definecolor{sage}{HTML}{405F51}
+\definecolor{fog}{HTML}{EBEFE8}
+\definecolor{umber}{HTML}{974D37}
+\definecolor{paper}{HTML}{FCFAF5}
+\pagecolor{paper}
+\hypersetup{colorlinks=true,urlcolor=sage,pdftitle={Forty-five points on the thirty by thirty board}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sage}Discrete geometry\enspace / \enspace Checkerboard no-three-in-line}
+\fancyhead[R]{\small\sffamily\color{umber}RESEARCH DRAFT}
+\fancyfoot[L]{\small\sffamily\color{sage}Thirty by thirty\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sage}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{ink}\fontsize{21}{26}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sage}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{umber}#1.}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\e}{\varepsilon}
+\newcommand{\DM}{D_e(M,N)}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\begin{document}\color{ink}
+\hd{Forty-five points on the 30 by 30 board}
+{\color{sage}\sffamily One color \quad / \quad No three points on any straight line}
+\begin{center}
+\begin{tikzpicture}[x=4.96mm,y=4.96mm,font=\small\sffamily]
+\fill[ink](-.65,-.65) rectangle (29.65,29.65);
+\foreach \x in {0,...,29}{
+ \foreach \y in {0,...,29}{
+   \ifodd\numexpr\x+\y\relax
+   \else
+   \fill[paper,opacity=.035](\x-.50,\y-.50)rectangle(\x+.50,\y+.50);
+   \fill[paper,opacity=.38](\x,\y)circle[radius=.27mm];
+   \fi
+ }
+}
+\foreach \x in {0,5,10,15,20,25,29}{
+  \node[below,ink]at(\x,-.75){\x};
+  \node[left,ink]at(-.74,\x){\x};
+}
+\foreach \x/\y in {0/8,0/10,1/5,1/17,2/18,2/22,3/13,3/25,4/6,5/27,6/6,6/10,7/1,7/25,8/16,8/22,9/3,9/29,11/29,12/24,13/1,16/28,17/5,18/0,20/0,20/26,21/7,21/13,22/4,22/28,23/19,23/23,24/2,25/23,26/4,26/16,27/7,27/11,28/12,28/24,29/19,29/21}
+  \fill[sage!44!paper](\x,\y)circle[radius=1.80mm];
+\foreach \x/\y in {4/2,10/12,25/11}{
+  \fill[umber!57!paper](\x,\y)circle[radius=1.8mm];
+  \draw[paper,line width=.35pt](\x,\y)circle[radius=1.91mm];
+}
+\end{tikzpicture}
+\end{center}
+\lead{The 21 pairs} Each green point has a partner under the half-turn
+$(x,y)\mapsto(29-x,29-y)$. The faint dots mark unused sites of the same
+color. Coordinates start at the lower left.
+
+\lead{The three additions} The highlighted points are $(4,2)$, $(10,12)$
+and $(25,11)$. Removing them leaves a core with exactly two legal triples
+of additions, exchanged by the half-turn. No four additions work.
+
+\boxit{\textbf{The target is 46.} The 45 points pass all 14,190 triple
+determinant tests. The accompanying search rules out any 46-point
+solution retaining 37 or more of these sites.}
+\end{document}

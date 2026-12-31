@@ -1,0 +1,493 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=16pt]{geometry}
+\usepackage{fontspec,tikz,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\IfFileExists{fonts/Serif700.ttf}{
+\setmainfont{Serif400.ttf}[Path=fonts/,BoldFont=Serif700.ttf,ItalicFont=Italic400.ttf]
+\setsansfont{PS400.ttf}[Path=fonts/,BoldFont=PS700.ttf]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}}
+\definecolor{ink}{HTML}{302F2B}
+\definecolor{sage}{HTML}{405F51}
+\definecolor{fog}{HTML}{EBEFE8}
+\definecolor{umber}{HTML}{974D37}
+\definecolor{paper}{HTML}{FCFAF5}
+\pagecolor{paper}
+\hypersetup{colorlinks=true,urlcolor=sage,pdftitle={Residue sets with nonzero triple determinants}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sage}Discrete geometry\enspace / \enspace Checkerboard no-three-in-line}
+\fancyhead[R]{\small\sffamily\color{umber}RESEARCH DRAFT}
+\fancyfoot[L]{\small\sffamily\color{sage}Triple determinants\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sage}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{ink}\fontsize{21}{26}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sage}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{umber}#1.}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\e}{\varepsilon}
+\newcommand{\DM}{D_e(M,N)}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.15}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\subpage}[2]{\newpage\pdfbookmark[0]{#1}{#2}\hd{#1}}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\begin{document}\color{ink}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\Res}[1]{(\Z/#1\Z)^2}
+\newcommand{\nn}{\mathcal N}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\con}{\mathcal C}
+\pdfbookmark[0]{Residue sets with nonzero triple determinants}{overview}
+\hd{Nonzero triple determinants}
+
+For $q\ge2$ let $B(q)$ be the largest size of a subset of $\Res{q}$ in which
+\[
+           \det(b-a,c-a)\ne0\pmod q
+                   \quad\text{for all distinct }a,b,c.                \tag{1}
+\]
+The determinant may be a zero divisor. This test can exclude triples even when no line with a primitive step contains them.
+
+\boxit{\textbf{Theorem 1.} Along all composite integers tending to infinity,
+\[
+                 B(q)\le q-(1/3-o(1))\sqrt q .
+\]
+Unless $q$ is a prime square the coefficient $1/3$ improves to $2$. Either coordinate assumes at most $q-(1-o(1))\sqrt q$ different values for all composite $q\to\infty$.
+
+For all sufficiently large composites, $B(q)\le0.95q$ except possibly for $q=2p,4p$ and $q=pr$ with $p,r$ odd primes and $p\le r<2p$.}
+
+\sub{A consequence for the checkerboard}
+On the board $\{0,\ldots,n-1\}^2$ use one color $x+y\equiv e\pmod2$, $e\in\{0,1\}$. In the integer coordinates
+\[
+                  u=(x+y-e)/2,\qquad v=(x-y-e)/2,
+\]
+require (1) only on the \emph{distinct} residue pairs. This eliminates triples using three different pairs. There may be multiple lifts of a pair.
+
+Let $\alpha=1.57682339687\ldots$ be the middle root of $401z^3-1744z^2+2240z-768$. Use capacity two on rows, columns and diagonals of slope $\pm1$.
+
+\boxit{\textbf{Theorem 2.} Suppose $m\ge\alpha n-3\sqrt n/4$ sites satisfy these four capacities and the residue requirement, with $q\ge3$. For all sufficiently large $n$,
+\[
+                q\ge\frac{45}{44}m-\frac{10}{11}\sqrt q .
+\]
+Thus $q\ge(1.61266029\ldots-o(1))n$ and the reduction is injective. For a test in the original coordinates use $q=Q/\gcd(Q,2)$ for modulus $Q\ge3$.}
+
+Section 15 gives a consequence for areas of triangles in any proposed $\floor{\alpha n}-1$ construction. The general existence question remains open.
+
+\subpage{1\quad Arcs over prime fields}{prime}
+We call a set satisfying (1) admissible. Over a prime field it is an affine arc, a set with no three points on a line. If $p$ is an odd prime then $B(p)\le p+1$. Indeed the $p+1$ directions through a point give the initial bound $p+2$. Equality would require every point to have a partner in each direction, giving a matching of all $p+2$ points in a fixed direction, impossible by parity.
+
+\lead{Large arcs} We use Voloch's theorem [1,2]. For a prime $p$, an arc in the projective plane over $\F_p$ of size greater than
+\[
+                              \frac{44p}{45}+\frac89                \tag{2}
+\]
+lies on a conic. We need this only for large odd $p$. Regarding an affine arc as a projective one preserves the condition. A conic here is nonsingular and absolutely irreducible, since two lines can cover at most four points of the arc.
+
+For a conic and any interval $I$ of consecutive residues, its number of affine points with first coordinate in $I$ is at most
+\[
+                            |I|+O(\sqrt p\log p).                    \tag{3}
+\]
+Indeed write $ay^2+b(x)y+c(x)=0$, with degrees of $b,c$ at most one and two. If $a=0$, a vertical line has at most one point. Otherwise the count per $x$ is $1+\chi(b(x)^2-4ac(x))$ with $\chi$ the quadratic character. The discriminant is a nonconstant squarefree polynomial of degree at most two, by absolute irreducibility. The complete sums of its character times an additive character are $O(\sqrt p)$ uniformly, by the Weil bound [3]. Fourier inversion gives (3) since the sum of absolute values of the normalized interval coefficients is $O(\log p)$ by the geometric series formula.
+
+\sub{The graph case}
+When an affine arc is the graph of a function on all of $\F_p$, for large odd $p$ this function is quadratic. Indeed (2) applies, and the graph together with the point at infinity in the vertical direction is still an arc. Its conic contains that point, so $a=0$. In the linear equation in $y$, $b(x)$ cannot vanish anywhere. It is constant, and $c(x)$ must be quadratic. We use this observation for the carry calculation in Section 6.
+
+\subpage{2\quad Lines modulo a divisor}{lines}
+Let $q=dt$ with $d,t\ge2$. For a set $\A$ of $m$ admissible residues modulo $q$, count all its points in lines modulo $t$, retaining multiplicities of the reduction. A direction modulo $t$ is generated by a vector whose two entries and $t$ have gcd one. The generators for that direction differ by multiplication by units. A line is a coset of the resulting subgroup of size $t$.
+
+By the Chinese remainder theorem the direction count is
+\[
+       D(t)=t\prod_{\ell\mid t,\ \ell\ {\rm prime}}(1+1/\ell).
+\]
+Indeed for a prime power $\ell^a$ the count of primitive vectors is $\ell^{2a}-\ell^{2a-2}$ and each direction has $\ell^a-\ell^{a-1}$ generators. There are $tD(t)$ lines in all. For a uniform random line write $X$ for its occupancy. Then
+\[
+                     \E X=m/t,\qquad X\le B(d).                     \tag{4}
+\]
+To see the upper bound, lift the line to the coset of a sublattice of index $t$ in $\Z^2$. Express representatives of the points in a basis of that sublattice relative to a fixed origin of the coset. Determinants acquire the factor $\pm t$, so every triple has nonzero determinant modulo $d$ in the new coordinates. For at least three points this also forces distinct reductions. For fewer the bound is immediate.
+
+\sub{Lines occupied by just one pair}
+Suppose $a,b$ are distinct points of $\A$ with $b-a\equiv0\pmod d$. Use any line modulo $t$ through $a$ whose direction contains $(b-a)/d$. This vector is well defined modulo $t$. The line contains $b$ as well. If it contains $c$, then
+\[
+                  \det((b-a)/d,c-a)=0\pmod t.
+\]
+Thus $X=2$ on the line. In particular different such unordered pairs force distinct lines, even when their reductions modulo $t$ coincide. Every vector is contained in at least one direction, by dividing out the highest common power at each prime before lifting to a primitive generator. Counting ordered pairs in the $d^2$ classes by Cauchy's inequality gives
+\[
+          \PP(X=2)\ \ge\ \frac{m^2/d^2-m}{2tD(t)} .                  \tag{5}
+\]
+
+\subpage{3\quad Counting all directions of a pair}{weights}
+When $t$ has many divisors, a pair may force several lines at once. For a vector $z$ modulo $t$, its number of directions is
+\[
+        \sum_{h\mid t,\ h\mid z} w_t(h),
+\]
+where $h\mid z$ means divisibility of both entries. The function $w_t$ is multiplicative on divisors with $w_t(1)=1$ and, for $\ell^a\Vert t$,
+\[
+ w_t(\ell^j)=
+ \begin{cases}
+       \ell^j-\ell^{j-1} & 1\le j<a,\\
+       \ell^a & j=a.
+ \end{cases}
+\]
+Indeed if the common valuation is $j<a$, the direction is prescribed modulo $\ell^{a-j}$ and has $\ell^j$ lifts. This follows by normalizing the unit coordinate of a generator to one. The zero vector has all $\ell^a+\ell^{a-1}$ directions. In particular
+\[
+        0<w_t(h)\le h,\qquad
+        \sum_{h\mid t}\frac{w_t(h)}{h^2}=\frac{D(t)}{t}.
+\]
+
+\lead{Two weighted counts} Let $C_s$ count ordered pairs of distinct members of $\A$ congruent modulo $s$, so $C_s\ge m^2/s^2-m$. Summing first over the vectors $(b-a)/d$ from Section 2, then over all differences $b-a$, gives
+\[
+ \begin{aligned}
+  2tD(t)\PP(X=2)&\ge\sum_{h\mid t} w_t(h) C_{dh},\\
+   tD(t)\E[X(X-1)]&=\sum_{h\mid t} w_t(h) C_h .
+ \end{aligned}                                                    \tag{6}
+\]
+Both statements count a separate line through $a$ per allowed direction.
+
+Suppose $d\le\sqrt t$ and write $c=m/(dt)$, assumed bounded. Retain the terms $h\le t^{1/6}$ only. The omitted tail of $\sum w_t(h)/h^2$ is at most $\tau(t)t^{-1/6}=o(1)$ by the divisor bound. The subtracted terms cost at most $m\tau(t)t^{1/6}=o(t^2)$. Dividing by $tD(t)$ gives, as $t\to\infty$,
+\[
+        \PP(X=2)\ge c^2/2-o(1),\qquad
+        \E[X(X-1)]\ge d^2(c^2-o(1)).                              \tag{7}
+\]
+
+\subpage{4\quad The possible composite moduli}{sieve}
+Suppose along a sequence of composites $q\to\infty$ there are admissible sets of size at least $0.95q$. Trim to $m=\ceil{0.95q}$, so $c=m/q\to0.95$. We work along subsequences throughout.
+
+\lead{Fixed factors} If an odd prime $d$ divides every modulus, use (4) and (7) with $t=q/d$. The bound $X\le d+1$ gives
+\[
+        dc\le d+1-(d-1)c^2/2+o(1),
+\]
+impossible for $d\ge5$. For $d=3$ use both parts of (7). Since $X(4-X)$ is nonnegative, and four at $X=2$,
+\[
+    9c-9c^2+o(1)\ \ge\ 3\E X-\E[X(X-1)]\ \ge\ 2c^2-o(1),
+\]
+again impossible.
+
+If $8\mid q$, take $d=8$. We have $B(4)\le6$. Each class modulo two contains at most two points, as three would have determinant divisible by four. A doubled class forces a line modulo two with only the pair by Section 2, so the other class on that line is empty. Thus (4) gives $B(8)\le2 B(4)\le12$. Hence $8c\le12-5c^2+o(1)$, a contradiction at $c=0.95$.
+
+\lead{Growing factors} It remains to take $q=2^a u$ with $0\le a\le2$ and the least odd prime factor $d$ of $u$ tending to infinity. Write $q=dt$. If $t\ge2d$, use (4) again with $X\le d+1$. For $t\ge d^2$, (7) contradicts
+\[
+                 \PP(X=2)\le(d+1-dc)/(d-1)=0.05+o(1).
+\]
+For $2d\le t<d^2$, $t$ has at most one odd prime factor counted with multiplicity. Therefore $D(t)/t\le1.5(1+1/d)$. By (5),
+\[
+                 \PP(X=2)\ge\frac{c^2-c/2}{3(1+1/d)}>0.14
+\]
+eventually. This also fails. With $t<2d$, the only possibilities are $t=2,4$ or an odd prime between $d$ and $2d$. This proves the $0.95q$ assertion of Theorem 1.
+
+\subpage{5\quad Distinct prime factors}{distinct}
+For the remaining nonsquare cases we prove $B(q)\le q-(2-o(1))\sqrt q$. We may take $m\ge q-2\sqrt q$ and put $k=q-m$.
+
+\lead{Two comparable odd primes} Suppose $q=pr$ with $p<r<2p$ odd primes. Count lines modulo $r$, each with at most $p+1$ points. At least $m-p^2$ unordered pairs agree modulo $p$, since a class of size $j$ contributes at least $j-1$ pairs. Each forces a separate line of size two modulo $r$. Summing the deficits from $p+1$ on all $r(r+1)$ lines gives
+\[
+          (p-1)(p(r-p)-k)\ \le\ (r+1)(r+k).
+\]
+Since $k\le2\sqrt{pr}$ this gives $r-p=O(1)$. In the reverse direction at most $(p+1)(p+k)/(r-1)=O(p)$ unordered pairs agree modulo $r$, by counting the total deficit on lines modulo $p$. Thus at least $m-O(p)=r^2-O(p)$ different cells modulo $r$ occur.
+
+There can now be only $O(1)$ lines of size two modulo $r$. Indeed any fixed number $L$ of such lines leaves at least $L(r-2)-\binom L2$ unoccupied cells, by the intersection bound for two lines over a field. Taking $L$ sufficiently large would exceed the available $O(p)$ holes. Hence $m-p^2\le O(1)$, giving $k\ge p(r-p)-O(1)\ge2p-O(1)$ as claimed.
+
+\lead{A factor of two or four} Write $q=tp$ with $t=2$ or $4$ and $p$ an odd prime. Every line modulo $t$ has at most $p+1$ points. Its occupancy is also at least $m-(t-1)(p+1)=p-O(\sqrt p)$ by considering its parallel class.
+
+On such a line the reductions modulo $p$ form an arc. Indeed a triple collinear modulo $p$ has determinant divisible by both coprime factors. The same argument excludes repeated reductions. In fact all $m$ reductions modulo $p$ are distinct, since any two points belong to some common line modulo $t$, and every such line has at least three points.
+
+By (2), the image of each row and column modulo $t$ lies on a conic modulo $p$. In each row, some cell contains at least $(p-O(\sqrt p))/t$ points. Its row and column conics thus coincide by B\'ezout. These two sets of reductions, each of size $p-O(\sqrt p)$, share at least $p-O(\sqrt p)$ points since the conic has at most $p+1$ points. Injectivity modulo $p$ puts all the shared points in that cell.
+
+Take two different rows and their respective cells of this size. Some line modulo $t$ contains both cells, contradicting its upper bound $p+1$.
+
+\subpage{6\quad Lifts in a prime square}{square}
+Let $q=p^2$ with $p$ a large odd prime. If two points agree modulo $p$, some line through that residue has just two points by Section 2. Summing the occupancies of all $p+1$ lines through the residue counts every point once and each point of the residue $p$ additional times. Hence
+\[
+                  m+2p\le 2+p(p+1),\qquad m\le p^2-p+2.
+\]
+
+\lead{The number of first coordinates} We may therefore assume that each cell modulo $p$ has at most one lift. In each column modulo $p$ there are at most $p-1$ distinct first coordinates modulo $p^2$. Indeed, if all $p$ occur then the cell ordinates also run over the whole field. Section 2, using $(p,0),(0,1)$ as lattice basis for this column, gives the graph of a permutation of $\F_p$ with no three collinear. By Section 1 the permutation would be quadratic, impossible in odd characteristic.
+
+Thus at most $p^2-p+2$ different first coordinates are possible in all cases. Interchanging coordinates gives the same conclusion for the second. More generally the same applies to the values of any primitive linear form, since it can be made the first coordinate in an invertible linear change modulo $p^2$.
+
+\sub{The number of points}
+Suppose $m=p^2-k$ with $k<(p-1)/3$. As above we have one point in each of $p^2-k$ distinct cells modulo $p$, and $k\ge0$. Use representatives $0\le x,y<p$ and write the lifts as
+\[
+              (x+p f(x,y),\,y+p g(x,y)),\qquad f,g\in\F_p.
+\]
+A line modulo $p$ is full when all its cells occur. On a full row, $g$ is quadratic in $x$ by Section 1 applied after division of the second coordinate difference by $p$. On a full column, $f$ is quadratic in $y$. On a full diagonal $y=x+b\bmod p$, $0\le b<p$, the same argument gives a quadratic in $x$,
+\[
+               g(x,y)-f(x,y)-\floor{(x+b)/p}.
+\]
+Indeed subtract the first lifted coordinate and $b$ from the second, then divide the result by $p$.
+
+\subpage{6 continued\quad The carry calculation}{carry}
+
+\lead{Removing the incomplete rows and columns} Take $h=\max(k,2)$ and monic polynomials $V,W$ of degree $h$ over $\F_p$, vanishing respectively on all incomplete columns and rows. This is possible because there are only $k$ missing cells. On a full diagonal multiply the quadratic from the preceding page by $V(x)W(x+b)$ and sum over $x$. This gives zero in $\F_p$ since $2h+2<p-1$ and the sum of each power through degree $p-2$ is zero.
+
+Write $G_y$ for the quadratic on a full row $y$ and $F_x$ for that on a full column $x$. The equality on every full diagonal becomes
+\[
+ \begin{aligned}
+    &\sum_{\text{full rows }y}V(y-b)W(y)G_y(y-b)\\[-2pt]
+    &\hspace{12mm}-\sum_{\text{full columns }x}V(x)W(x+b)F_x(x+b)
+     =\sum_{i=1}^{b} V(-i)W(b-i).
+ \end{aligned}\tag{8}
+\]
+The right side comes from the carry $\floor{(x+b)/p}$ at $x=p-i$ for $1\le i\le b$. The left side is a polynomial in $b$ of degree at most $h+2$.
+
+\sub{The carry has higher degree}
+The right side of (8) is a polynomial in $b$ of degree $2h+1$ with leading coefficient
+\[
+                           \frac{(-1)^h h!^2}{(2h+1)!}\ne0.
+\]
+Indeed expand the factors in the binomial bases $\binom{i-1}j$ and $\binom{b-i}l$ respectively, with $0\le j,l\le h$. Their top coefficients are $(-1)^h h!$ and $h!$. Sum each product using
+\[
+           \sum_{i=1}^b\binom{i-1}j\binom{b-i}l
+                          =\binom b{j+l+1}.
+\]
+This follows by choosing the $(j+1)$st element in a subset of size $j+l+1$. Every denominator is invertible modulo $p$. Only the two top terms together can contribute to degree $2h+1$.
+
+Since $h\ge2$ we have $2h+1>h+2$. Thus (8) holds at at most $2h+1$ values of $b$. There are at least $p-k>2h+1$ full diagonals, giving the required contradiction. This proves Theorem 1.
+
+\subpage{7\quad Small moduli on one color}{small}
+First suppose $q\to\infty$ in Theorem 2. Write $A=\alpha/2=0.78841169\ldots$ and use the following consequences of the four line capacities, verified in Sections 9--11. In each diagonal family the central levels are those with
+\[
+        |x+y+1-n|\le A n,\qquad\text{or}\qquad |x-y|\le A n
+\]
+respectively. These form intervals of $A n+O(1)$ consecutive $u$ or $v$ levels. All but $o(n)$ selected sites are central in both families and $m=\alpha n+O(\sqrt n)$.
+
+For an unused unit of capacity on a $u$ level, put $z=1-|x+y+1-n|/n$. Its nonnegative price $P(z)$ has the following lower bounds.
+\[
+ \begin{array}{c|ccccc}
+       z\text{ at least} & .40 & .47 & .50 & .58 & .65\\ \hline
+       P(z)\text{ greater than} & .184 & .23 & .25 & .27 & .31
+ \end{array}
+\]
+The total cost of all unused slots is at most $3\cdot .81\sqrt n/4+O(1)$.
+
+\lead{The range $q\le .53n$} Put $s=q/n$. Each missing residue of $u$ costs at least $.31/\sqrt s$. Indeed there is a level with that residue at distance at most $q/2$ from the central $u$ value, so $z\ge1-s$. For $s$ in $[.25,.35]$, $[.35,.42]$, $[.42,.50]$ and $[.50,.53]$, respectively, multiply the corresponding lower price by two for the two vacancies. In each case $2P(z)\sqrt s\ge .31$.
+
+For $s<.25$ the levels $z\ge.50$ include at least $\floor{.5/s}$ representatives of each residue. This is at least $1/(3s)$, giving cost at least $1/(6s)>.31/\sqrt s$. The same bounds hold for each missing residue of $v$ with $z=1-|x-y|/n$. Writing $U_q,V_q$ for the numbers of represented residues, the total cost bound gives
+\[
+            \max(U_q,V_q)\ge q-\left(\frac{3\cdot .81}{8\cdot .31}+o(1)\right)\sqrt q
+                         > q-.99\sqrt q .
+\]
+This rules out composite $q$ by Theorem 1. For a prime, (2) puts all the reductions on a conic. The next page treats this possibility.
+
+\subpage{8\quad From repeated to distinct residues}{large}
+\lead{A conic at a small prime} In the rotated coordinates $u,v$ the four forms $u,v,x,y$ have four distinct directions modulo an odd prime $q$. At most two of their points at infinity lie on the conic. Choose a remaining direction and take the corresponding form as the first coordinate in an invertible affine change. In Section 1 we now have $a\ne0$. At each first-coordinate value except at most two, the conic has either zero or two points.
+
+By (3), a block of at most $q$ consecutive integer levels of the chosen form therefore has at most half its length plus $O(\sqrt q\log q)$ occupied levels. In a complete period the error is $O(1)$ since the conic has at most $q+1$ points. Each form ranges over at most $n$ consecutive levels, each of capacity two. Thus $m\le n+O(n/q+\sqrt q\log q)=n+o(n)$, a contradiction.
+
+\lead{The range $q>.53n$} Retain at most $q$ consecutive central levels in each diagonal family, deleting the minimum number of levels to do so. At most $4(A n-q)_++o(n)$ points are lost. Remaining points have distinct residue pairs, hence
+\[
+             \alpha n-4(A n-q)_+-o(n)\le B(q)\le q+1 .
+\]
+The case $q\le A n$ is impossible since $3\cdot .53>\alpha$. Thus $q\ge\alpha n-o(n)>n$, and the original reduction is injective.
+
+Suppose $q<45m/44$, as otherwise we are done. Since $m>.95q$, Theorem 1 shows that $q$ has a prime factor $p\ge\sqrt q$. Write $t=q/p$. For each residue $a$ of $u$ modulo $t$, the points
+\[
+                    ((u-a)/t, v)\pmod p
+\]
+form an arc if there are at least three. This follows by the determinant factor $t$ as in (4), also for $t=1$. If there are more than (2), they lie on a conic. The first coordinates belong to an interval of at most $\ceil{n/t}\le (1/\alpha+o(1))p$ residues, so (3) contradicts this size. Summing (2) over the $t$ classes gives
+\[
+          m\le44q/45+8t/9\le44q/45+8\sqrt q/9 ,
+\]
+as required.
+
+\subpage{9\quad The diagonal prices}{prices}
+For completeness we derive the spatial inputs of Section 7 from Prellberg's prices [4] with the zero-perturbation parameters of [5]. We include the calculation so that no geometric table is required. Put $f(t)=t^3+12t^2+24t-18$ and use its root $.57609<t<.57610$. Set
+\[
+\begin{aligned}
+ p&=(411-252t-34t^2)/1203, & h&=(342-438t-40t^2)/1203,\\
+ g&=(450+690t+74t^2)/1203, & \ell&=(26976+28050t+2677t^2)/55338,\\
+ c&=(1+p)/2-h, & d&=(1+p)/2+h,\\
+ j&=1-2h-\ell, & k&=\ell-g .
+\end{aligned}
+\]
+Here $p$ denotes a real parameter. Expanding and reducing modulo $f$ gives $j^2=k^2+h^2/4$ and $401(2-2p)^3-1744(2-2p)^2+2240(2-2p)-768=0$. The endpoint bounds identify $p=1-A$ and give
+\[
+\begin{gathered}
+ .21158<p<.21159,\quad .06350<h<.06351,\quad .72490<g<.72492,\\
+ .79554<\ell<.79555,\quad .077<j<.078,\quad .070<k<.071.
+\end{gathered}
+\]
+Write $\lambda=c-p=1-d$, $B=\lambda(2\ell-c-p)$ and $R(y)=\min(y,0)(\min(y,0)+j)$. Define the diagonal price $P$ and axial price $Q$ by
+\[
+\begin{aligned}
+ L(z)&=B+(\ell-p)(z-c),\\
+ P_0(z)&=L(z)-R(z-c)-R(d-z), \quad P(z)=\max\{0,P_0(z)\},\\
+ V(z)&=((z-\ell)^2-k^2)/2,\\
+ W(z)&=V(p)+h^2/8+(p-\ell)(z-p),\\
+ Q(z)&=\max\{0,W(z),V(\min\{z,\ell\})\}.
+\end{aligned}
+\]
+Put $T=2B+2h(\ell-p)+W(p)$, so $.79<T<.81$. For $z\le c$ one has $P_0(z)=(z-p)(2(\ell-p)-(z-p))$. Beyond $c$, $P_0$ is increasing up to $d$, then concave with $P_0(1)>.46$. Thus $P(z)>0$ exactly when $z>p$, and the table of Section 7 follows by substitution.
+
+\subpage{10\quad Charging the sites and vacancies}{charging}
+Sort $|2x+1-n|/n, |2y+1-n|/n$ as $a\ge b$. Put $z=1-(a+b)/2$, $w=1-(a-b)/2$. These are $1-|x+y+1-n|/n$ and $1-|x-y|/n$ in increasing order. The axial arguments are $r=z+w-1=1-a$, $s=1+z-w=1-b$. We claim
+\[
+                 P(z)+P(w)+Q(r)+Q(s)\ge T .
+\]
+For $z\ge c-.05$, $w\le d+.05$, all four subtracted $R$ terms are nonpositive and $L(z)+L(w)+W(r)=T$.
+
+Otherwise let $G(y)=y(y+j)-R(y)-R(2h-y)$. This is zero up to zero, then $y(y+j)$ up to $2h$, then linear with slope $4h+2j$. Expansion using $j^2=k^2+h^2/4$ gives
+\[
+ P_0(z)+P_0(w)+V(r)+V(s)=T+G(z-c)+G(d-w).
+\]
+Replacing $V(y)$ by $Q(y)$ loses nothing for $y\le\ell+k$, and costs at most $(1-\ell)^2/2$ otherwise. If $r>\ell+k$ then $z-c>.31$ and $G(z-c)>(.31-.128)(.252+.154)>(1-\ell)^2$.
+
+For $r\le\ell+k<s$ put $v_*=\max(z-c,d-w)$. The smaller argument is below $-.05$, so
+\[
+ k<s-\ell=j+(z-c)+(d-w)\le\min(v_*+k,v_*+j).
+\]
+Thus $v_*>0$. For $v_*\le2h$ the factors of $2V(s)$ are bounded by $v_*$ and $2(v_*+j)$ respectively. Otherwise $G(v_*)\ge2h(2h+j)>(1-\ell)^2/2$. This proves the claim.
+
+\lead{Total cost} The integrals $I,J$ of $P,Q$ on $[0,1]$ are
+\[
+ \begin{aligned}
+ I&=A(B+h(\ell-p))-2\lambda^3/3+j\lambda^2,\\
+ J&=(\ell^3-k^3)/6-k^2g/2+h^3/12 .
+ \end{aligned}
+\]
+Indeed $Q$ uses $V$ up to $g$ except for replacing it by $W$ on $[p-h/2,p+h/2]$, then is zero. Reduction modulo $f(t)$ gives $4(I+J)=2AT$. Each family uses signed levels spaced $2/n$ on $[-1,1]$ up to endpoint rounding. By Lipschitz continuity, two slots per level cost $4n(I+J)+O(1)=\alpha nT+O(1)$ in total.
+
+\subpage{11\quad Vacancies and fixed moduli}{vacancies}
+Since the sites use at least $mT$, the vacancies cost at most $3\cdot .81\sqrt n/4+O(1)$ in total under the assumption of Theorem 2. In particular $m=\alpha n+O(\sqrt n)$. For every fixed $\delta>0$ with $p+\delta<1$, $P$ has positive minimum on $[p+\delta,1]$. Thus at most $O_\delta(\sqrt n)$ central slots are vacant there. The remaining central slots number $O(\delta n+1)$. Sending $\delta$ to zero after $n$ tends to infinity gives $o(n)$ central vacancies. Each central interval has $2An+O(1)$ slots, so only $o(n)$ sites are exterior in either family. This proves all inputs of Section 7.
+
+\sub{Fixed moduli}
+If $q$ stays bounded we can take a subsequence on which it is constant. Every residue of $u$ and $v$ then occurs, since each has order $n$ central slots and only $o(n)$ are vacant. The same holds for $x,y$ because $Q(z)$ is strictly positive on $0\le z\le1/2$. Thus the residue set must attain every value of the four forms $u,v,u+v,u-v$.
+
+\boxit{\textbf{Theorem 3.} For every $q\ge3$, no set admissible under (1) attains all residues of each of the four forms.}
+
+Sections 12--14 prove this finite assertion. Together the fixed and growing cases give Theorem 2, since any contrary sequence has a subsequence of one of those two types. The exception $q=2$ is necessary as every subset of $\F_2^2$ is admissible.
+
+\sub{Testing the original coordinates}
+Suppose the modulus in $(x,y)$ is $Q$ and put $q=Q/\gcd(Q,2)$. Equal original residues give equal rotated residues modulo $q$. Also
+\[
+          \det(\Delta(x,y),\Delta'(x,y))
+                      =-2\det(\Delta(u,v),\Delta'(u,v)).
+\]
+Three distinct rotated residue pairs thus come from three distinct original ones, and their determinant cannot vanish modulo $q$.
+
+The case $Q=4$ needs separate treatment. For large $n$ both $x,y$ attain all residues modulo four. Section 12 shows the residue set then has exactly four members. The pair with $x=0,2$ has a difference of $(2,2)$ modulo four by parity and surjectivity in $y$. With the point of $x=1$ the determinant is zero modulo four, impossible.
+
+\subpage{12\quad Graphs and small factors}{full}
+We use the graph fact of Section 1 even for small odd primes. Here is an elementary verification. For a graph $y=F(x)$ on $\F_p$ with no three collinear, let $a_x$ be the only missing finite slope through $(x,F(x))$. For a pair $x,y$ of different abscissae write $s_{xy}=(F(y)-F(x))/(y-x)$. Comparing products of $s_{xz}-s_{xy}$ and $s_{yz}-s_{xy}$ over $z\ne x,y$ gives $a_x+a_y=2s_{xy}$, as detailed next.
+
+Each product is the product of all nonzero field elements, divided by $a_x-s_{xy}$ or $a_y-s_{xy}$ respectively. Their ratio also equals
+\[
+                \prod_{z\ne x,y}\frac{z-y}{z-x}=-1
+\]
+since the numerators in the two slope differences agree after clearing $z-x$ and $z-y$. This proves the claimed identity. Using $x=0$ and $x=1$ in it and subtracting gives $a_y=a_0+(a_1-a_0)y$. Thus $F(y)=F(0)+a_0y+(a_1-a_0)y^2/2$. The quadratic coefficient cannot vanish. In particular $F$ cannot be a permutation, settling prime $q$ if both coordinates are surjective and there are exactly $q$ points.
+
+\lead{A prime factor $p\ge5$} Suppose an admissible set modulo $q=tp$ has surjective first coordinate. As on page 10, each first-coordinate class modulo $t$ gives an arc modulo $p$ with surjective first coordinate. Select one point per abscissa. They form a graph $F(x)=ax^2+bx+c$, $a\ne0$, by the preceding argument.
+
+An extra point $(u,v)$ off that graph is impossible. The slope to the graph point of abscissa $u+d$ for $d\ne0$ equals
+\[
+           2au+b+ad+(F(u)-v)/d .
+\]
+Choose two different nonzero $d$ with product $(F(u)-v)/a$, possible since at most two of the $p-1$ choices for the first would force equality. They give the same slope, impossible. Each class therefore has exactly $p$ points and the set has size $q$.
+
+\lead{A factor of nine} If $9\mid q$, the analogous division within each first-coordinate class modulo $q/9$ gives at least nine points admissible modulo nine. The first inequality of Section 6 with $p=3$ shows that a repeated cell modulo three would imply at most eight points. Without repeats, the graph argument there gives a permutation graph modulo three, again impossible by the slope identity.
+
+\subpage{12 continued\quad The even and small cases}{even}
+\lead{A factor of four} For $q=4t$ reduce each of the analogous $t$ classes to an admissible set modulo four by the same division. If this set has more than four points, its reduction modulo two has at most three occupied cells, each with multiplicity at most two, by Section 4. In one first-coordinate parity there is then a sole occupied cell. To attain both first-coordinate values of that parity it must contain two points with first coordinates differing by two. Half their difference has first coordinate one modulo two. Hence the line modulo two from Section 2 through this cell meets a cell of the opposite parity. Both cells of that parity are occupied, contradicting occupancy two of the line.
+
+Thus the set has exactly $q$ points in this case too.
+
+\lead{Modulus three} If all four forms attain every value modulo three, each of the four directions has at most one pair on its lines, since there are at most four points by the prime bound. With four points this would account for at most four of six pairs. With three points each direction has only singletons, also impossible.
+
+\lead{Modulus six} With all four forms surjective there are at least six points. Two points have the same pair of residues modulo two. Section 2 gives a line modulo three occupied by just this pair. It is a level modulo three of one of the four forms, since these cover all directions. Both points have the same parity for that form, leaving one of its two lifts modulo six empty.
+
+\sub{Four surjective forms}
+Every $q\ge3$ is covered above, since the only cases with no prime factor above three and no divisor four or nine are three and six. Suppose now that all four forms attain every value. In the remaining possible cases $m=q$, so each list must be a permutation. Comparing sums for $u,v,u+v$ shows that $q$ divides $q(q-1)/2$, so $q$ is odd. Comparing sums of squares for all four forms gives
+\[
+             2\sum_{j=0}^{q-1} j^2\equiv0\pmod q ,
+\]
+which excludes $3\mid q$ by the sum-of-squares formula. We may assume all prime factors are at least five.
+
+\subpage{13\quad One or two prime factors}{graphs}
+For prime $q$, a permutation graph contradicts Section 12. For a prime square $q=p^2$ no residue modulo $p$ is repeated since $m=q$ and the first bound of Section 6 applies. Surjectivity of the first coordinate gives a permutation graph in each column after division by $p$, again impossible.
+
+\sub{Two distinct primes}
+Let $q=tp$ with primes $5\le t<p$. In each first-coordinate class $a$ modulo $t$, Section 12 gives $p$ points. Viewed modulo $p$, they form a full graph $v=F_a(u)$ of a quadratic
+\[
+                         F_a(u)=c_a(u-d_a)^2+b_a ,
+\]
+because passage from $(u-a)/t$ to $u$ is invertible modulo $p$. As $v$ runs through a permutation modulo $q$, each residue $y$ modulo $p$ occurs $t$ times. Counting these occurrences by the graphs gives
+\[
+              \sum_{a=0}^{t-1}\chi(c_a)\chi(y-b_a)=0
+                                      \qquad(y\in\F_p).
+\]
+Multiply by $\chi(y-b)$ and sum over $y$. Each term with $b_a=b$ gives $p-1$ before its sign and each other gives $-1$. Indeed the ratio $(y-b_a)/(y-b)$ takes all values except one as $y\ne b$ varies, omitting the value one. Thus
+\[
+                  p\sum_{a:\ b_a=b}\chi(c_a)=\sum_a\chi(c_a).
+\]
+The right side is a sum of $t<p$ signs with $t$ odd. It cannot be divisible by $p$.
+
+\subpage{14\quad Three or more prime factors}{many}
+The last case counts prime factors with multiplicity. Write $q=dt$ with $d$ the least prime divisor. Thus $t\ge d^2$ and $d\ge5$. In (4) we have $\E X=d$ and $X\le d+1$, so $\PP(X=2)\le1/(d-1)\le1/4$. We strengthen (7) for this range to obtain a contradiction for every such $q$.
+
+Take a random divisor $H$ of $t$ with probabilities proportional to $w_t(h)/h^2$. From (6), using $m=dt$ and $C_{dh}\ge\max(0,m^2/(dh)^2-m)$, we get
+\[
+                 2\PP(X=2)\ge\E(1-dH^2/t)_+ .                     \tag{9}
+\]
+If $t$ has at most three distinct prime factors then the term $H=1$ alone contributes at least
+\[
+                    \frac{1-1/5}{(6/5)(8/7)(12/11)}>1/2 ,
+\]
+a contradiction.
+
+\lead{Many primes} Otherwise, from the prime-power weights in Section 3, for each $\ell^a\Vert t$ and $1\le j\le a$ we have
+$\PP(\ell^j\mid H)=\ell^{-j}/(1+1/\ell)$. Hence
+\[
+      \E\log H\le\sum_{\ell\mid t,\ \ell\ {\rm prime}}\frac{\log\ell}{\ell-1}
+                           \le .15\log t.
+\]
+Indeed the average of $1/(\ell-1)$ weighted by $\log\ell$ is at most the ordinary average, since the two sequences are oppositely ordered. The latter is at most $(1/4+1/6+1/10+1/12)/4=.15$.
+
+Set $L=\log(t/d)\ge(3/4)\log t$, since $t\ge d^4$. For $x\ge0$ concavity on $[0,L/2]$, followed by nonnegativity, gives
+\[
+         (1-\exp(2x-L))_+\ge (1-d/t)(1-2x/L).
+\]
+Apply this to $x=\log H$ in (9). The right side in (9) is at least $(1-1/125)(1-.4)>1/2$, the final contradiction. This proves Theorem 3.
+
+\subpage{15\quad Divisibility of triangle areas}{triangles}
+Theorem 2 gives a necessary feature of any proposed solution, whether or not its construction uses modular arithmetic. A triangle has ordinary Euclidean area in units of one board square.
+
+\boxit{\textbf{Corollary.} Fix $.53<c<45\alpha/44$. On one color suppose at least $\floor{\alpha n}-1$ sites have no three collinear. For every sufficiently large $n$ and every integer $3\le q\le cn$, there are at least
+\[
+                        \sqrt n/4-1
+\]
+vertex-disjoint triangles with positive area divisible by $q$. Each has three distinct residue pairs modulo $q$ in the coordinates $u,v$. For $.53n<q\le cn$, the number of disjoint triangles can be taken to be at least $\delta_c n$ for some $\delta_c>0$. The families may differ with $q$.}
+
+\sub{Proof}
+Twice the area is the absolute determinant in $x,y$. The coordinate transformation in Section 11 therefore gives
+\[
+                 \text{area}=\left|\det(\Delta(u,v),\Delta'(u,v))\right|.
+\]
+This is a nonzero integer by the hypothesis on collinearities. Take a maximal family of the indicated disjoint triangles for a fixed $q$ and delete their vertices. The remaining set satisfies the residue requirement. If the family has size below $\sqrt n/4-1$, at least $\alpha n-3\sqrt n/4$ sites remain, contradicting Theorem 2 because $c<45\alpha/44$.
+
+For the linear bound, suppose along a sequence with $q>.53n$ the deletion costs $o(n)$ points. The remainder still has size $\alpha n+o(n)$. The proof of Section 11 still gives $o(n)$ central vacancies and $o(n)$ exterior points since total vacancy cost is $o(n)$. Thus the entire argument of Section 8 for this range still applies, contradicting $q\le cn$. This proves the claimed uniform positive fraction.
+
+\lead{Distinct triangles} The linear bound gives at least $n^{2-o(1)}$ different triangles having an area with a divisor in $(.53n,cn]$. Indeed summing over these moduli counts $\gg_c n^2$ triangles with multiplicity, while an area of at most $n^2$ has at most $n^{o(1)}$ divisors.
+
+\subpage{References and scope}{sources}
+The finite obstruction in Theorem 3 uses only elementary arguments. The quantitative asymptotic results use Voloch's theorem. For Theorem 2 we also use the Weil bound for character sums and the four-direction prices, whose required properties are derived in Sections 9--11.
+
+\sub{The character sum in (3)}
+For clarity, the complete bound in Section 1 reduces to ordinary Gauss and Kloosterman sums. Write $e_p(x)=\exp(2\pi i x/p)$. A linear argument of $\chi$ gives a Gauss sum or zero. For $D(x)=ax^2+bx+c$ with $a\ne0$ and $b^2\ne4ac$, expand $\chi$ by its Gauss sum and complete the square. Then
+\[
+ \sum_x\chi(D(x)) e_p(hx)
+ = \chi(a)e_p\left(-\frac{bh}{2a}\right)
+   \sum_{s\ne0} e_p\left(\left(c-\frac{b^2}{4a}\right)s-\frac{h^2}{4as}\right).
+\]
+The inner expression on the right sums to $-1$ for $h=0$. Otherwise the sum has absolute value at most $2\sqrt p$ by [3].
+
+\sub{Sources}
+{\small\raggedright
+[1] J.\ F.\ Voloch, \emph{Arcs in projective planes over prime fields}, Journal of Geometry 38 (1990), 198--200.\par
+[2] S.\ Ball and M.\ Lavrauw, \emph{Arcs in finite projective spaces}, Theorem 52. \url{https://arxiv.org/abs/1908.10772v2}\par
+[3] A.\ Weil, \emph{On some exponential sums}, Proceedings of the National Academy of Sciences 34 (1948), 204--207. We use only the standard complete character sum bound with polynomial of degree at most two and linear additive phase.\par
+[4] T.\ Prellberg, \emph{No-three-in-line sets on the checkerboard grid}, Section 4. \url{https://arxiv.org/abs/2605.09215v2}\par
+[5] Alswek123, \emph{A strict integer bound on the checkerboard}, Sections 1--2. \url{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/followup/checkerboard/wide/signed.md}\par
+The price verification follows the companion draft \emph{Dyadic obstructions on the checkerboard}, Sections 4--6. An optional script \texttt{determinants\_check.py} verifies scalar margins, price identities and sample counts. Developed with OpenAI Codex for review. No priority claim.}
+\end{document}

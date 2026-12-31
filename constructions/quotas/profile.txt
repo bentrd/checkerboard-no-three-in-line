@@ -1,0 +1,9 @@
+Real coefficient at least 5201737/5000000 1.0403474
+Diagonal envelope at most 39977/20000 1.99885
+Endpoint 1 upper bound for J/2 3.2
+Endpoint 2 upper bound for J/2 3.285909479563459
+Endpoint 3 upper bound for J/2 3.27788275797964
+Endpoint 4 upper bound for J/2 3.2768844410698286
+Endpoint 5 upper bound for J/2 3.2733165093898453
+Cross upper bound for J 156/25 6.24
+PASS rational inequalities

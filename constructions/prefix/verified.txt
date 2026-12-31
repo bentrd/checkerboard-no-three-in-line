@@ -1,0 +1,10 @@
+Ordinary
+Maximum prefix parameter 0.7064335246681861
+Intercept 1.8667087633076187 below 1.86671
+Subtracted coefficient 0.0797652341618395 above 0.0797
+dm5 integration 0.23390070967741936 2.669246505022007
+One color
+Maximum prefix parameter 0.41887240894496114
+Intercept 1.3596723009251621 below 1.359673
+Subtracted coefficient 0.05124600950357526 above 0.0512
+PASS prefix arithmetic

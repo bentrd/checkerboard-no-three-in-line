@@ -1,0 +1,6 @@
+Upstream SHA-256 checks passed for all 33 data files
+Group 1 pivot 47 49 visits 1 angular score 26935834051089148
+Group 129 pivot -21 -19 visits 1 angular score 26924363542522801
+Group 591 pivot -1 29 visits 5 angular score 26950499892207848
+Group 2101 pivot 10 10 visits 5 angular score 26949252357405489
+PASS selected integer recomputations

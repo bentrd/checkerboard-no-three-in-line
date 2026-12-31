@@ -1,0 +1,7 @@
+Charge bound verified.
+Charge multiplier at cut 1 above 10632 / 100000
+Charge multiplier at cut 2 above 63976 / 100000
+Charge multiplier at cut 3 above 108142 / 100000
+Dual and mixed lower bounds 17.00634334839734 1.1719328852068684
+Budget upper bound 18.16783320802846
+Contradiction margin above 0.001.

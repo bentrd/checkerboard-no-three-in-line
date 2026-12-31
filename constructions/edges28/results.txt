@@ -1,0 +1,4 @@
+pair edges 48126 four singles 34099560 discount 11191140 capacities 23500 triples 22058 witnesses 13322 trees 8480 nodes 375791 hits 0
+8 mandatory lines 18
+9 mandatory lines 3768
+10 mandatory lines 9536

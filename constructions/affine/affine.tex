@@ -1,0 +1,171 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=22mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{blue}{HTML}{143147}
+\definecolor{sea}{HTML}{006656}
+\definecolor{fog}{HTML}{E8F4F0}
+\definecolor{slate}{HTML}{486174}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={Affine maps of checkerboard sets}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}Discrete geometry\enspace / \enspace Checkerboard no-three-in-line}
+\fancyhead[R]{\small\sffamily\color{sea}RESEARCH DRAFT}
+\fancyfoot[L]{\small\sffamily\color{slate}Affine maps\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{blue}\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\D}{D_{\rm mono}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\link}[2]{\href{#1}{#2}}
+\newcommand{\e}{\varepsilon}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\begin{document}
+\hd{Affine maps of checkerboard sets}
+
+Take a set $S$ in $G_n=\{0,\dots,n-1\}^2$, with all $x+y$ of the same parity and no three points on any line. Suppose an invertible affine map $F$ sends $k$ of its points to grid sites of one color in $G_n$. The color may change. The images automatically have no three collinear. How large can $k$ be if $F$ changes distances?
+
+\boxit{\textbf{Theorem.} For $n\ge6$ and a non-isometric affine map,
+\[
+ k\ \le\ B(n)=
+ \begin{cases}
+ 4m-1 & n=3m,\\
+ 4m   & n=3m+1,\\
+ 4m+2 & n=3m+2 .
+ \end{cases}
+\]
+At $n=28$ the exact maximum is \textbf{35}. In this case neither set of 35 can be enlarged on its own color. The two sets are incongruent.}
+
+\sub{A 35-point example}
+With coordinates starting at zero, the map
+\[
+            (x,y)\longmapsto(x',y')
+         =\left(1+\frac{3y-x}{2},\ 1+\frac{x+y}{2}\right)
+\]
+sends the left set to the right set. Its linear part takes $(1,0)$ to a vector of length $1/\sqrt2$. Colors are even on both sides. The center plot reveals the congruence behind the upper bound. Three corresponding points are marked in orange.
+\begin{center}\includegraphics[width=\linewidth]{example.pdf}\end{center}
+
+\lead{Implication for the lower bound} Write $T(n)=\lfloor\alpha n\rfloor-1$, with $\alpha=1.5768233968\ldots$ the middle root of $401z^3-1744z^2+2240z-768$. For every $n\ge6$, $T(n)>B(n)$. This follows from $1.57<\alpha$ and $B(n)\le4n/3$ for $n\ge9$, and direct substitution for $n=6,7,8$. Thus every affine placement of a target set back onto one color of the board preserves distances.
+
+{\small\color{slate}Research draft for independent review. Developed with OpenAI Codex. The general upper bound needs no computation. The exact result at side 28 includes an exhaustive search.}
+\newpage
+\hd{Why the map must preserve a lattice}
+
+Use the coordinates $U=(x+y)/2$, $V=(x-y)/2$ on the source board and the same change of variables on the target. Each color is contained in a translate of $\Z^2$ in these coordinates. Subtract the coordinates of a matched point on each side so every difference is integral. Write $M$ for the matched source points in these coordinates, $L=n-1$, and $A$ for the matrix of the map on differences. The change of coordinates is a similarity, so it preserves the distinction between isometries and other maps.
+
+For a real linear form $z$ on these coordinates let $W(z)$ be its range on $M$, meaning the maximum minus the minimum. We view $z$ as a row vector. These ranges are subadditive and absolutely homogeneous. The grid and no-three conditions give
+\begin{align*}
+ W(z)&\le L\|z\|_\infty,\qquad
+ W(zA)\le L\|z\|_\infty &&(z\in\R^2),\\
+ W(z)&\ge \lceil k/2\rceil-1 &&(z\in\Z^2\setminus\{0\}).
+\end{align*}
+Indeed $|\Delta U|+|\Delta V|=\max(|\Delta x|,|\Delta y|)\le L$. An integral form takes integer values, and at most two points can have any one value.
+
+\sub{Generating all differences}
+Suppose $k>2\lceil n/2\rceil$, so every nonzero integral form has range strictly larger than $L/2$. The same statement holds on the image. If the differences in $M$ generated a proper subgroup of $\Z^2$, some nonzero linear form modulo a prime $p$ would annihilate them. To see this, take $p$ dividing the index of the subgroup, which has rank two because $M$ is noncollinear. The matrix of a basis is then singular modulo $p$.
+
+Lift that form to integers $a,b$ of absolute value at most $p/2$. Its values are multiples of $p$ and span at most $pL/2$, so there are at most $\lfloor L/2\rfloor+1=\lceil n/2\rceil$ levels. This contradicts the hypothesis on $k$.
+
+\boxit{Consequently both difference sets generate $\Z^2$. The map $A$ carries the first lattice onto the second. In particular $A$ and $A^{-1}$ are integral and $|\det A|=1$.}
+
+The discarded range $k\le2\lceil n/2\rceil$ already satisfies the claimed bound for $n\ge6$.
+\newpage
+\hd{Only two other matrix types remain}
+
+Signed permutations of $U,V$ correspond to square symmetries in the original coordinates, up to translations. We may apply them on the left and right independently. Make every entry of $A$ nonnegative. If all four entries are nonzero this is possible because the two determinant products must have the same sign, or the absolute determinant would be at least two. If there is a zero, row and column signs suffice directly.
+
+Let $(p,q)$ be the sum of the two rows, with $p\ge q\ge1$ by exchanging columns. This vector is primitive by unimodularity. Also $W(p,q)\le L$. Now
+\[
+ (p+q,0)=(p,q)+q(1,-1),\qquad (p,p)=(p,q)+(p-q)(0,1).
+\]
+Using page 2 gives
+\[
+ (p+q)L/2<(1+q)L,\qquad pL/2<(1+p-q)L .
+\]
+Thus $p-q\le1$. If $p=q$, both equal one and $A$ is a permutation matrix. Otherwise $q=p-1$, and the second inequality gives $p<4$.
+
+\sub{The two non-isometric cases}
+If the first row is $(a,b)$ then $aq-bp=\pm1$ with $0\le a\le p$ and $0\le b\le q$. Up to row exchange the only possibilities are
+\[
+  \begin{array}{c@{\qquad}c@{\qquad}c}
+   (p,q) & A & \text{original coordinates, up to translation}\\[4pt]
+   (2,1) & \begin{pmatrix}1&1\\1&0\end{pmatrix} &
+          ((3x+y)/2,\ (x-y)/2)\\[6pt]
+   (3,2) & \begin{pmatrix}2&1\\1&1\end{pmatrix} &
+          ((5x+y)/2,\ (x+y)/2).
+  \end{array}
+\]
+For the second matrix the original coordinate $x$ satisfies $5x=2x'-y+\text{constant}$. Thus the range of $x$ is at most $3L/5$. If this is integral and both extreme levels occur at this distance, each extreme has only one site, as $x'$ and $y$ must attain opposite extremes. Otherwise there are at most $\lceil3L/5\rceil$ levels. In either case
+\[
+                     k\le 2\lceil3L/5\rceil\le B(n).
+\]
+The last comparison follows by the three residue classes of $n$ and $m\ge2$ in the first class. At $n=28$ this allows at most 34 points.
+
+\newpage
+\hd{The reduction to a residue class}
+
+For the first matrix on page 3 put $a=L-y$, $b=x'$. This is an invertible affine change of coordinates, with
+\[
+                a+2b=3x+\text{constant}.
+\]
+It gives a subset of $G_n$ with no three collinear and $b-a$ constant modulo three. Let $C_3(n)$ be the largest size in any one such class.
+
+\sub{Counting levels}
+The level $b-a=j$ has length $n-|j|$ and can contribute at most $\min(2,n-|j|)$. The following totals result by summing these limits for $1-n\le j\le n-1$. The last two classes exchange by reflection.
+\[
+ \begin{array}{c@{\qquad}cc}
+ \toprule
+ n & j\equiv0\pmod3 & j\equiv1\text{ or }-1\pmod3\text{ (each)}\\
+ \midrule
+ 3m   &4m-2 &4m-1\\
+ 3m+1 &4m   &4m\\
+ 3m+2 &4m+2 &4m+1\\
+ \bottomrule
+ \end{array}
+\]
+This gives $C_3(n)\le B(n)$ and proves the general bound.
+
+\sub{Lifting the points back}
+In fact the first matrix type attains exactly $C_3(n)$. Rotate the auxiliary square by a half-turn if necessary to take $b-a\equiv t$ with $t=0$ or $1$. Set
+\[
+ v=\frac{b-a-t}{3},\qquad
+ S_0=(a,a+2v),\qquad T_0=(b,b-2v).
+\]
+Both points lie on the even color. The second coordinates are the integers $(a+2b-2t)/3$ and $(2a+b+2t)/3$, each strictly between $-1$ and $n$. The maps from $(a,b)$ are invertible affine maps, so they preserve the absence of collinear triples. The map on page 1 with $t$ replacing both ones takes $S_0$ to $T_0$.
+
+Conversely, in the reduction above the source after a square symmetry has coordinates $(L-y,x)$. Its first coordinate is $a$ and its second is $(a+2b)/3$ plus a constant. Thus every source differs from the displayed lift only by a square symmetry and an integer shift of its second coordinate. A half-turn on the auxiliary square is absorbed by a half-turn and a further shift on the source. The same description applies on reversing the map, or directly from the second target coordinate $(x-y)/2$.
+\newpage
+\hd{The exact answer for affine maps at 28}
+
+A match of at least 35 points must use the first matrix type, so we enumerate 35-site sets in the auxiliary square. We impose no symmetry on the set. The two residues $0,1$ suffice because the board half-turn interchanges residues $1$ and $-1$.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Residue & Candidate sites & Levels & Recursive calls & Sets of 35\\
+\midrule
+0 & 262 & 19 & 29,208,726 & 0\\
+1 & 261 & 18 & 344,881,269 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Exhaustion}
+Maintain the available sites and remaining capacities on the levels $b-a=j$. On choosing a point, remove sites on every line it determines with an earlier choice and remove the rest of its own level if full. Write $c_j$ for the smaller of the remaining capacity and the number $f_j$ of available sites on that level. Reject if $\sum c_j$ is less than the number $r$ of sites still needed.
+
+Otherwise choose an eligible level $h$ minimizing $2f_h-3c_h$ among $c_h>0$. Put $O=\sum_{j\ne h}c_j$. Try skipping this level if $O\ge r$. In all other branches use at least $u=\max(1,r-O)$ sites of this level. The first chosen on it must be among its first $f_h-u+1$ available sites. Branch once per possibility and discard earlier options there. This partitions all completions. A leaf succeeds when $r=0$.
+
+\sub{Why the extremizers cannot be used in a larger set}
+A set of 36 would have 36 distinct 35-subsets, contradicting the table. The two recorded sets for residue one exchange under $(a,b)\mapsto(27-b,27-a)$. For each of them we form both lifts on page 4 and check all integer shifts of the second coordinate that stay on the board. Every other site on the shifted color lies on a line through two selected points. The resulting 26 checks establish maximality. The sums of all squared pair distances for the two lifts are 154,376 and 150,768 in some order, so the lifts are incongruent.
+
+\boxit{\textbf{Consequence.} A legal one-color set of size at least 36 on the 28-board can have at most 34 points carried to one color by a non-isometric affine map. Combined with the separate bound of 38 for isometries of a hypothetical 43-set, every one of its subsets of size at least 39 is rigid even under invertible affine maps.}
+
+{\small\color{slate}The folder \texttt{affine} includes the exhaustive program, transcript, example and an independent checker for the lifts. Neither result decides whether a legal set of 43 exists.}
+\end{document}

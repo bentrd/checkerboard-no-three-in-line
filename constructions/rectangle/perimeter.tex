@@ -1,0 +1,287 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=16pt]{geometry}
+\usepackage{fontspec,tikz,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\IfFileExists{fonts/Serif700.ttf}{
+\setmainfont{Serif400.ttf}[Path=fonts/,BoldFont=Serif700.ttf,ItalicFont=Italic400.ttf]
+\setsansfont{PS400.ttf}[Path=fonts/,BoldFont=PS700.ttf]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}}
+\definecolor{ink}{HTML}{302F2B}
+\definecolor{sage}{HTML}{405F51}
+\definecolor{fog}{HTML}{EBEFE8}
+\definecolor{umber}{HTML}{974D37}
+\definecolor{paper}{HTML}{FCFAF5}
+\pagecolor{paper}
+\hypersetup{colorlinks=true,urlcolor=sage,pdftitle={A perimeter bound for checkerboards}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sage}Discrete geometry\enspace / \enspace Checkerboard no-three-in-line}
+\fancyhead[R]{\small\sffamily\color{umber}RESEARCH DRAFT}
+\fancyfoot[L]{\small\sffamily\color{sage}Perimeter bound\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sage}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{ink}\fontsize{21}{26}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sage}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{umber}#1.}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\e}{\varepsilon}
+\newcommand{\DM}{D_e(M,N)}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\EE}{\widetilde{\mathbb E}}
+\newcommand{\subpage}[2]{\newpage\pdfbookmark[0]{#1}{#2}\hd{#1}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\bb}{\mathbb}
+\newcommand{\TT}{^{\mathsf T}}
+\newcommand{\calH}{\mathcal H}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\begin{document}\color{ink}
+\pdfbookmark[0]{A perimeter bound for checkerboards}{start}
+\hd{A perimeter bound for checkerboards}
+{\sffamily\color{sage}A formula for arbitrary side lengths}
+
+Let $M,N$ be positive integers, $M\le N$. On one color of the
+$M$ by $N$ grid select $k$ distinct sites with no three collinear.
+Write $s=M+N$ for the sum of the side lengths.
+
+\boxit{\textbf{Theorem.} On either color, for every rectangle,
+\[
+ k\le\min\left\{2M,\left\lfloor\frac{9-\sqrt{33}}4\,s\right\rfloor\right\}.
+\]
+It suffices to enforce capacity two in the horizontal, vertical
+and two diagonal directions. For this four-direction variant the
+coefficient $\lambda=(9-\sqrt{33})/4=0.8138593\ldots$ is asymptotically
+sharp.}
+
+For a given $s$, a placement within $O(1)$ of this upper bound
+$\lambda s$ requires a shape within $O(1)$ rows and columns of
+\[
+             M=\lambda s/2,\qquad
+             N=\rho\lambda s/2,\qquad \rho=(3+\sqrt{33})/6 .
+\]
+When a placement of this size misses having two points per column,
+the shortfall incurs an extra penalty. For example, an odd number
+of points satisfies
+\[
+         k\le\lambda s-\frac{6(1-\lambda)}{\sqrt{33}}+O(1/s).
+\]
+Section 3 gives an exact inequality with no error term.
+
+\sub{Scope}
+The formula comes from comparing second moments, followed by a
+small integrality argument. On squares the checkerboard price bound
+of about $1.576824M$ is stronger. Our purpose here is a uniform
+estimate across the full range of rectangles, including the small
+ones that arise when lifting modular points.
+
+The sharpness statement uses the companion fractional construction
+and a matching theorem. The best coefficient for the unrestricted
+problem remains open.
+
+{\small\color{sage}Research draft developed with OpenAI Codex. The moment
+comparison uses the same four projections as the companion notes on
+rectangles and on the centroid. No priority claim.}
+
+\subpage{1\quad Comparing projections}{variance}
+For a length-$k$ list of numbers $z_i$ write
+$V(z)=\sum(z_i-\bar z)^2$. Use zero-based site coordinates $x,y$.
+On a single checkerboard color the lists
+\[
+            u=(x+y)/2,\qquad v=(x-y)/2
+\]
+each take values on a translate of the integers with multiplicities
+at most two. The same holds for $x$ and $y$. We may take $k>0$.
+
+\sub{Lower estimates}
+Smear each entry uniformly over the unit interval centered there.
+The resulting density is at most two and has mass $k$. The centered
+second moment has increased by $k/12$. The smallest possible second
+moment about a specified center occurs by filling the closest interval
+of length $k/2$ at density two, since moving mass toward the center
+decreases the moment. Thus
+\[
+  V(u),V(v)\ge k^3/48-k/12,\qquad
+  V(x)+V(y)=2V(u)+2V(v)\ge k^3/12-k/3 .
+\]
+
+\sub{Upper estimates}
+For an axis of length $L$, center on the midpoint of the board.
+This only increases the squared moment if the selected mean differs
+from that midpoint. The smeared entries lie in an interval of length
+$L$. Now fill the \emph{farthest} intervals at density two to bound
+the moment above. This gives
+\[
+  V(x)+k/12\le 4\int_{M/2-k/4}^{M/2}z^2\,dz
+     =kM^2/4-Mk^2/8+k^3/48
+\]
+and similarly with $N$ for $y$. If $k=2M$ and $M$ is odd with $N>M$,
+the $y$ inequality is strict. The maximizing outer strips each have
+length $M/2$, a half-integer. A density constant on every unit cell
+cannot equal that extremizer, which is unique up to sets of measure zero.
+
+\boxit{Putting $d=N-M$, the preceding estimates give
+\[
+                 k^2+3sk\le 3s^2+3d^2+4 .                 \tag{1}
+\]
+This sometimes improves the perimeter formula directly.}
+\subpage{2\quad Eliminating the aspect ratio}{eliminate}
+Let $r=2M-k$ be the number of unfilled column slots, and put
+\[
+        F=k^2-\tfrac92 sk+3s^2.
+\]
+We have $r\ge0$ and $d=s-k-r$. Substitution in (1) gives
+\[
+             2F+4\ge3r(2d+r).                              \tag{2}
+\]
+It suffices to show $F\ge0$. The two roots in $k$ are
+$(9\pm\sqrt{33})s/4$, and $k\le2M\le s$.
+
+\sub{One or more unfilled slots}
+For $r\ge1$ the right side is at least 6 unless $d=0,r=1$.
+In that case (2) gives $2F\ge-1$, and $2F$ is even since $s=2M$.
+This proves $F\ge0$ in all these cases.
+
+\sub{Full columns}
+Now $r=0$, so $k=2M$ and
+\[
+          F=3N(N-M)-2M^2\ge-2.
+\]
+Modulo three this is zero or one, excluding $-1$. If it is $-2$,
+then $M$ is odd. Indeed if $M$ is even then $N(N-M)$ is either odd
+or a multiple of four, both impossible. For odd $M$ with $N>M$
+the strict inequality from Section 1 excludes equality. For $N=M$
+the only remaining pair is $1,1$, where one site cannot hold two
+distinct points. This proves the theorem's upper bound.\hfill$\square$
+
+\sub{A length threshold}
+In particular filling every column requires
+\[
+                     N\ge\lceil\rho M\rceil .
+\]
+This holds even on the smallest boards. The more detailed companion
+calculation [1] rules out another row at certain widths by retaining
+parity information in the moment comparison. For example $94\times137$
+satisfies this last displayed condition, but 188 points are impossible.
+
+\subpage{3\quad The cost of unfilled slots}{cost}
+Write $\Delta=\lambda s-k$. Equation (2) is the explicit constraint
+\[
+ \boxed{\quad \Delta(\sqrt{33}\,s+2\Delta)+4
+                   \ge3r\big(2(s-k)-r\big) .\quad}             \tag{3}
+\]
+Here $0\le r\le s-k$. Thus $r\le
+(\Delta(\sqrt{33}\,s+2\Delta)+4)/(3(1-\lambda)s)$.
+A bounded deficit forces $r=O(1)$ and hence
+$M=\lambda s/2+O(1)$. Likewise an $o(s)$ deficit forces $r=o(s)$,
+so $N/M\to\rho$.
+
+\sub{Odd sizes}
+For $k$ odd we have $r\ge1$. The right side in (3) is increasing
+up to $s-k$, so
+\[
+             \Delta(\sqrt{33}\,s+2\Delta)
+                         \ge6(1-\lambda)s-7.
+\]
+If $\Delta\ge1$ the claimed asymptotic penalty is immediate.
+Otherwise $\Delta\ge(6(1-\lambda)s-7)/(\sqrt{33}\,s+2)$ whenever
+the numerator is nonnegative. Put
+$\tau=6(1-\lambda)/\sqrt{33}=0.1944\ldots$.
+
+\boxit{Among all integers $s$, a set of lower density at least
+$\tau/2$ admits \emph{no} rectangle attaining $\lfloor\lambda s\rfloor$
+points, even in the four-direction problem.}
+
+For any $0<u<\tau$ take those $s$ for which
+$\lambda s\bmod 2\in[1,1+u)$, using representatives in $[0,2)$.
+The candidate integer is odd and has deficit less than $u$.
+All sufficiently large such $s$ are excluded. Their density is $u/2$
+by equidistribution of irrational rotations. Let $u$ increase to $\tau$.
+
+\sub{Example}
+At $s=80$ the perimeter bound alone gives 65. In (2) this gives
+$2F+4=54$ while $3r(2d+r)\ge87$. Therefore 64 is an upper bound
+for every rectangle with this side sum.
+\subpage{4\quad What is sharp}{sharp}
+For a fixed finite set $S$ of directions containing the four basic ones,
+let $H(s)$ be the largest size on \emph{any} rectangle $M+N=s$,
+with capacity two in the specified directions. Either color may
+be prescribed.
+
+\boxit{\textbf{Corollary of [1,2].} For each such fixed set,
+$H(s)/s\to\lambda$. For just the four basic directions,
+\[
+       0\le \lambda s-H(s)=O_\varepsilon(s^{21/32+\varepsilon})
+                  \qquad(\varepsilon>0).
+\]
+In fact the estimate holds on the specific rectangles below.}
+
+Choose $M=\lfloor(s-1)/(1+\rho)\rfloor$ and $N=s-M$.
+Then $N\ge\lceil\rho M\rceil+1$ and $2M=\lambda s-O(1)$.
+For all sufficiently large $s$, [1] gives weights of total $2M$
+on either color with individual weight at most $C/M$ and with at
+most two units on every line.
+
+Here is the application of the rounding result [2]. For $r$ directions,
+multiply the weights by $L=\lfloor M/C\rfloor$. Round the new
+entries to zero or one, preserving the sum on each line with at
+least $r+1$ still fractional entries. With $u$ fractional entries
+there are at most $ru/(r+1)$ equations. Move along a nonzero kernel
+vector oriented so as not to decrease the total, stopping as soon as
+another entry becomes integral. Each line ends with at most $2L+r$
+ones since at most $r$ entries can still change after it is released.
+
+Split each line into two slots and distribute its ones as evenly as
+possible. Each chosen site now gives an edge joining its $r$ slots.
+This is a linear $r$-uniform hypergraph since two sites share at most
+one line. There are $O_S(s)$ vertices, at least
+$2ML$ edges, and maximum degree at most $D=L+\lceil r/2\rceil$.
+The completion lemma of [2] gives a matching with at least
+\[
+  2ML/D-O(sD^{-1/(r-1)-\eta})
+\]
+edges for some $\eta>0$, with any $0<\eta<1/96$ for $r=4$.
+Its sites give the desired placement. This argument does not cover
+all directions at once.
+
+\subpage{5\quad The nearly square case}{near}
+A useful refinement concerns rectangles with $N-M\le1$. If we average
+the two one-color maxima, the result is at most
+\[
+                              \frac{19}{12}\frac{M+N}{2}.
+\]
+In fact the same bound holds separately on each color except possibly
+on $5\times5$. We still impose only the four basic capacities.
+
+Write $t=s/2$. Inequality (1) gives
+$k\le\sqrt{21t^2+7}-3t$. For $t\ge32$ this is less than $19t/12$
+by squaring. For smaller $t$, retaining $d^2$ in (1), the only
+possibilities above $19t/12$ with $k\le2M$ are as follows.
+\[
+\begin{array}{c|rrrr}
+ (M,N)&(1,1)&(2,3)&(5,5)&(14,15)\\ \hline
+ k&2&4&8&23
+\end{array}
+\]
+The first two exceed the sites on the prescribed color. On $5\times5$
+direct enumeration rules out 8 on even parity, so the average is
+at most $7.5$. On $14\times15$ use the exact second moments.
+For 23 entries taking each integer at most twice, the minimum of
+$23V$ is 5852, attained by $\lfloor i/2\rfloor$ for $0\le i<23$.
+Indeed a minimizing list must occupy the closest slots about its
+mean. The most distant 23 slots on the two axes have squared sums
+1807 and 2208 in doubled centered coordinates. This contradicts
+$16\cdot5852\le23(1807+2208)$ by the identity of Section 1.
+
+\sub{Sources and checks}
+{\small
+[1] Companion draft, \emph{Full columns on a rectangular checkerboard},
+in \texttt{rectangle/threshold}. Its asymptotic construction is used
+only in Section 4.
+
+[2] Alswek123, \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/cd104994c78e1ee00438546f65556e89fe9f1cdb/followup/checkerboard/wide/rounding.md}{Rounding at fixed line capacities via regular completion}.
+Section 4 adapts that argument using its lemma based on
+\href{https://arxiv.org/abs/2010.04183}{Kang, K\"uhn, Methuku and Osthus}.
+
+The companion \texttt{perimeter.py} checks the small cases and
+evaluates the integer upper bounds, including (3).}
+\end{document}

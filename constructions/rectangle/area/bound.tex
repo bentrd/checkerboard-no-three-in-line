@@ -1,0 +1,217 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=16pt]{geometry}
+\usepackage{fontspec,tikz,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\IfFileExists{fonts/Serif700.ttf}{
+\setmainfont{Serif400.ttf}[Path=fonts/,BoldFont=Serif700.ttf,ItalicFont=Italic400.ttf]
+\setsansfont{PS400.ttf}[Path=fonts/,BoldFont=PS700.ttf]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}}
+\definecolor{ink}{HTML}{302F2B}
+\definecolor{sage}{HTML}{405F51}
+\definecolor{fog}{HTML}{EBEFE8}
+\definecolor{umber}{HTML}{974D37}
+\definecolor{paper}{HTML}{FCFAF5}
+\pagecolor{paper}
+\hypersetup{colorlinks=true,urlcolor=sage,pdftitle={Lower bounds for rectangles}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sage}Discrete geometry\enspace / \enspace Checkerboard no-three-in-line}
+\fancyhead[R]{\small\sffamily\color{umber}RESEARCH DRAFT}
+\fancyfoot[L]{\small\sffamily\color{sage}Lower bounds for rectangles\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sage}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{ink}\fontsize{21}{26}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sage}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{umber}#1.}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\e}{\varepsilon}
+\newcommand{\DM}{D_e(M,N)}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\subpage}[2]{\newpage\pdfbookmark[0]{#1}{#2}\hd{#1}}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\newcommand{\D}{D_e(M,N)}
+\begin{document}\color{ink}
+\pdfbookmark[0]{Lower bounds for rectangles}{front}
+\hd{Lower bounds for rectangles}
+Select integer sites from $0\le x<M$, $0\le y<N$ with $x+y\equiv e\pmod2$, where $e$ is fixed. Let $\D$ be the maximum possible size with no three sites on any straight line. Assume $M\le N$. Write $\alpha=1.5768233968\ldots$ for the middle root of $401t^3-1744t^2+2240t-768$.
+
+\boxit{\textbf{Proposed bounds.} For all sufficiently large $M$, uniformly in $N\ge M$ and on either color,
+\[
+ \D\ \ge\ \min\{2M,\lceil1.051\sqrt{MN}\rceil\}.
+\]
+The following additional bounds apply from the indicated aspect ratios onward.
+\[
+\begin{array}{c@{\qquad}l}
+ N/M\ge 1.18 & \D\ge \min\{2M,\lceil1.056\sqrt{MN}\rceil\}\\
+ N/M\ge 1.30 & \D\ge \min\{2M,\lceil1.058\sqrt{MN}\rceil\}\\
+ N/M\ge 2 & \D\ge \lceil1.5151M\rceil\\
+ N/M\ge 2.16 & \D\ge \lceil1.5769M\rceil>\alpha M\\
+ N/M\ge 2.20 & \D\ge \lceil1.5913M\rceil\\
+ N/M\ge 3.44 & \D=2M .
+\end{array}
+\]}
+
+\sub{Scope}
+These statements use the ordered sweep of Prellberg [1] and, for full columns, the quota argument [2]. The numerical inequalities are checked with rational arithmetic. No effective threshold for $M$ is known from the proofs. In particular these results give no verdict on a $28$ by $28$ board.
+
+With the additional angular enclosure used in [4], one may replace $1.051$ by $1.056$ even for $1\le N/M<1.18$. Indeed the square bound there gives $1.1481M$ on an inscribed square, and $1.1481^2>1.18(1.056)^2$.
+
+\sub{Two changes to the earlier argument}
+The strip heights can rise as well as fall. A narrow band of low mass lets the construction place more points just beyond it. For the area bound, reduce mass where overloaded diagonals cross. A single reduction there counts towards the capacities of both lines.
+
+\subpage{1\quad Horizontal strips}{strips}
+Fix an aspect ratio $s=N/M$ in $[1,3.44]$. Uniform estimates below also allow $s$ to vary. Let $q$ be a positive step function with finitely many steps on $[0,1]$. Write
+\[
+ c=\int_0^1q,\qquad
+ J_q(t)=\int_0^t q(a)\frac{\int_a^t q(b)\,db}{t-a}\,da,\quad 0\le t\le1.
+\]
+Use the right-hand values at breakpoints. The following sufficient conditions for $c\le2$ give at least $\lceil cM\rceil$ sites for large $M$.
+\[
+ \frac{\max q}{s}<2,\qquad
+ \max_{0\le z\le1-1/s}\int_z^{z+1/s}q<1,\qquad
+ \frac{12}{\pi^2s}\max_t J_q(t)<1. \tag{1}
+\]
+For a fixed $s$ the conclusion also holds for $N=\lceil s M\rceil$, by continuity of the strict inequalities. Cropping a longer board to this size preserves the lower bound.
+
+\lead{Lines} Use weights $2q(y/N)/N$ on the chosen color. Each column has mass $c+O(1/N)$, and each row has mass at most $(\max q)/s+o(1)$. For any other line write $(u,v)$ for its shortest same-color step with $v>0$. At height $v=1$ the line samples an interval of at most $M$ rows, so its mass is bounded by twice the window integral in (1), plus $o(1)$. At $v=2$, $u$ is even and nonzero. Its span in rows is at most $M$, and it samples only every other row, giving at most the window integral plus $o(1)$. For $v\ge3$ the bound is $2c/v+O_q(1/N)$, by summing on each interval of constancy. This last estimate holds uniformly in $v$. Horizontal and vertical lines have already been treated.
+
+\lead{Earlier pairs} Process sites by increasing $y$. For each pivot on row $h$, the sum of products of weights of earlier pairs collinear with the pivot is at most
+\[
+ \frac{12}{\pi^2s} J_q(h/N)\log N+O_q(1).
+\]
+The divisor argument on page \pageref{riskproof} permits jumps of either sign. Decreasing weights anywhere can only improve this risk bound.
+
+\subpage{2\quad Counting earlier pairs}{earlier}
+\label{riskproof}
+For earlier rows $a<b<h$ the number of possible pairs is at most
+\[
+ 1+\frac{M\gcd(h-a,b-a)}{2(h-a)}.
+\]
+Relative to the pivot both horizontal offsets must be a common integer multiple of the corresponding coprime vertical offsets. One of the latter is odd, so the common color fixes the parity of that multiple. Count it using the farther row. The additive ones and horizontal pairs contribute only $O_q(1)$ to the risk.
+
+Set $t=h/N$ and $H(u)=q(t-u)\int_0^1q(t-uv)\,dv$. The variation of $H$ is bounded independently of $t$, since each factor is bounded and the variation of the integral is at most that of $q$. As in [3], put $q_a=q(a/N)$ and expand the gcd as a sum of Euler totients. This gives
+\[
+ \sum_{a<b<h}q_a q_b\frac{\gcd(h-a,b-a)}{h-a}
+ = \sum_{k\le h}\frac{\varphi(k)}{k}\sum_{j\le h/k}H(jk/N)+O_q(N).
+\]
+Indeed for $k\mid d=h-a$ the inner progression over $b$ contributes $(N/k)\int_{a/N}^t q+O_q(1)$. The errors sum using $\sum_{k\mid d}\varphi(k)=d$. The inner sum in the display is $NJ_q(t)/k+O_q(1)$ by bounded variation. Now use $\sum_{k\le h}\varphi(k)/k^2\le(6/\pi^2)\log N+O(1)$ by Möbius inversion, and multiply by $2M/N^2$.
+
+\lead{Applying the sweep} For $c<2$ increase weights slightly using the strict margins and apply Theorem 2 of [1] to get the increased mass minus $o(N)$. For $c=2$ normalize each column to mass two by a factor $1+O_q(1/N)$. In the last $K=\lceil\delta N\rceil$ rows take a final batch per column as in [2]. Its mass is bounded below for fixed $\delta>0$. Changing order here adds at most $O_q(\sqrt\delta\log N)+O_q(1)$ to the risk. As in [3], use the farther endpoint with either sign, bounding the gcd sum by
+\[
+ \sum_{u\le N,v\le K}\frac{\gcd(u,v)}{\sqrt{uv}}
+ \le 4\sqrt{NK}\sum_{k\le K}\frac{\varphi(k)}{k^2}.
+\]
+Take $\delta$ sufficiently small. The quota theorem gives two per column, which is also the elementary upper bound.
+
+\subpage{3\quad Checking between strip boundaries}{bounds}
+For $n$ equal strips let $b_i$ be the heights of $q$ and $Q=\max b_i$. In strip units put $p(u)=q(u/n)$. On the strip $t=(i+x)/n$, $0\le x\le1$, write $b=b_i$. Then
+\[
+ L(x)=nJ_q(t)=b\int_0^{i+x}p+
+ \int_0^i\frac{p(u)}{i+x-u}\int_u^i(p(v)-b)\,dv\,du.
+\]
+If all suffix sums of $b_j-b$ over $j<i$ are nonnegative then the inner integral is nonnegative by linear interpolation. Thus $L$ is convex and only the endpoints matter.
+
+Otherwise for $x>0$ differentiate twice to get
+\[
+ |L''(x)|\le 2Q^2\int_0^\infty \frac{w}{(w+x)^3}dw=Q^2/x.
+\]
+On a dyadic interval $[a,a+h]$ with $a>0$, bound $L$ by its larger endpoint plus $Q^2h^2/(8a)$. For $0\le x\le h$ use
+\[
+ L(x)\le L(0)+Q^2 x(1+\log((i+x)/x))
+ \le L(0)+Q^2 h(1+\lceil\log_2 n\rceil+\log_2(1/h)).
+\]
+The first inequality follows by subtracting the two kernels and using $|\int_u^i(p-b)|\le Q(i-u)$. The second uses $i+x\le n$ and monotonicity of $x(1+\log(n/x))$. Subdivide until the bound passes.
+
+\lead{Arithmetic} In $L(x)$ the current strip contributes $b^2x$. A previous strip of height $w$ with its nearer edge at distance $z$ contributes
+\[
+ w^2+w(S-zw)\log(1+1/z)
+\]
+where $S$ is the mass in strip units between that edge and the pivot. Use the limiting value $w^2$ at $z=0$. Reduce logarithms by powers of two to arguments $A\in[1,2]$. Put $v=(A-1)/(A+1)$ and sum $2v^k/k$ for odd $k\le39$. The tail is at most $3/3^{41}$. Rounding down each term in units of $10^{-16}$ and allowing 21 units for total error suffices. For $\pi$ use the lower bound $3.1415926$ certified by Machin's identity.
+
+\subpage{4\quad Correcting both diagonals}{diagonals}
+Use coordinates $(X,Y)=(x/M,y/M)$ in $[0,1]\times[0,s]$. Choose a positive nonincreasing step function $f$ on $[0,1]$. Start with
+\[
+ q(t)=\sqrt{s}\,f(t),\qquad g(Y)=f(Y/s)/s .
+\]
+Then the weights are $2\sqrt s\, g(Y)/M$ and $J_q/s=J_f$. The initial total mass is $\sqrt{MN}\int f+O(1)$. The calculations on the next page check (1) except for diagonal windows, with $\sqrt s\int f<2$. The estimates for $v\ge2$ use $2c/v<2$ directly. At $v=1$, if $|u|\ne1$ then $|u|\ge3$, so the line visits at most $M/3+1$ sites and has mass at most $2\max q/(3s)+o(1)<2$.
+
+\lead{Excess} For the two diagonal families put $z=Y-X$ and $w=Y+X-1$. Write $\ell(z)$ for the length of $[z,z+1]\cap[0,s]$ and let
+\[
+ e(z)=\left(\int_{[z,z+1]\cap[0,s]}g(Y)\,dY-\frac1{\sqrt s}\right)_+,
+ \quad I=\int_\mathbb R e(z)\,dz .
+\]
+The certificates ensure that $e$ vanishes outside $[-1/5,1/5]$, so that $\ell\ge4/5$ wherever needed. Take $e/\ell=0$ at zero length. Subtract from $g(Y)$ the quantity
+\[
+ (1-BI)\left(\frac{e(z)}{\ell(z)}+\frac{e(w)}{\ell(w)}\right)
+              +2B e(z)e(w) .                                      \tag{2}
+\]
+Here $B>0$, $BI<1$, and the result is positive by the checks below.
+
+\lead{Why the product helps} Every pair of offsets in the support of $e$ intersects inside $[0.3,0.7]^2$. Along the diagonal at $z$ one has $dw=2\,dX$. The product term alone removes $BIe(z)$ in its integral along $X$. The direct term supplies $(1-BI)e(z)$, enough together to meet the cap. The same holds at $w$. In the whole rectangle the product integrates to $BI^2$ since the change of variables has determinant of absolute value two. Hence the total subtracted is $2I-BI^2$.
+
+\subpage{5\quad Covering all aspect ratios}{cover}
+Let $F(t)=\int_0^t f$ for $0\le t\le1$, extended constantly outside this range. On $s\in[l,h]$ an upper envelope for $e(z)$ is
+\[
+ E(z)=\left(F((1+z)/l)-F(z/h)-k\right)_+,\qquad
+ k=\lfloor10^{14}/\sqrt h\rfloor/10^{14}.
+\]
+Indeed both cumulative values are zero for arguments below zero, and $F$ is nondecreasing. Evaluate $E$ at $z=\pm1/5$, at zero and at the breakpoints of both terms. Between consecutive cuts it is convex. Linear interpolation above it therefore bounds its integral by the trapezoidal sum $T$. Its maximum $P$ occurs at a cut. Outside the extreme cuts it is zero.
+
+\lead{Exact tests} Verify $E=0$ at every cut with $|z|\ge1/5$. For a table of $n$ equal steps, check
+\[
+ BT<1,\quad \frac52P< f(1)/h,\quad
+ \frac52P+2BP^2< f(0.7/l)/h,\quad F(1)-2T+BT^2>C .
+\]
+Use the last step value at 1. The middle two bounds give positivity after (2), using $Y\le0.7$ when the product is nonzero. The last bound suffices since $2I-BI^2$ is increasing up to $1/B$. Bisect $[l,h]$ if a test fails. The files give the following exact finite covers ending at $s=3.44$.
+\[
+ \begin{array}{rrrrrr}
+ \toprule
+ \text{Start}& n & B & \text{Intervals} & F(1)\text{ (rounded)} & C\\
+ \midrule
+ 1 &64&65&248&1.057924&1.051\\
+ 1.18&96&72&58&1.062812&1.056\\
+ 1.30&64&65&39&1.065244&1.058\\
+ \bottomrule
+ \end{array}
+\]
+
+\lead{Passing to sites} The bounded variation of $g$ and uniform Lipschitz bounds for $e$ and $e/\ell$ give uniform $O(1/M)$ errors for the diagonal sums and $O(1)$ for total mass. Decreasing the corrected weights by a sufficiently small fixed proportion gives strict line slack while keeping mass above $C\sqrt{MN}$ by a linear margin, since the cover is finite. The earlier-pair bound follows from the original weights. Apply [1]. For larger $s$ use the full-column result instead.
+
+\subpage{6\quad Numerical records}{records}
+The strip data in \texttt{windows.txt} give the following bounds for (1). The row heights are integers divided by $10^8$. The program checks the window integral at each position where either end meets a breakpoint. It varies linearly between such positions. Row and doubled window loads are below $1.999961$ in each example.
+\[
+ \begin{array}{rrrrr}
+ \toprule
+ s & n & \int q\text{ (rounded)} & \text{Risk ratio below} &\text{Pieces}\\
+ \midrule
+ 2    &64&1.515137&0.999995&263\\
+ 2.16 &108&1.576905&0.9999992&382\\
+ 2.20 &64&1.591354&0.9999998&223\\
+ 3.44 &86&2.001234&0.999998&212\\
+ \bottomrule
+ \end{array}
+\]
+At $s=3.44$ multiply the given $q$ by $2/\int q$ before applying the quota theorem. This only decreases the displayed ratio and the line bounds. At $s=2.16$ the exact mass is larger than $1.5769$, which exceeds $\alpha$ by the signs of its cubic at $0,1,1.5769,3$.
+
+\begin{center}
+\begin{tikzpicture}[x=13.2cm,y=0.61cm]
+\foreach \y in {0,1,2,3,4}{
+ \draw[ink!17] (0,\y)--(1,\y);
+ \node[left,font=\small\sffamily] at (0,\y){\y};}
+\fill[umber!13] (0.413,0) rectangle (0.463,4.4);
+\draw[very thick,sage] (0.000000,4.319914)--(0.009259,4.319914)--(0.009259,4.319914)--(0.018519,4.319914)--(0.018519,4.319914)--(0.027778,4.319914)--(0.027778,4.319914)--(0.037037,4.319914)--(0.037037,4.319914)--(0.046296,4.319914)--(0.046296,4.319914)--(0.055556,4.319914)--(0.055556,4.319914)--(0.064815,4.319914)--(0.064815,4.319914)--(0.074074,4.319914)--(0.074074,4.319914)--(0.083333,4.319914)--(0.083333,4.319914)--(0.092593,4.319914)--(0.092593,3.585081)--(0.101852,3.585081)--(0.101852,3.045864)--(0.111111,3.045864)--(0.111111,2.804379)--(0.120370,2.804379)--(0.120370,2.633061)--(0.129630,2.633061)--(0.129630,2.496771)--(0.138889,2.496771)--(0.138889,2.382951)--(0.148148,2.382951)--(0.148148,2.285190)--(0.157407,2.285190)--(0.157407,2.199621)--(0.166667,2.199621)--(0.166667,2.123678)--(0.175926,2.123678)--(0.175926,2.055551)--(0.185185,2.055551)--(0.185185,1.993902)--(0.194444,1.993902)--(0.194444,1.937712)--(0.203704,1.937712)--(0.203704,1.886185)--(0.212963,1.886185)--(0.212963,1.838686)--(0.222222,1.838686)--(0.222222,1.794697)--(0.231481,1.794697)--(0.231481,1.753795)--(0.240741,1.753795)--(0.240741,1.715625)--(0.250000,1.715625)--(0.250000,1.679889)--(0.259259,1.679889)--(0.259259,1.646333)--(0.268519,1.646333)--(0.268519,1.614741)--(0.277778,1.614741)--(0.277778,1.584924)--(0.287037,1.584924)--(0.287037,1.556720)--(0.296296,1.556720)--(0.296296,1.529987)--(0.305556,1.529987)--(0.305556,1.504599)--(0.314815,1.504599)--(0.314815,1.480447)--(0.324074,1.480447)--(0.324074,1.457431)--(0.333333,1.457431)--(0.333333,1.435465)--(0.342593,1.435465)--(0.342593,1.414470)--(0.351852,1.414470)--(0.351852,1.394376)--(0.361111,1.394376)--(0.361111,1.375121)--(0.370370,1.375121)--(0.370370,1.356647)--(0.379630,1.356647)--(0.379630,1.338901)--(0.388889,1.338901)--(0.388889,1.321838)--(0.398148,1.321838)--(0.398148,1.305414)--(0.407407,1.305414)--(0.407407,1.018657)--(0.416667,1.018657)--(0.416667,0.049999)--(0.425926,0.049999)--(0.425926,0.049999)--(0.435185,0.049999)--(0.435185,0.049999)--(0.444444,0.049999)--(0.444444,0.049999)--(0.453704,0.049999)--(0.453704,0.049999)--(0.462963,0.049999)--(0.462963,4.319914)--(0.472222,4.319914)--(0.472222,2.318536)--(0.481481,2.318536)--(0.481481,1.631980)--(0.490741,1.631980)--(0.490741,1.422207)--(0.500000,1.422207)--(0.500000,1.323354)--(0.509259,1.323354)--(0.509259,1.264883)--(0.518519,1.264883)--(0.518519,1.225207)--(0.527778,1.225207)--(0.527778,1.195672)--(0.537037,1.195672)--(0.537037,1.172186)--(0.546296,1.172186)--(0.546296,1.152591)--(0.555556,1.152591)--(0.555556,1.135651)--(0.564815,1.135651)--(0.564815,1.120612)--(0.574074,1.120612)--(0.574074,1.106991)--(0.583333,1.106991)--(0.583333,1.094465)--(0.592593,1.094465)--(0.592593,1.082809)--(0.601852,1.082809)--(0.601852,1.071864)--(0.611111,1.071864)--(0.611111,1.061510)--(0.620370,1.061510)--(0.620370,1.051661)--(0.629630,1.051661)--(0.629630,1.042247)--(0.638889,1.042247)--(0.638889,1.033215)--(0.648148,1.033215)--(0.648148,1.024522)--(0.657407,1.024522)--(0.657407,1.016135)--(0.666667,1.016135)--(0.666667,1.008024)--(0.675926,1.008024)--(0.675926,1.000166)--(0.685185,1.000166)--(0.685185,0.992540)--(0.694444,0.992540)--(0.694444,0.985131)--(0.703704,0.985131)--(0.703704,0.977922)--(0.712963,0.977922)--(0.712963,0.970901)--(0.722222,0.970901)--(0.722222,0.964056)--(0.731481,0.964056)--(0.731481,0.957379)--(0.740741,0.957379)--(0.740741,0.950858)--(0.750000,0.950858)--(0.750000,0.944488)--(0.759259,0.944488)--(0.759259,0.938259)--(0.768519,0.938259)--(0.768519,0.932166)--(0.777778,0.932166)--(0.777778,0.926203)--(0.787037,0.926203)--(0.787037,0.920364)--(0.796296,0.920364)--(0.796296,0.914643)--(0.805556,0.914643)--(0.805556,0.909036)--(0.814815,0.909036)--(0.814815,0.903539)--(0.824074,0.903539)--(0.824074,0.898148)--(0.833333,0.898148)--(0.833333,0.892858)--(0.842593,0.892858)--(0.842593,0.887666)--(0.851852,0.887666)--(0.851852,0.882569)--(0.861111,0.882569)--(0.861111,0.877563)--(0.870370,0.877563)--(0.870370,0.872646)--(0.879630,0.872646)--(0.879630,0.867814)--(0.888889,0.867814)--(0.888889,0.863066)--(0.898148,0.863066)--(0.898148,0.858397)--(0.907407,0.858397)--(0.907407,0.853806)--(0.916667,0.853806)--(0.916667,0.849291)--(0.925926,0.849291)--(0.925926,0.844849)--(0.935185,0.844849)--(0.935185,0.840479)--(0.944444,0.840479)--(0.944444,0.836177)--(0.953704,0.836177)--(0.953704,0.831943)--(0.962963,0.831943)--(0.962963,0.827775)--(0.972222,0.827775)--(0.972222,0.823670)--(0.981481,0.823670)--(0.981481,0.819627)--(0.990741,0.819627)--(0.990741,0.815644)--(1.000000,0.815644);
+\foreach \x in {0,0.2,0.4,0.6,0.8,1}
+ \node[below,font=\small\sffamily] at (\x,-.15){\x};
+\node[anchor=east,font=\small\sffamily,umber] at (1,4.1){Strip heights at $s=2.16$};
+\end{tikzpicture}
+\end{center}
+{\small\color{sage}The low band just before $t=1/s$ leaves room for a second peak in the next window. The horizontal axis gives relative height $t=y/N$.}
+
+\sub{Proof inputs}
+{\small
+{}[1] T. Prellberg, \href{https://arxiv.org/abs/2612.12629}{ordered sweeps}, Theorem 2.\\
+{}[2] \textit{Prescribed line counts in an ordered sweep}, Sections 1--13.\\
+{}[3] \textit{One color on a rectangular board}, the earlier strip criterion.\\
+{}[4] \textit{Postponing small squares}, using \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/cd104994c78e1ee00438546f65556e89fe9f1cdb/followup/mono/angle160}{Alswek123's angular enclosure}.}
+\end{document}

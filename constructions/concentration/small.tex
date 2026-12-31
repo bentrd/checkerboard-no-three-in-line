@@ -1,0 +1,279 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=16pt]{geometry}
+\usepackage{fontspec,tikz,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\IfFileExists{fonts/Serif700.ttf}{
+\setmainfont{Serif400.ttf}[Path=fonts/,BoldFont=Serif700.ttf,ItalicFont=Italic400.ttf]
+\setsansfont{PS400.ttf}[Path=fonts/,BoldFont=PS700.ttf]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}}
+\definecolor{ink}{HTML}{302F2B}
+\definecolor{sage}{HTML}{405F51}
+\definecolor{fog}{HTML}{EBEFE8}
+\definecolor{umber}{HTML}{974D37}
+\definecolor{paper}{HTML}{FCFAF5}
+\pagecolor{paper}
+\hypersetup{colorlinks=true,urlcolor=sage,pdftitle={Small moduli on almost every board}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sage}Discrete geometry\enspace / \enspace Checkerboard no-three-in-line}
+\fancyhead[R]{\small\sffamily\color{umber}RESEARCH DRAFT}
+\fancyfoot[L]{\small\sffamily\color{sage}Small moduli\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sage}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{ink}\fontsize{21}{26}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sage}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{umber}#1.}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\e}{\varepsilon}
+\newcommand{\DM}{D_e(M,N)}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\begin{document}\color{ink}
+\pdfbookmark[0]{Small moduli on almost every board}{top}
+\hd{Small moduli on almost every board}
+A proposed construction for the checkerboard problem might choose
+residue pairs modulo $q$ and lift them to integer sites. How many
+distinct pairs must the construction use? We study bounded deficit
+from the four-direction upper bound. Let
+\[
+ \alpha=1.57682339687\ldots
+\]
+be the middle root of $401x^3-1744x^2+2240x-768$. Use a single
+color on $\{0,\ldots,n-1\}^2$, specified by the parity of $x+y$.
+Require at most two sites on each row, column and diagonal of slope
+$\pm1$. Write $N_q(S)$ for the number of distinct pairs $(x,y)$
+modulo $q$ represented in a set $S$.
+
+\boxit{\textbf{Theorem.} Fix $D>0$ and $0<\eta<1/3$. There are
+constants $c,C>0$ depending only on $D,\eta$ with the following
+property. For $X,H\ge1$ at most $CX/H$ positive integers $n\le X$
+admit even one set $S$ and one odd integer $q$ with
+\[
+   |S|\ge\alpha n-D,\qquad
+   H\le q\le c n,\qquad N_q(S)\le(4/3-\eta)q .
+\]}
+
+The count is simultaneous over all the possible moduli, placements
+and both colors. It applies to the target $\lfloor\alpha n\rfloor-1$
+with $D=2$. In particular, if $H(n)$ tends to infinity arbitrarily
+slowly, the exceptional sides for $H(n)\le q\le cn$ have natural
+density zero. Indeed one can first take a fixed large $H$ and then
+ignore the finitely many $n$ with $H(n)<H$.
+
+\sub{What changes at small moduli}
+The component argument of [1] already rules out such sparse supports
+for $n^{1/3}=o(q)$ and $q=o(n)$. We follow its price estimates.
+The counting step here keeps the integer length attached to one
+small balanced component. Two different such lengths for the same
+modulus cannot both work unless they are separated by order $q^2$.
+This gives the summable bound needed below the cube-root scale.
+
+Section 4 combines this result with a separate estimate for larger
+moduli. For almost every side length a single irreducible modular
+curve of bounded degree with a growing prime cannot give the proposed
+construction, even with a bounded number of exceptions.
+
+{\small\color{sage}Research draft for independent review. Developed with
+OpenAI Codex. The upper constraints leave the attainability of the
+target open. No claim of priority.}
+\newpage
+
+\pdfbookmark[1]{1. Counting components}{parts}
+\hd{1\quad Counting components}
+Put $Q=n/q$, $m=\lfloor Q\rfloor$ and $\rho=Q-m$. We will take $Q$
+larger than a fixed constant. Use the incidence hypergraph of [1].
+Make a vertex for each residue in each of the four families
+$x,y,x+y,x-y$. An occupied residue pair gives one edge on four
+vertices. Since one edge merges at most four components, including
+isolated vertices gives
+\[
+                     \#\text{components}\ge 4q-3N_q\ge3\eta q.
+\]
+Write $A_i,B_i$ for the numbers of axial and diagonal vertices
+in component $i$, and $v_i=A_i+B_i$. Write $L_i$ for the number
+of its axial residues with $m+1$ levels, and $K_i$ for the number
+of selected points belonging to it.
+
+\sub{Price inputs}
+We recall the normalization to specify the estimates used from
+[1,2]. For the positive root $t$ of $t^3+12t^2+24t-18=0$ let
+\[
+ p=(411-252t-34t^2)/1203,\qquad
+ h=(342-438t-40t^2)/1203,\qquad
+ \gamma=2(1-p-2h).
+\]
+Here $\alpha=2-2p$. For each of three tilts $s=0,\pm1/50$, [2]
+gives nonnegative prices $G_s(u)$ on an axial coordinate
+$u=(x+(1-n)/2)/n$ or its $y$ analogue, and $P_s(w)$ on a
+diagonal coordinate $w=(x+y+1-n)/n$ or $(x-y)/n$.
+Define
+\[
+    a_s=4\int_{-1/2}^{1/2}G_s,\quad
+    b_s=2\int_{\mathbb R}P_s,\quad I_s=a_s+b_s.
+\]
+We use the price identities and lower bound from [1,2],
+\[
+ \begin{aligned}
+ I_s&=\alpha T_s-s\delta\gamma=4G_s(1/2)=4G_s(-1/2),\\
+ \text{site price}&\ge T_s-s\delta j ,
+ \end{aligned}
+\]
+where $T_s>0,\ \delta>0$ are fixed and $j\in\{0,1\}$ is one
+label per site independent of the tilt. Both integrals are positive.
+The functions are continuous piecewise quadratics, with $P_s$
+zero outside $[-\alpha/2,\alpha/2]$. At zero tilt it is positive
+in the interior. The endpoint identity follows by substitution in
+[1, Section 1]. Denote the sum of the labels in component $i$ by $J_i$.
+
+Each level has two slots. In one axial residue the sum of their
+prices is
+\[
+            a_sQ/2+I_s(Y-\rho)/2+O(1/Q),
+\]
+where $Y$ indicates a long residue. In one diagonal residue the
+sum is $b_sQ/2+O(1/Q)$.
+\newpage
+
+\pdfbookmark[1]{2. A small balanced component}{small}
+\hd{2\quad A small balanced component}
+For these sums use midpoint cells with steps $1/Q$ and $2/Q$
+respectively. The diagonal step uses that $q$ is odd and the board
+color fixed. The summed error in values is $O(1/Q)$ by the quadratic
+rule on each piece and the Lipschitz bound at finitely many breaks.
+For an axis, extend across the two ends of the interval. The net
+change of length is $(Y-\rho)/Q$ and the endpoint values agree,
+giving the indicated first-order correction.
+
+\sub{A total allowance}
+Set $a=a_0/T_0$, $b=b_0/T_0$, so $a+b=\alpha$. For a sufficiently
+large absolute $C_0$ put
+\[
+ F_i=Q(a A_i+b B_i)/2+\alpha(L_i-\rho A_i)/2-K_i+C_0v_i/Q.
+\]
+At zero tilt this bounds the cost of unused slots in the component
+divided by $T_0$, and $F_i\ge0$. Since $\sum L_i=2q\rho$,
+\[
+                 \sum F_i\le D+4C_0 q/Q.                       \tag{1}
+\]
+Call a component balanced when $A_i=B_i$.
+
+\sub{Why most components here must balance}
+Sum over components with $B_i>A_i$, denoting totals by $A,B,K$
+and putting $\Delta=B-A$. Nonnegativity gives
+$2K\le\alpha QB-aQ\Delta+O(q)$.
+Fix small $u>0$. Each diagonal vertex has at least
+$(\alpha/2-u)Q-1$ levels in $|w|\le\alpha/2-u$. Every slot there
+has a positive minimum price depending only on $u$. Applying (1)
+to unused slots and counting two diagonal incidences per point gives
+\[
+        2K\ge(\alpha-2u)QB-2B-O_u(D+q/Q).
+\]
+Consequently $a\Delta\le4u q+O_{u,D}(q/Q)$. Since $\sum(B_i-A_i)=0$,
+at most $2\Delta$ components are unbalanced. Choose $u$ small, then
+the minimum $Q$ sufficiently large, to make this at most $\eta q$.
+
+At least $2\eta q$ balanced components remain. Since $\sum v_i=4q$,
+at least $\eta q$ of these have $v_i\le4/\eta$. Among those choose
+one with $F_i\ll_{D,\eta}1/q+1/Q$ by (1).
+
+\boxit{This component has $1\le A_i=B_i\le2/\eta$ and
+$0\le L_i\le A_i$. The two integers $A_i,L_i$ have only a bounded
+number of possibilities, independent of both side and modulus.}
+\newpage
+\pdfbookmark[1]{3. Spacing the possible lengths}{gap}
+\hd{3\quad Spacing the possible lengths}
+Put $r=m A_i+L_i$ for the component just found. Since $A_i=B_i$,
+the price inequalities for both nonzero tilts give
+\[
+  T_s K_i-s\delta J_i\le (\alpha T_s-s\delta\gamma)r/2+O_\eta(1/Q).
+\]
+Also $|\alpha r/2-K_i|\le F_i+C_0v_i/Q$. Using opposite signs of
+$s$ therefore gives
+\[
+ \max\{\|r\alpha\|,\|r\gamma\|\}\ll_{D,\eta}1/q+1/Q,             \tag{2}
+\]
+where $\|\cdot\|$ denotes distance to the nearest integer.
+
+\sub{The simultaneous lower bound}
+For every positive integer $l$,
+\[
+                 \max\{\|l\alpha\|,\|l\gamma\|\}\gg l^{-1/2}. \tag{3}
+\]
+Here is a short argument in place of the explicit constants in [2].
+The numbers $1,\alpha,\gamma$ form a basis of the cubic field.
+Indeed the polynomial of $t$ is irreducible modulo 5 and the two
+nonconstant coefficient vectors are independent by Section 1.
+Let $k,j$ be nearest integers and $\epsilon$ the maximum on the left.
+By pigeonholing $u k+v j$ modulo $l$ on the square of integers from
+0 to $\lfloor\sqrt l\rfloor$ there is a nonzero difference $(u,v)$
+with $uk+vj=-lw$ and $w$ integral, all three $O(\sqrt l)$.
+The algebraic number $u\alpha+v\gamma+w$ is nonzero and has size at
+most $2\epsilon/\sqrt l$. Its other two conjugates are $O(\sqrt l)$.
+Its absolute norm is bounded below by a positive constant, since
+multiplication by 1203 makes it an algebraic integer. This proves (3).
+
+\sub{Counting the sides}
+Since $r\asymp_\eta Q$, (2) and (3) give $q\ll_{D,\eta}\sqrt Q$
+after increasing the minimum $Q$ to absorb $1/Q$. Thus
+$q\ll X^{1/3}$ and the right side of (2) is $O(1/q)$.
+For fixed $q$, distinct possible $r$ differ by at least a constant
+times $q^2$, by applying (3) to their difference.
+Since $r\ll X/q$, there are $O(1+X/q^3)$ choices of $r$.
+
+For each choice and each of the boundedly many $A_i,L_i$, the
+integer $m$ is determined. This leaves at most $q$ sides $n$. Summing
+over $H\le q\ll X^{1/3}$ gives
+\[
+     O\left(\sum_q(q+X/q^2)\right)=O(X^{2/3}+X/H)=O(X/H)
+\]
+when the range is nonempty. This proves the theorem.
+\newpage
+
+\pdfbookmark[1]{4. One curve at any growing prime}{curve}
+\hd{4\quad One curve at any growing prime}
+Now impose the full no-three-in-line condition. An irreducible plane
+curve means the zero set of a nonconstant irreducible polynomial over
+the prime field. Its coefficients may vary with the side length.
+
+\boxit{\textbf{Corollary.} Fix a degree bound $d$ and an exception
+allowance $b$. For $1\le H\le X$ at most $O_{d,b}(X/H)$ sides
+$6\le n\le X$ can have a placement of at least
+$\lfloor\alpha n\rfloor-1$ sites with all but $b$ satisfying such a
+curve modulo some prime $q\ge H$.}
+
+This includes any prime larger than the board. In particular a
+construction with one bounded-degree irreducible curve and a prime
+tending to infinity cannot work on a positive proportion of sides.
+
+\sub{Small and intermediate primes}
+Delete the $b$ or fewer exceptions. The remainder has at least
+$\alpha n-(2+b)$ points. Its residue count is at most
+$q+O_d(\sqrt q)$ by Hasse--Weil on the normalization, allowing
+$O_d(1)$ singularities. For an irreducible curve with several
+geometric components every rational point is on two conjugates,
+so Bézout suffices.
+
+We may take $H$ larger than a fixed constant depending on $d$,
+since the claim for bounded $H$ is trivial. Thus $N_q\le1.01q$.
+Use the theorem with $\eta=1/4$ for $q\le cn$. For $cn<q\le n$
+apply [3, equation (1)], an additional input for this corollary.
+It bounds the deficit below by
+\[
+                 \frac{q}{60000\sqrt{2\lfloor n/q\rfloor+2}},
+\]
+which grows at least linearly with $n$ here. Only bounded $n$ remain.
+
+\sub{Larger primes}
+For $q\ge n$ use [4, Theorem 1], since the upper bound in [2] gives
+$|S_n|=\alpha n+O(1)$. A ground-field irreducible curve has at most
+one absolutely irreducible component defined over the ground field.
+Thus this case also admits only bounded $n$. Both bounded contributions
+fit the stated estimate since $H\le X$.
+
+\sub{Sources}
+{\small\raggedright
+[1] Alswek123, \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/cd104994c78e1ee00438546f65556e89fe9f1cdb/followup/mono/modulus/components.md}{\emph{How many connected components can a near-extremal packing have?}}\par
+[2] Alswek123, \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/cd104994c78e1ee00438546f65556e89fe9f1cdb/followup/checkerboard/wide/signed.md}{\emph{A strict integer bound on the checkerboard}}, Sections 1--3.\par
+[3] Alswek123, \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/cd104994c78e1ee00438546f65556e89fe9f1cdb/followup/mono/modulus/one-percent.md}{\emph{An excess allowance uniform in the number of periods}}.\par
+[4] \emph{Concentration on the checkerboard}, companion draft, Sections 1--3.\par}
+\end{document}

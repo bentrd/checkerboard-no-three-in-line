@@ -1,0 +1,8 @@
+929 uncapped slopes. Squared envelope at most 5.2734375
+1008 slope intervals. Required penalty at most 0.16175823212558008
+Endpoint margin at least 1.914584865366365e-07
+Margin for the area and linear estimates at least 1.914584750554265e-07
+161/100 2 48 1.0708020004 461 0.9999993303 3255
+1.0708020004166667 0.8928807720231071 0.17792122839355956 0.7272202256665244
+Counting exponent at the guaranteed size exceeds 0.06075.
+Slope records reproduced byte for byte.

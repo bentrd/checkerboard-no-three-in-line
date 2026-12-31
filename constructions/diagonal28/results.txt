@@ -1,0 +1,4 @@
+parity 0 singles 1 patterns 392 trees 20 nodes 1377260 hits 0
+parity 0 singles 3 patterns 9891700 trees 6848 nodes 24106740 hits 0
+parity 1 singles 1 patterns 392 trees 320 nodes 2791568 hits 0
+parity 1 singles 3 patterns 9886240 trees 18512 nodes 19788360 hits 0

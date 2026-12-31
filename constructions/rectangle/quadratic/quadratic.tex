@@ -1,0 +1,217 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=16pt]{geometry}
+\usepackage{fontspec,tikz,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\IfFileExists{fonts/Serif700.ttf}{
+\setmainfont{Serif400.ttf}[Path=fonts/,BoldFont=Serif700.ttf,ItalicFont=Italic400.ttf]
+\setsansfont{PS400.ttf}[Path=fonts/,BoldFont=PS700.ttf]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}}
+\definecolor{ink}{HTML}{302F2B}
+\definecolor{sage}{HTML}{405F51}
+\definecolor{fog}{HTML}{EBEFE8}
+\definecolor{umber}{HTML}{974D37}
+\definecolor{paper}{HTML}{FCFAF5}
+\pagecolor{paper}
+\hypersetup{colorlinks=true,urlcolor=sage,pdftitle={Quadratic strip profiles}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sage}Discrete geometry\enspace / \enspace Checkerboard no-three-in-line}
+\fancyhead[R]{\small\sffamily\color{umber}RESEARCH DRAFT}
+\fancyfoot[L]{\small\sffamily\color{sage}Quadratic strip profiles\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sage}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{ink}\fontsize{21}{26}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sage}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{umber}#1.}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\e}{\varepsilon}
+\newcommand{\DM}{D_e(M,N)}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\subpage}[2]{\newpage\pdfbookmark[0]{#1}{#2}\hd{#1}}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\newcommand{\D}{D_e(M,N)}
+\begin{document}\color{ink}
+\pdfbookmark[0]{Quadratic strip profiles}{front}
+\hd{Quadratic strip profiles}
+Choose sites from $0\le x<M$, $0\le y<N$ with $x,y$ integers and $x+y\equiv e\pmod2$. Write $\D$ for the maximum size of such a set with no three sites collinear. Assume $N\ge M$ and put $s=N/M$.
+
+\boxit{\textbf{Theorem.} For all sufficiently large $M$, uniformly in $N\ge M$ and for either choice of $e$,
+\[
+ \D\ \ge\ \min\{2M,\lceil C\sqrt{MN}\rceil\}.
+\]
+Use any row for which the aspect ratio meets the stated threshold.
+\[
+\begin{array}{c@{\qquad}c@{\qquad}l}
+  s\ge & C &\text{Additional conclusions}\\ \midrule
+  1    & 1.059  &\\
+  1.16 & 1.063  &\\
+  1.50 & 1.069  &\\
+  2    & 1.0744 &\D\ge \lceil 1.5194 M\rceil\\
+  2.15 & 1.0744 &\D\ge \lceil 1.577 M\rceil\\
+  2.20 & 1.0744 &\D\ge \lceil 1.5955 M\rceil\\
+  3    & 1.078  &\\
+  3.43 & 1.078  &\D=2M
+\end{array}
+\]}
+
+The coefficient $1.577$ exceeds $\alpha=1.5768233968\ldots$, the middle root of $401z^3-1744z^2+2240z-768$. The result concerns rectangles. There is no effective starting width, and the argument leaves the proposed square bound open.
+
+\sub{Why allow variation within a strip?}
+An ordered sweep [1] can place more mass near the starting edge of a rectangle. A high concentration there can overload a diagonal. Giving a strip a quadratic horizontal profile lets us shift mass between its center and ends without changing the total. The earlier-pair bound still needs only two tests per height.
+
+For $s\ge3.43$ we use the quota theorem [2]. For smaller ratios we use [1] and the estimates below. With the additional angular enclosure of [4], $C=1.063$ applies even for $s<1.16$ by using an inscribed square, since $(1.1481)^2>1.16(1.063)^2$.
+
+\subpage{1\quad The profiles and the line constraints}{profiles}
+Let $q,p$ be constant on each of $n$ equal strips of $[0,1]$. At a junction take the value on the right, with the final strip including $1$. Set
+\[
+ f(X,t)=q(t)+p(t)(X^2-1/3),\quad |X|\le1,\quad
+ E(t)=\max\{f(0,t),f(1,t)\}.
+\]
+Require $f>0$ on this domain. Use the mass
+\[
+ \frac{2\gamma}{N} f(2x/M-1,y/N)
+\]
+on the chosen color, with $\gamma=1$ for a fixed aspect ratio or $\gamma=\sqrt s$ for an interval of ratios. Total mass is $\gamma M\int_0^1q+O(1)$. Process sites in increasing $y$, breaking ties arbitrarily.
+
+\lead{Sufficient line tests} The following quantities must be strictly below two, except as specified on page 4:
+\begin{align*}
+ &\frac{\gamma}{s}\max q,\qquad
+ \gamma\max_{X=0,1}\int_0^1 f(X,t)\,dt,\\
+ &2\gamma\max_z\int_z^{z+1/s}f(2s(t-z)-1,t)\,dt,\\
+ &\frac{2\gamma}{3s}\max E,\qquad
+ \frac{2\gamma}{3}\int_0^1 E.
+\end{align*}
+In the third expression extend $f$ by zero outside $0\le t\le1$.
+
+The first line treats rows and columns. The second treats both diagonals by reflection. These expressions bound the respective discrete line sums up to $O(1/M)$ by bounded variation. In particular the integral over a row averages $X^2$ to $1/3$.
+
+For any other line write $(u,v)$ for its shortest same-color step with $v>0$. If $|u|\ge3$ the line has at most $M/3+1$ sites. Otherwise $v\ge3$ since $u+v$ is even and the diagonal step is already primitive in the chosen color. Each strip has at most $N/(nv)+1$ sites on the line. This proves the final two bounds with uniform $O(1/M)$ errors.
+
+\subpage{2\quad Counting earlier pairs}{earlier}
+Fix a pivot with normalized coordinates $(X,t)$, $t=h/N$. For earlier distinct rows at normalized heights $a<b<t$, put $\lambda=(t-b)/(t-a)$. Given horizontal coordinate $U$ on the farther row the nearer one is $(1-\lambda)X+\lambda U$. Averaging the product of the two profiles over uniform $U\in[-1,1]$ gives
+\begin{align*}
+ G_{ab}(\lambda,X)
+ &=q_a q_b+q_a p_b\left((1-\lambda)^2X^2-\frac{1-\lambda^2}3\right)
+   +\frac4{45}p_a p_b\lambda^2,\\
+ R(t,X)&=\int_0^t\int_a^t
+ G_{ab}\left(\frac{t-b}{t-a},X\right)\frac{db\,da}{t-a}.
+\end{align*}
+Subscripts denote evaluation. The formula uses $\mathbb E U^2=1/3$ and $\mathbb E U^4=1/5$. It is enough to check
+\[
+ \frac{12\gamma^2}{\pi^2s}R(t,X)<1
+ \qquad(0\le t\le1,\quad X=0,1),
+\]
+since $R$ is affine in $X^2$.
+
+\lead{Discrete transfer} For integral distances $d=N(t-a)>j=N(t-b)>0$, the horizontal offsets from the pivot are a common integer multiple of $(d,j)/\gcd(d,j)$. At least one of the reduced distances is odd. The parity requirement thus fixes the parity of that multiple. Summing the unscaled product on the resulting progression, with all farther sites in the board, gives
+\[
+ \frac{M\gcd(d,j)}{2d}G_{ab}(j/d,X)+O(1).
+\]
+The product has uniformly bounded variation in $U$. The nearer site lies in the board by convexity.
+
+Expand the gcd as a sum of Euler totients. For each $k\mid d$, summing $G$ over $j$ divisible by $k$ gives $(d/k)H(d/N)+O(1)$ where
+\[
+ H(u)=\int_0^1 G_{t-u,t-uv}(v,X)\,dv .
+\]
+The error is uniform by bounded variation in $v$. Also $H$ has bounded variation in $u$ since for each $v$ both strip indices are monotone in $u$.
+
+\subpage{3\quad Applying the sweep}{sweep}
+Consequently the sum of $\gcd(d,j)G/d$ over $1\le j<d\le h$ is
+\[
+ \sum_{k\le h}\frac{\varphi(k)}{k}
+     \sum_{l\le h/k} H(lk/N)+O(N)
+ \ \le\ \frac{6N}{\pi^2}R(t,X)\log N+O(N).
+\]
+The first error uses $\sum_{k\mid d}\varphi(k)=d$. For the inequality, the inner sum equals $(N/k)\int_0^t H(u)\,du+O(1)$, with integral $R(t,X)$. Use $\sum_{k\le N}\varphi(k)/k^2=(6/\pi^2)\log N+O(1)$ by Möbius inversion.
+
+Multiply by $2\gamma^2M/N^2$. The progression errors and pairs on the pivot row cost $O(1)$. Thus the sum of mass products over earlier collinear pairs through the pivot is bounded by
+\[
+ \frac{12\gamma^2}{\pi^2s}R(t,X)\log N+O(1).
+\]
+All tests hold with fixed slack by the finite enclosures below. When the line tests are strict, [1] gives a set of size at least the total mass minus $o(M)$. The certified mass coefficients strictly exceed the tabulated targets. Uniformity over a closed interval follows by applying [1] to any sequence of counterexamples there, since all its margins and size bounds are uniform.
+
+\sub{Full columns}
+At $s=3.43$ we verify $\gamma=1$, $\int p=0$ and $\int q>2$. Thus every column has the same limiting mass above two. Normalize each separately to mass two by decreasing its weights. All other tests retain slack.
+
+Use a final batch per column from the last $K=\lceil\delta N\rceil$ rows, as in [2,3]. For fixed $\delta>0$ each batch has mass bounded below because $f$ has a positive minimum. Reordering here adds $O(\sqrt\delta\log N)+O(1)$ at any pivot. Indeed one of the two vertical distances is at most $K$. Excluding zero distances and using the farther site with either sign, the progression count above gives a bound up to constants of
+\[
+ 1+\frac1N\sum_{d\le N,\ j\le K}\frac{\gcd(d,j)}{\sqrt{dj}}
+ \le 1+4\sqrt{K/N}\sum_{k\le K}\frac{\varphi(k)}{k^2}.
+\]
+Choose $\delta$ small and apply [2]. Two sites per column attain the upper bound. For fixed ratios take $N=\lceil s M\rceil$, using continuity, then crop any longer board.
+
+\subpage{4\quad An enclosure at every pivot time}{pivots}
+The files store integer heights in units of $1/S$ with $S=10^8$. In this section use the integers themselves for $q,p$ and measure heights in strip units. At time $i+x$, $0\le x\le1$, we evaluate $F(x)=nS^2 R((i+x)/n,X)$ using the unscaled $G$ formula with integer inputs in these new units.
+
+\lead{Second derivative} For a farther height $a<i$, replace the nearer profile by that of strip $i$ throughout. This gives a constant term since $\lambda$ runs from one to zero. The current strip as farther strip contributes a linear term of slope at most $4Q^2$ with $Q=\max_j\{|p_j|,|q_j|\}$. The correction is
+\[
+ \frac1{45}\int_0^i\int_a^i
+ \frac{A+Bz+Cz^2}{i+x-a}\,db\,da,\qquad z=\frac{b-a}{i+x-a},
+\]
+where $A+Bz+Cz^2=45(G_{ab}(1-z,X)-G_{ai}(1-z,X))$. Let $D$ be the maximum of $|A|+|B|+|C|$ over all these strip pairs. Let $B_*$ be the largest of zero and the negatives of
+\[
+ 2A,\qquad 2A+3B,\qquad 2A+6B+12C
+\]
+over those pairs. Use zero for empty maxima. These three expressions are the Bernstein coefficients of $2A+6Bz+12Cz^2$, the numerator after two differentiations with denominator $(i+x-a)^3$. Hence
+\[
+ F''(x)\ge-\frac{B_*}{45}\int_0^\infty\frac{w}{(x+w)^3}\,dw
+ =-\frac{B_*}{90x}.
+\]
+On $[l,l+h]$ with $l>0$ add $B_*h^2/(720l)$ to the larger endpoint. For $B_*=0$ use convexity on the full strip by continuity.
+
+\lead{Left edge} Integrating each absolute monomial after one differentiation in $x$ gives $|F'(x)|\le 4Q^2+(D/45)\log(n/x)$. Indeed the factor $j+1$ from the $j$th monomial cancels on integrating in $b$. On $[0,h]$ use
+\[
+ F(0)+4Q^2h+(D/45)h(1+\log_2(n/h)).
+\]
+Continuity at zero follows by dominated convergence after integrating in $b$. Bisect intervals until every upper bound passes.
+
+\subpage{5\quad Exact evaluations and diagonal windows}{arithmetic}
+\lead{Endpoint arithmetic} Fix a farther strip $k$ and let $c_j(b)$ be the coefficient of $\lambda^j$ in $45G_{kb}(\lambda,X)$, $0\le j\le2$. Put $c_j^*=c_j(k)$. If the distances from the pivot to the nearer and farther edges of this strip are $d,D$, its contribution to $45 F$ is the sum over $j$ of
+\[
+ \frac{c_j^*(D-d)}{j+1}
+ +\left(\int_0^d c_j(i+x-w)w^j\,dw-\frac{c_j^* d^{j+1}}{j+1}\right)
+   \int_d^D\frac{du}{u^{j+1}} .
+\]
+Take the second term to be zero for $d=0$. This follows by integrating the nearer distance from zero to $u$ and splitting at $d$. For the current strip truncate to $D=x$. The checker accumulates the first three moments from near to far, rounding rational correction terms upwards.
+
+For $j=0$ reduce the logarithm by powers of two to $\log(a/b)$ with $b\le a\le2b$. Use $v=(a-b)/(a+b)$ and sum $2v^k/k$ for positive odd $k\le39$, rounding down at scale $10^{16}$. The omitted tail is below one unit since $v\le1/3$. Adding 21 units encloses the 20 roundings and tail. The lower bound $\pi>3.1415926$ follows from Machin's identity by alternating sums.
+
+\sub{Diagonal tests}
+Write $I$ for the diagonal integral on page 2 before the factor $2\gamma$. For fixed $s$ it is piecewise cubic in $z$ with cuts at strip edges and their translates by $-1/s$. The checker changes values at the endpoints and trisection points to cubic Bernstein coefficients and bisects if necessary.
+
+For variable $s$ put $u=nz$, $v=n(z+1/s)$, $w=v-u=n/s$. In strip units and using integer profiles as on page 5,
+\[
+ H=6n w^2 S I
+ =\sum_i \big[(6q_i-2p_i)w^2(b-a)
+   +p_i((2b-u-v)^3-(2a-u-v)^3)\big],
+\]
+where $[a,b]=[u,v]\cap[i,i+1]$ and empty intersections contribute zero. This follows by integrating the quadratic. The required bound $\sqrt{s}\,I<1$ is equivalent to $H<6S\sqrt n\,w^{5/2}$.
+
+\subpage{6\quad A certificate for all aspect ratios}{areas}
+On each unit box in $(u,v)$ the expression $H$ is a polynomial of total degree at most three. For $s\in[l,r]$ only boxes meeting $n/r\le w\le n/l$ and $v\ge0$, $u\le n$ need attention. The code lists boxes with lower left corner $(k,k+J)$ for
+\[
+ \lfloor n/r\rfloor\le J\le\lfloor n/l\rfloor,\qquad -J\le k<n.
+\]
+Boundary contacts of zero width follow by continuity and the adjacent boxes. Windows missing all strips have integral zero.
+
+\lead{Bernstein test} On any box or dyadic subbox put $w_0$ equal to $w$ at its center. The tangent
+\[
+ 3S\sqrt n\,w_0^{3/2}(5w-3w_0)
+\]
+lies below $6S\sqrt n\,w^{5/2}$ by convexity. Compare all sixteen tensor cubic Bernstein coefficients of $H$ with those of this affine tangent. The latter are its values at the grid of endpoints and trisections. All are positive because $n/r>5$. Square positive coefficients to compare exactly. Subdivide only if necessary, dropping subboxes outside the required range. Passing certifies the whole box by nonnegativity and partition of unity of the basis.
+
+For a box $[k,k+1]\times[j,j+1]$ divided by $d=2^h$, scale coordinates by $m=3d$ so all sampling points are integral. This multiplies $H$ by $m^3$ when strip edges are scaled too. Each application of the cubic change of basis in the script includes a factor 18. Thus at grid indices $a,b\in\{0,1,2,3\}$, with $J=j-k$, the comparison uses the squared tangent numerator
+\[
+ 9S^2 n m (3J)^3\,18^4\,(6J+5(b-a))^2.
+\]
+
+\sub{Reproduction and dependencies}
+Run \texttt{python3 -B check.py} and \texttt{python3 -B ranges.py} with assertions enabled beside \texttt{data.txt} and \texttt{ranges.txt}. No third-party packages are needed.
+
+{\small
+{}[1] T. Prellberg, \href{https://arxiv.org/abs/2612.12629}{ordered sweeps}, Theorem 2.\\
+{}[2] \textit{Prescribed line counts in an ordered sweep}, Sections 1--13.\\
+{}[3] \textit{Lower bounds for rectangles}, Sections 1--3.\\
+{}[4] \textit{Postponing small squares}, using the earlier angular enclosure.}
+\end{document}

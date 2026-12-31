@@ -1,0 +1,471 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=22mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{blue}{HTML}{143147}
+\definecolor{sea}{HTML}{006656}
+\definecolor{fog}{HTML}{E8F4F0}
+\definecolor{slate}{HTML}{486174}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={Prescribed line counts in an ordered sweep}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}Discrete geometry\enspace / \enspace Checkerboard no-three-in-line}
+\fancyhead[R]{\small\sffamily\color{sea}RESEARCH DRAFT}
+\fancyfoot[L]{\small\sffamily\color{slate}Prescribed lines\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{blue}\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\D}{D_{\rm mono}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\link}[2]{\href{#1}{#2}}
+\newcommand{\e}{\varepsilon}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}[1]{{\bf1}_{\{#1\}}}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\Gg}{\mathcal G}
+\newcommand{\mmm}{\mathcal M}
+\begin{document}
+\hd{Prescribed line counts in an ordered sweep}
+Write $G_n=\{0,\ldots,n-1\}^2$. A set of sites is legal if no three distinct members are collinear. This note gives a sufficient criterion for a random legal set to realize specified inclusion probabilities \emph{exactly}, even when many lines must have prescribed integer counts.
+
+\boxit{\textbf{Three applications.} For all sufficiently large $n$, on either prescribed color $(x+y)\bmod 2$, the following separate conclusions hold.
+\begin{enumerate}
+\item There is a legal set with at least $\lceil1.0403n\rceil$ sites, exactly two on each of the first $\lfloor n/5\rfloor$ rows, one or two on each subsequent row through row $\lfloor 2n/5\rfloor$, and at most one on every remaining row. Here the first row is row number one.
+\item Prescribe $\lfloor n/20\rfloor$ consecutive rows and $\lfloor n/20\rfloor$ consecutive columns anywhere on the board. There is a legal set with exactly two on every prescribed line simultaneously.
+\item Any $\lfloor n/513\rfloor$ rows, with arbitrary gaps, can have exactly two sites each and uniform inclusion probabilities within prescribed rows.
+\end{enumerate}}
+
+The first application has a smaller total than the unconstrained ordered-sweep construction. Its extra feature is the control of the row counts. None of these applications proves that $\lfloor1.5768233968\ldots n\rfloor-1$ sites are attainable.
+
+\sub{Proof strategy}
+Start with the compensated ordered sweep of Prellberg [1]. A prescribed line has a last group of sites. When this group is reached, distribute the unfilled quota across the surviving candidates using dependent rounding. A concentration estimate for its available mass is the main issue.
+
+We control the weight affected on a line by a single new selection and bound the accumulated conditional variation by a mixed moment estimate. This permits individual multipliers as large as $n^{1-\eta}$. Markov bounds on separated products of pairs control this last threshold uniformly. An exceptional draw argument permits arbitrarily small positive target probabilities. A linear programming duality argument recovers the exact marginals.
+
+{\small\color{slate}Research draft for independent review. Developed with OpenAI Codex. The compensated sweep, line factors and common-event estimates follow [1]. The separation and exceptional-draw arguments build on the accompanying draft [2]. No claim of priority.}
+\newpage
+\hd{1\quad The criterion}
+
+Fix $C\ge 1$ and $0<\e<1/10$. Each real site in a support $V\subset G_n$ has mass $0<x_i\le C/n$. Omit sites of mass zero. A line means a line through two grid sites.
+
+Designate any family of distinct lines. Each designated line $L$ has an integer quota $k_L\in\{1,2\}$ and a batch $B_L\subseteq V\cap L$ with mass at least $\e$. Batches are pairwise disjoint. The remaining sites form singleton groups. The groups have a fixed total order, and $i\prec v$ denotes strict precedence of their groups. Each batch must come after \emph{every} other supported site on its line. Thus the designated lines may intersect in the support.
+
+Allow a private dummy item on $L$ only when $B_L=V\cap L$. Its mass, if present, is in $[\e,1-\e]$. It belongs to this batch and counts toward its quota. It participates in no other constraint and has no geometric location.
+
+\boxit{\textbf{Theorem.} Assume
+\begin{align*}
+ \sum_{i\in L} x_i&=k_L &&\text{on designated lines, including any dummy},\\
+ \sum_{i\in L} x_i&\le 2-\e &&\text{on all other lines},\\
+ R_v(x):=\sum_{\substack{j\prec i\prec v\\j,i,v\text{ collinear}}}x_j x_i
+       &\le(1-\e)\log n &&\text{for every real site }v .
+\end{align*}
+For all sufficiently large $n$ there is a law selecting real and dummy items with exact marginals $x_i$, meeting every quota almost surely and with legal real part. For some constant $K=K(C,\e)$, one can also require
+\[
+  \PP(i_1,\ldots,i_r\text{ all selected})\le e^{Kr^2}\prod_{j=1}^r x_{i_j}
+\]
+for every collection of distinct real items.}
+
+Thus a designated line of noninteger mass, including all its real sites in one batch, can be rounded to either neighboring integer. The hypothesis on $R_v$ involves only the original masses. It permits the full range of fixed slack in the ordered-pair criterion of [1].
+
+\newpage
+\hd{2\quad Tilting and drawing}
+Put $\eta=\e/100$. Give each item a real score $w_i$. Let $B$ be the incidence matrix of the designated lines on all items, including dummies. Minimize
+\[
+             \sum_i x_i|w_i-(B^\top z)_i|
+\]
+over $z$. A minimum exists by finite-dimensional approximation in a closed subspace. By linear programming duality, there are $q_i\in[-1,1]$ with $B(x_iq_i)_i=0$ and $q_i=\operatorname{sgn} a_i$ wherever $a_i=w_i-(B^\top z)_i\ne0$. Indeed the dual maximizes $\sum_i w_i u_i$ subject to $Bu=0$, $|u_i|\le x_i$, and equality requires $a_i u_i=x_i|a_i|$.
+
+Use weights $y_i=x_i(1+\eta q_i)$. Quotas still hold, real weights are at most $2C/n$, dummy weights at most $1-\e/2$. Undesignated line masses are at most $2-\e/2$ and $R_v(y)\le(1-10\eta)\log n$. All estimates below are uniform in the tilt.
+
+\sub{Drawing a group}
+Every real item starts with multiplier $W_i=1$. Freeze its current value $Z_i$ just before processing its group, or on earlier cancellation. A dummy has $W_i=Z_i=1$. At an ordinary singleton use selection probability $p_i=y_iZ_i$. At a batch let $r$ be its remaining quota. If $r=0$, skip the batch. Otherwise put
+\[
+ c_g=\frac{r}{\sum_{i\in g}y_iZ_i},\qquad p_i=c_g y_i Z_i.
+\]
+Write $c_g=1$ for singletons and skipped groups. We will prove that the probabilities lie in $[0,1]$. Round them to indicators $X_i$ of total $r$, with conditional means $p_i$. Require, given the past, for $0\le d_i\le1$,
+\[
+ \E\prod_i (1-d_i X_i)\le\prod_i(1-d_i p_i),\qquad
+ \E\prod_{i\in U}X_i\le\prod_{i\in U}p_i .
+\]
+To do this, move any two fractional coordinates by opposite amounts until one hits a boundary, choosing between the two extremes with mean displacement zero. Each displayed product is concave on this segment. Iterate until all coordinates are integral. Integer total precludes one fractional coordinate.
+
+\newpage
+\hd{3\quad Compensation on a line}
+A line has height $h$ equal to the larger absolute entry of a primitive integer direction. It contains at most $1+n/h\le2n/h$ grid sites. There are at most $8h$ directions of height $h$. Call lines with $h\le H_0=\lceil 10C/\e\rceil$ short. This includes every designated line since its batch has original real mass at least $\e$. All other lines have $y$-mass below $1/2$.
+
+At group $g$, for each pending real $v$ and each real $i\in g$ put $L=L_{vi}$. No two trials in $g$ can have the same joining line to $v$, since the batch is last on its line. Let $N$ be the number already selected on $L$. For short lines take $k=k_L$ if designated and $k=2$ otherwise. Set $a_{vi}=1/(k-N)$ when $N<k$ on a short line, $a_{vi}=1$ when $N=1$ on a long line, and zero otherwise. Use pre-group counts. Update
+\[
+            W_v\longleftarrow W_v
+                     \prod_{i\in g}\frac{1-a_{vi}X_i}{1-a_{vi}p_i}.       \tag{1}
+\]
+Only real trials appear. Filling a line kills all later weights on it. Hence a skipped batch of remaining quota zero has all its real weights zero, and every prefix is legal. Two simultaneous selections lie on their own batch line, whose quota is explicitly respected.
+
+\sub{The line factor}
+On each line, before its own batch if designated, trials occur singly. Let $F_L$ be the running product of the multipliers due to its trials, initially one. Let $S_L$ be the running sum of $p_i/F_L(i)$ on it, using the pre-group factor $F_L(i)$. Freeze at saturation and interpret subsequent quotients as zero. Never include a designated line's own batch in these statistics. Before saturation,
+\[
+ F_L=\frac{k-N}{k-S_L}\quad\text{on a short line},\qquad
+        1-S_L\le1/F_L\le1\quad\text{on a long line}.                    \tag{2}
+\]
+The short identity follows by inserting $N+X_i,S_L+p_i/F_L(i)$. On a long line $F_L=1$ until the first success. Thereafter each failure decreases its reciprocal by $p_i/F_L(i)$. In particular $F_L\ge1/2$ while in use.
+\newpage
+\hd{4\quad Monitors}
+Write $e=n^{-\eta/100}$, $b=n^{-\eta/4}$, $\beta=4C n^{-\eta}$. After each group stop and cancel the remaining draws at the first failed bound below. A failure at the final group counts. On cancellation freeze weights and take all later $p_i=X_i=0$.
+
+\lead{Line budgets} For each line $L$ let $A_L$ be the $y$-mass in its trial list for $S_L$, hence excluding its own batch and dummy if designated. Require $S_L\le A_L+e$. Divide the designated batches in order into epochs of $\lfloor\e n/(1000C)\rfloor$ batches each, allowing a shorter last epoch. There are $O_{C,\e}(1)$ epochs because batches are disjoint and each has original real mass at least $\e$. Also require $S_{L,t}\le A_{L,t}+e$ for each epoch, restricting both sums to trial sites belonging to batches of that epoch. Here $A_{L,t}\le\e/500$ by counting intersections.
+
+\lead{Batch normalizers} For each designated $L$ track
+\[
+             Y_L=y_{\rm dummy}+\sum_{v\in V\cap L}y_v W_v^L,
+             \qquad |Y_L-k_L|\le e^2 .                                  \tag{3}
+\]
+The dummy term is zero when absent. In $W_v^L$ omit updates due to trials on $L$, freezing at $v$'s group. Freeze the entire statistic immediately after the group that fills $L$, or just before its own batch, whichever comes first. At a filling step use the updates off $L$ even if the ordinary multiplier just died on $L$. While the statistic is live, each pending $W_v^L=W_v/F_L\le2W_v$.
+
+\lead{Common and individual costs} Put $A_{vi}=1$ when $L_{vi}$ is short or there was a selection on it before $i$'s group, and zero otherwise. Require for all distinct real $v,w$
+\[
+ I_v=\sum_{i\prec v}p_i A_{vi}\le(1-5\eta)\log n,\qquad
+ Q_{vw}=\sum_{\substack{i\prec v,w\\i\notin L_{vw}}}
+              p_i A_{vi}A_{wi}\le b.                                 \tag{4}
+\]
+These sums include only processed real trials.
+
+\newpage
+\hd{5\quad Bounds through the stopping step}
+\lead{Weight affected on a line} The final monitor is, for each grid site $u\notin L$,
+\[
+ D(u,L)=\sum_{\substack{v\in V\cap L\\v\text{ pending}}}
+ y_vW_v\,{\bf1}\{L_{uv}\text{ short or containing a previous selection other than }u,v\}
+ \le b .                                                              \tag{5}
+\]
+Test also at initialization. Only $O_{C,\e}(1)$ short directions contribute there, so it holds initially. In a group, for every later $v$,
+\[
+ P_{vg}=\sum_{i\in g}p_i A_{vi}\le 2b                                   \tag{6}
+\]
+by (5) with $u=v$ and the batch line, provided $c_g\le2$. A singleton contributes at most $\beta$.
+
+\sub{Inductive deterministic estimates}
+We claim $W_v\le n^{1-\eta}$, $p_i\le\beta$ for real $i$, and $|c_g-1|\le K e^2$ for a fixed constant $K$. Assuming the multiplier bound at group start, the claim about $c_g$ proved below gives the bound on $p_i$. Dummy probabilities remain below one. By (6), the overshoots of $I,Q$ are at most $2b$. Thus (1) gives
+\[
+        \log W_v\le(1+2\beta)I_v\le(1-\eta)\log n
+\]
+for positive weights even at the last update. A line budget overshoots by at most $2\beta$. In (2) we have $k-A_L\ge\e/2$ on short lines, so all line factors are bounded above by a constant and
+\[
+       \sum_{i\in V\cap L}p_i\le K'(1/h(L)+e).                         \tag{7}
+\]
+For designated lines include the batch separately in (7), at cost at most two on a short line. Constants may depend on $C,\e$ throughout.
+
+\sub{Why the ratio is close to one}
+Let $K_0=1$, $K_t=100(1+K_{t-1})/\e$ and inductively require $|c_g-1|\le K_t e^2$ in epoch $t$. Consider a nonempty draw on $L$ and write $S=S_L$ just before its batch. Then $k_L-S\ge\e/3$ and $F_L=r/(k_L-S)$.
+\newpage
+\hd{6\quad Coupling different batches}
+Write $T$ for the sum of frozen $y_iW_i^L$ on the earlier part of $L$. Then $S$ is the same sum with each summand multiplied by the corresponding group normalizer $c_g$. Indeed $L$ has never filled. For previous epochs $|1-1/c_g|\le2K_{t-1}e^2$. For earlier draws in the current epoch it is at most $2K_t e^2$. By both budget tests,
+\[
+ |S-T|\le 2K_{t-1}e^2 S + 2K_t e^2 S_{L,t}
+ \le 6K_{t-1}e^2+(\e/100)K_t e^2 .
+\]
+Singletons have no effect on the difference. By (3) the denominator in the batch draw is
+\[
+ F_L(Y_L-T)=F_L(k_L-S+\Delta),\qquad
+ |\Delta|\le e^2+6K_{t-1}e^2+(\e/100)K_t e^2 .
+\]
+If a dummy occurs there was no prefix on $L$, so $F_L=1$. The ratio differs from one by at most $6|\Delta|/\e\le K_t e^2$ for large $n$. This proves the claim without requiring a bound on the number of earlier groups intersecting $L$.
+
+\sub{One exceptional draw}
+We prove that cancellation has probability $O(n^{-6})$, even allowing the outcome at one deterministic group to be drawn according to \emph{any} law on outcomes of positive conditional probability. The choice may depend on the past. All bookkeeping still uses ordinary $p_i$. All preceding deterministic estimates persist. The ordinary law is included by allowing no exception.
+
+\sub{Mixed products}
+For distinct real sites choose one factor per site from
+\[
+ W_i(t),\quad Z_i,\quad p_i/y_i,\quad X_i/y_i,\quad
+              p_i/(y_i F_L(i)) .
+\]
+The time $t$ is deterministic, frozen values included. The final quotient is for a site in the trial list of $L$ and is zero if no trial occurs. It \emph{omits} $L$. Exclude $X_i/y_i$ at the exceptional group. These choices too are deterministic. For their product $M$ on $r$ sites we claim
+\[
+ \E M\le\exp\left(K\left[re^2+r^2 b+
+       \sum_{i<j}^{*}\big(1/h(L_{ij})+e\big)\right]\right).             \tag{8}
+\]
+The star counts pairs where neither site omits their joining line.
+
+\newpage
+\hd{7\quad Proof of the mixed bound}
+Run each factor as $W_i$, with omitted line updates suppressed if appropriate, stopping at its specified time. For an omitted factor set it to zero on ordinary death of its site, including death on the omitted line. At a trial replace the factor by its specified value. On cancellation freeze the ordinary weights and set all untried probability and selection quotients to zero. These extra decreases are harmless.
+
+Consider a step with no substitutions and no exception. For the still varying factors let $r_i$ count those affected by real trial $i$, ignoring omitted updates. For a fixed $i$ the numerator of their joint multiplier in (1) is $1-d_i X_i$ with $0\le d_i\le1$. By the rounding inequality the conditional mean of the joint multiplier is at most the product of the bounds obtained by averaging each $i$ separately. For $r_i\le1$ that bound is one. Otherwise bound the numerator by one, at cost
+\[
+                  (1-p_i)^{-r_i}\le\exp\left(4p_i\binom{r_i}{2}\right).
+\]
+Each pair of varying sites is charged only in $Q_{vw}$, bounded by $3b$ including overshoot, or on its joining line when neither factor omits it. The latter case costs $O(1/h+e)$ by (7).
+
+On each of at most $r$ substitution steps all other multipliers together grow by at most $\exp(4rb)$ by (6). The substituted factors themselves cost at most $(1+Ke^2)^s$ in conditional expectation, where $s$ is their number. This follows by rounding for the random substitutions and the normalizer bound for all of them. At the exceptional step the same growth allowance suffices, with no random substitutions.
+
+The costs used at each step are predictable. Multiplying the running product by the exponential of minus the cumulative logarithmic costs gives a nonnegative supermartingale starting at one. Their pathwise total proves (8).
+
+\sub{Line budgets}
+For any trial list, including any epoch restriction, write its sum as $S$ and mass as $A$. Take $k=\lceil n^{\eta/20}\rceil$. Expand $S^k$, bounding repeated factors by $2\beta$ and applying (8) once to the remaining sites, all omitting $L$. Thus
+\[
+               \E S^k\le\exp(K[ke^2+k^2b])(A+2k\beta)^k .
+\]
+Since $A\le2$, $k\beta=o(e)$ and $kb=o(e)$, Markov at $A+e$ gives $\exp(-\Omega(ke))$, enough for all lists.
+\newpage
+\hd{8\quad Counting common effects}
+The estimates below can give failure probability $O(n^{-A})$ for any fixed $A$ by taking a sufficiently large fixed moment. This permits union bounds over all polynomially many tests.
+
+\lead{Convention for witnesses} For long lines replace the requirement of a previous selection by a sum of $X_j$ over possible earlier witnesses, distinct from the trial and the site being affected. Treat each of the at most two exceptional selections as free by summing the final tail bound over every possible fixed set of at most two real sites of that group. For each fixed set include them as extra witnesses of weight one and use no $X$ from that group. This dominates the actual sum for the actual set. It uses no conditioning on that outcome.
+
+Expand a fixed $k$th moment. Fix a complete tuple before using (8). Each new trial $p_i$ or $y_iW_i(t)$ costs $y_i$, and each new witness $X_i$ costs $y_i$, up to a single $O_k(1)$ factor from (8). Retain only the first occurrence of a site. Every later trial or weighted multiplier there costs at most $\beta$ and every later witness costs one. This covers overlaps between the roles. Exceptional free witnesses remain free even when also trial indices. Sum these deterministic charges successively.
+
+\sub{The bound for $D(u,L)$}
+On a failure use frozen $Z_v$ for each site pending on the offending line. The final history includes all earlier witnesses. Thus the sum with $y_vZ_v$ over all sites and terminal witnesses dominates the failed statistic. For each next factor, old $v$ contribute $O_k(\beta)$ since there is bounded total witness charge on any line. For new $v$ the witness charge is $O_k(1/d_{uv})$, where $d_{uv}$ is the height changed to one on all short lines and all lines through $u$ and a free or already encountered site distinct from $u$. This changes only $O_k(1)$ directions. As $v$ runs along $L$ these directions from $u$ are distinct. Hence
+\[
+           \sum_{v\in L} 1/d_{uv}=O_k(\sqrt n)
+\]
+by summing heights through $\sqrt n$ and bounding all other terms by $1/\sqrt n$. The cost per factor is $O_k(\beta+n^{-1/2})$, giving the required tail at $b$.
+
+\newpage
+\hd{9\quad Costs and conditional variation}
+\lead{The bound for $Q_{vw}$} Old trial indices contribute $O_k(\beta)$ as above. For a new trial $i\notin L_{vw}$ its two witness lists are disjoint since the lines meet only at $i$ and the witness must precede $i$. Use the same height changes around $v,w$. The next factor costs at most
+\[
+ O_k(\beta)+O_k(1/n)\sum_{i\notin L_{vw}}\frac1{d_{vi}d_{wi}}
+                  =O_k(\beta+n^{-1/3}).
+\]
+Indeed [1] splits by the smaller height, say $d_{vi}=h\le d_{wi}$. There are $O_k(h)$ lines through $v$ of this modified height, cancelling the $1/h$ weight. On each, $O(n/h)$ sites have distinct directions from $w$, giving a sum of $1/d_{wi}$ at most $O_k(\sqrt{n/h})$ and also $O(n/h^2)$ by the height restriction. Sum the first bound through $n^{1/3}$ and the second thereafter to get $O_k(n^{2/3})$. This proves the tail at $b$.
+
+\sub{Integrated weight at risk}
+Let $W_v(g-)$ be the multiplier just before group $g$. For each designated $L$ put
+\[
+                 V_L=\sum_{v\in V\cap L}y_v
+                         \sum_{g\prec v} W_v(g-)\,P_{vg}.
+\]
+Here and below $g\prec v$ means before the group of $v$. As usual later probabilities are zero on cancellation. We claim $\E V_L^k=O_k((\log n)^k)$ for the ordinary law. With one exception the same moment bound applies to each dominating expression using a fixed set of free witnesses.
+
+Indeed, the next $v$ costs $O_k(1)$ summed over its line, including old sites. For fixed $v$ old trials cost $O_k(\beta)$. New trials on short lines or lines through an old or free witness cost $O_k(1)$ in all. Otherwise group the trials by the height $h$ of their line through $v$. Each of $O(h)$ lines has total new trial cost $O(1/h)$ and total new witness cost $O(1/h)$, summing to $O(\log n)$. The time $g-$ is fixed in each tuple, as required in (8). Thus $V_L\le n^{\eta/16}$ except with the stated small probability.
+
+\newpage
+\hd{10\quad Concentrating the normalizers}
+For one pending multiplier, with any line omitted if needed, let $M$ be the update multiplier. In an ordinary group the rounding bound and the inequality $\prod(1-t_i)\ge1-\sum t_i$ for $0\le t_i\le1$ give
+\[
+          1-O(P_{vg}^2)\le\E[M\mid\text{past}]\le1,\qquad
+           \E[|M-1|\mid\text{past}]=O(P_{vg}).                         \tag{9}
+\]
+For the lower bound use $(1-s)e^s$ with $s=\sum a_{vi}p_i\le P_{vg}$ over nonomitted trials. The absolute bound follows from $M\le \exp(2P_{vg})$ and the lower bound.
+
+\lead{Jumps} Each selection at $i\notin L$ affects at most weight $2D(i,L)$ in $Y_L$ immediately before the step, by $W_v^L\le2W_v$. Trials on $L$ are omitted. At most two selections occur, and all upward changes total $O(b)Y_L$ by (6). Hence $|\Delta Y_L|=O(b)$ through the stopping group. The convention for the step filling $L$ in (3) matters here.
+
+\lead{Variation} Replace the exceptional increment by zero, at cost $O(b)$. For the remaining increments, (9) and $W_v^L\le2W_v$ bound the sum of absolute conditional means by $O(b)V_L$, and the sum of conditional expected absolute changes by $O(V_L)$. Subtract the predictable means to get a martingale for the full filtration. The absolute jumps are $O(b)$ and the predictable quadratic variation is $O(b)V_L$.
+
+On $V_L\le n^{\eta/16}$ the drift and exceptional cost are $o(e^2)$. A failure of (3) here forces a martingale deviation of at least $e^2/2$ with quadratic variation at most $O(b)n^{\eta/16}$. The two-sided maximal inequality of Freedman [3] bounds this joint event by
+\[
+              2\exp\left(-\Omega\left(
+                    \frac{e^4}{b n^{\eta/16}+b e^2}
+                      \right)\right).
+\]
+This is smaller than every inverse polynomial. We have used a joint tail inequality, without conditioning the martingale on a future bound.
+
+\newpage
+\hd{11\quad Controlling all individual costs}
+Fix $v$ and write $H=(\log n)^{12}$, $J=(\log n)^4$. Lines through $v$ of height at most $H_0$ cost $O(1)$ in $I_v$ by (7). For $H_0<h\le H$ put $B_L=K'(1/h+e)$ as in (7), increasing $K'$ if needed. In this section $B_L$ denotes a numerical bound. The cost on these lines is at most
+\[
+                \sum_{L\ni v,\ H_0<h(L)\le H}
+                             B_L\sum_{j\in L,\ j\prec v}X_j .
+\]
+The exceptional group contributes $O(1)$. The random sum from each ordinary group lies in $[0,M_0]$ for a fixed constant $M_0$. The sum of conditional means is bounded pathwise by $\sum B_L^2=O(\log\log n)$ using (7). For each fixed $\lambda>0$, convexity bounds $e^{\lambda t}$ by $1+C_\lambda t$ on this interval. Iterating conditional expectations after subtracting $C_\lambda$ times each conditional mean in the exponent gives a tail at $\eta\log n$ of
+\[
+                   \exp(-\lambda\eta\log n+O_\lambda(\log\log n)).
+\]
+Choose $\lambda$ large enough for any desired power saving.
+
+\sub{Large heights}
+The high cost is at most the sum of $X_j p_i$ over $j\prec i\prec v$ collinear with $v$ and $h(L_{iv})>H$. A failure of the $I_v$ test outside the preceding tail implies this sum is at least $(1-7\eta)\log n$ for large $n$. Delete pairs with an exceptional witness, losing $O(1/H+e)$ by (7). Exceptional trials may stay, since they contribute $p_i$, never $X_i$ in that role.
+
+Choose $k=\lceil K_1\log n\rceil$ pairs successively, excluding all pairs with any endpoint on a line of height at most $J$ through any previous endpoint. This excludes repeated endpoints too. There are $O(kJ^2)$ such lines after any number of choices. We next bound the amount of pair weight excluded.
+\newpage
+\hd{12\quad Separated products of pairs}
+On an excluded line there are at most two selected witnesses, by legality of the stopped prefix. Each witness on it costs $O(1/H+e)$ by (7), applied to its line through $v$. An excluded line through $v$ contributes no trials of height above $H$. For an excluded line $L$ missing $v$, the total weight of pairs having trial $i\in L$ is bounded by
+\[
+             2\sum_{i\in L,\ i\prec v} p_i A_{vi}.
+\]
+\lead{An additional terminal estimate} This sum without the factor two is at most $b$ with failure probability $O(n^{-A})$ simultaneously for all $v,L$. This follows by the very same fixed moment argument as for (5), using $p_i$ in place of $y_iZ_i$ and earlier witnesses in place of terminal ones. No additional stopping test is needed.
+
+Hence the excluded cost is $O(kJ^2(1/H+e+b))=o(1)$. At every choice at least $(1-8\eta)\log n$ weight remains available. The two endpoints within each pair are already separated by height above $H$. The imposed exclusions force all $2k$ endpoints to be distinct with all joining heights above $J$.
+
+Let $F$ sum the products of pair weights over the deterministic list of all such ordered $k$-tuples with distinct separated endpoints and no witness in the exceptional group. Successive summation gives $F\ge((1-8\eta)\log n)^k$ on the failure event under consideration. But by (8),
+\[
+ \E F\le (1+o(1)) R_v(y)^k
+           \le (1+o(1)) ((1-10\eta)\log n)^k ,
+\]
+since $k e^2+k^2(b+1/J+e)=o(1)$. Markov gives an arbitrarily high inverse polynomial saving by choosing $K_1$ sufficiently large. Taking union bounds, the cancellation event $Q$ satisfies
+\[
+                    \PP(Q)=O(n^{-6})                                    \tag{10}
+\]
+even with the one exceptional group. There are only polynomially many sites, pairs, lines, epochs and possible exceptional outcomes. Constants are uniform over all ordinary scores, orders satisfying the criterion and allowable laws at the exceptional draw.
+
+\newpage
+\hd{13\quad Exact marginals}
+Return to the ordinary law. For each fixed $v$,
+\[
+                 \E\sum_{g\prec v}W_v(g-)\,P_{vg}=O(\log n).
+\]
+Indeed expand a single trial and, if its line is long, a distinct earlier witness. Apply (8) to that tuple with the additional factor $W_v(g-)$. The short lines cost $O(1)$ and the sum over long heights costs $O(\log n)$ as in Section 9. Consequently (9) yields
+\[
+               1-O(b\log n)\le\E Z_v\le 1 .
+\]
+This follows by summing the conditional drifts, since $P_{vg}^2\le2bP_{vg}$. Hence $\E X_i=(1+o(1))y_i$ uniformly by the ratio bound, (10) and $Z_i\le n^{1-\eta}$. On an exhausted batch all terms vanish because its real multipliers are zero and it has no dummy.
+
+\lead{Condition on completion} For any item $i$, use the ordinary law except at its group, where we condition the draw on $X_i=1$ whenever possible. Write $\PP_*$ for this law. The pre-group distribution is unchanged, and the conditional probability of selection under the ordinary rule is at most $2y_i n^{1-\eta}$, including for a dummy. Thus
+\[
+ \PP(X_i=1,Q)\le 2y_i n^{1-\eta}\PP_*(Q)=o(y_i).
+\]
+The conditional marginals on $Q^c$ are still $(1+o(1))y_i$, uniformly even on arbitrarily small items. For joint probabilities on real items (8) immediately gives $e^{Kr^2}\prod x_i$ after conditioning, enlarging $K$.
+
+\lead{Duality} Write $N$ for the selected incidence vector under this conditional law. The tilt gives $a_i\E N_i\ge a_i x_i$ for each sign, including zero, for large $n$. Add back $z^\top B\E N=z^\top Bx$ to obtain $w\cdot\E N\ge w\cdot x$. The marginal vectors of laws satisfying legality, quotas and all the stated joint bounds form a compact convex set, nonempty by taking zero scores. No real functional strictly separates $x$ from this set. Thus the set contains $x$. \hfill$\square$
+
+\newpage
+\hd{14\quad From rows to angular integrals}
+We verify the first two applications on the single color $(i+j)\bmod 2$ with $0\le i,j<n$. Embed the sites at $(i/n,j/n)$. A bounded density $f$ gives real masses $f/n+O(1/n^2)$ on this color. We use only finitely many piecewise affine regions.
+
+For an ordinary primitive direction $(b,a)$ with $b\ge|a|$ the shortest same-color step has major length $h=b$ if both entries are odd and $2b$ otherwise. Exchanging coordinates covers the other directions. Line loads are bounded by density chord integrals in the major coordinate divided by $h$, plus $O(1/n)$, by summing over intervals.
+
+For an earlier-site density bound $w$ at a pivot $p$ set
+\[
+ F(v)=\int_{\mathbb R} w(p+tv)\,dt,\quad
+ J=\int_0^1\sum_{v\in\{(1,s),(1,-s),(s,1),(-s,1)\}} F(v)^2\,ds .
+\]
+Take zero density off the square. In the applications we may displace a bounded number of strip boundaries by $O(1/n)$ as specified below. Uniformly,
+\[
+                  R_p\le\frac{3}{2\pi^2}J\log n+O(1).                   \tag{11}
+\]
+
+Indeed the shortest same-color steps in the first chart away from its endpoints are $(b+a,b-a)$ for coprime $0<a<b$. This follows by using the basis $(1,1),(1,-1)$ of the even-sum lattice. The pair contribution is at most half the square of $F(v)/(b+a)+O(1/n)$, with $s=(b-a)/(b+a)$. Extending the nonnegative leading sum to $b\le n$ is harmless. Summed errors and endpoint directions cost $O(1)$.
+
+For bounded variation $g$, the sum of $g(a/b)/b^2$ over these coprime pairs is $(6/\pi^2)\log n\int_0^1 g+O(1)$ by M\"obius inversion of ordinary mesh sums. Their unsieved inner error is $O(1)$ uniformly, and $\sum (1+\log j)/j^2$ converges. Use $g(t)=F((1,(1-t)/(1+t)))^2/(1+t)^2$. Substitution gives half the chart integral. The other charts follow identically. Variation is bounded uniformly because for each fixed chord parameter the moving point crosses only a bounded number of affine pieces.
+
+\newpage
+\hd{15\quad Prescribing a row profile}
+Use one batch per row in increasing order of vertical coordinate $t$, and put
+\[
+ c(t)=4,\ 2.28,\ 1.66,\ 1.37,\ 1.19
+\]
+on the five successive intervals of length $1/5$. Move the four breakpoints down to $\lfloor jn/5\rfloor/n$ for $j=1,2,3,4$ and use left-closed intervals. Give first-strip sites mass two divided by the number of that color on the row. Elsewhere use $f(x,t)/n$ where
+\[
+ f(x,t)=c(t)-r(x-t)-r(1-x-t),\qquad
+                  r(s)=1.67(0.085-|s|)_+ .
+\]
+On the first strip put $f=4$. Thus $f\le c$ everywhere. In the second strip row loads are between $1.12$ and $1.15$ for large $n$, since each bump integrates to at most $1.67(0.085)^2$. In the last three strips loads are between $0.57$ and $0.84$. Round each row up to an integer quota using one dummy if needed. The real mass is at least
+\[
+     \frac n2\big(2.1-2(0.8)(1.67)(0.085)^2\big)-O(1)>1.0403n .
+\]
+
+\lead{Lines} For vertical lines the asymptotic upper bound is $2.1/2$. For nonbasic directions $h\ge3$ gives $4/3$. For either diagonal family let $d\ge0$ be the absolute offset from the central diagonal in the corresponding coordinate $x-t$ or $1-x-t$. The integral of $c$ along it is at most $2.1-1.19d+O(1/n)$ by missing length $d$. For $d\le0.085$ the reduction from the corresponding bump is at least $(0.8-d)1.67(0.085-d)$ since at least $0.8-d$ of the segment lies outside the first strip. As $0.715\cdot 1.67>1.19$, the asymptotic upper bound for every such line is
+\[
+                            2.1-1.19(0.085)=1.99885 .
+\]
+All undesignated lines therefore have the required fixed slack.
+
+\newpage
+\hd{16\quad The one-dimensional calculation}
+For a pivot $(x,y)$ take as envelope $w=c(t)$ below height $y$, zero elsewhere in the unit square. Parametrize each line by its horizontal drift $z$ per unit of downward vertical displacement. The change of chart for $|z|>1$ cancels the chord scaling after squaring. Hence
+\[
+ J=\int_{\mathbb R}\left(\int_0^y c(t){\bf1}\{0\le x+z(y-t)\le1\}\,dt\right)^2 dz
+  =2\int_0^y \frac{c(t)}{y-t}\int_t^y c(s)\,ds\,dt.
+\]
+In fact the two intervals in $z$ at heights $t<s$ are nested, the smaller having length $1/(y-t)$. Thus this angular bound is independent of $x$.
+
+On a constant strip of height value $c_*$ starting at $a$, half the integral becomes
+\[
+              c_*\int_0^y c(t)\,dt
+           +\int_0^a\frac{c(t)}{y-t}\int_t^a(c(s)-c_*)\,ds\,dt .
+\]
+This is convex in $y$, since $c$ decreases and the first term is affine. It is continuous at the endpoints by dominated convergence. Thus we need only evaluate the strip endpoints. Rounding the breakpoints changes these finitely many values by $o(1)$ by the same bounded integral formula.
+
+For the ideal strips put $c_1,\ldots,c_5$ equal to the displayed heights. At $y=i/5$ direct integration gives
+\[
+ \frac J2=\frac15\left(\sum_{j=1}^i c_j^2+
+ \sum_{j<i}c_j\left[\sum_{\ell=j+1}^{i} c_\ell-(i-j)c_j\right]
+                         \log\left(1+\frac1{i-j}\right)\right).
+\]
+Every logarithmic coefficient is nonpositive. Using the first ten terms of $2\sum_{a\ge0}(2i-2j+1)^{-2a-1}/(2a+1)$ as a lower bound yields $J/2<3.286$ at all endpoints, as checked by \texttt{profile.py}. This is strictly below $\pi^2/3$. Equation (11) gives the required risk slack.
+
+Apply the theorem, then choose a realization of size at least its expected real size. Each dummy can take just one of the allotted slots, giving the asserted counts.
+
+\newpage
+\hd{17\quad Simultaneous rows and columns}
+Let $\ell=\lfloor n/20\rfloor$. Use the supported sites on one color in a cross consisting of $\ell$ consecutive rows and $\ell$ consecutive columns. In their overlap give mass $4/n$ per site. On each row arm outside the overlap distribute the remaining mass uniformly to reach row total two. Do likewise on each column arm. Every supported mass is thus $4/n+O(1/n^2)$, uniformly in the location of both strips.
+
+First process the prescribed rows as full batches. Then process the prescribed columns, using only the portions outside the rows as their batches. These last batches have mass $1.9+O(1/n)$ and the quotas on all prescribed lines are two. Unprescribed rows and columns have total mass $0.1+O(1/n)$ at most. Each diagonal meets the cross in major length at most $2\ell/n$, giving load at most $0.4+O(1/n)$. Other directions again cost at most $4/3+O(1/n)$.
+
+For the risk use the whole cross $U$, taking strips of width $\ell/n$ with left or lower boundaries on the site grid, and $w=4{\bf1}_U$. The angular integral in (11) is equally the integral over angles in $[0,\pi)$ of squared arclength chords with density. Indeed $ds/(1+s^2)$ is the angular differential in each chart while the square of the arclength factor is $1+s^2$.
+
+Let $l_+,l_-$ denote ordinary lengths occupied on opposite rays from the pivot. On any ray with occupied radii $E$, its length satisfies $|E|^2\le2\int_E r\,dr$, by comparison with the initial interval of the same length. Thus polar integration gives
+\[
+ J=16\int_0^\pi(l_++l_-)^2\,d\theta
+ \le 32\int_0^\pi(l_+^2+l_-^2)\,d\theta
+ \le64\,\operatorname{area}(U)\le64(0.0975)=6.24<2\pi^2/3.
+\]
+This proves the second application.
+
+\newpage
+\hd{18\quad Arbitrarily prescribed rows}
+\boxit{\textbf{Third application.} On either color, for every fixed $\kappa<1/512$ and sufficiently large $n$, any prescribed family of at most $\kappa n$ rows admits a legal set with exactly two sites on each of them and none elsewhere. It is possible to give all sites of the color within each prescribed row equal inclusion probabilities. For example, take $\kappa=1/513$.}
+
+Give every supported site mass two divided by its row's color population, namely $4/n+O(1/n^2)$. Every nonhorizontal line has mass at most $4\kappa+o(1)$ since it meets each row in at most one point. Designate the prescribed rows with quota two and process each as one whole batch. We find a suitable order by reverse elimination.
+
+\sub{An incidence estimate}
+Consider any remaining nonempty family of $r$ rows. For this estimate only take \emph{both} colors, giving $m=nr$ sites. Let $t_j$ count lines meeting this site set in at least $j$ places, and $T$ count its unordered collinear triples. For $j\ge 3$,
+\[
+      t_j\le\frac{32m^2}{(j-1)^3}+\frac{4m}{j-1}.
+\]
+Indeed connect consecutive sites of each such line by straight edges. There are $E\ge (j-1)t_j$ edges in a simple graph with at most $t_j^2/2$ crossing pairs. Each crossing pair uses four distinct vertices. Multiple concurrent crossings can be counted pairwise. If $E<4m$ the second term suffices. Otherwise retain vertices independently with probability $p=4m/E$. Delete at most one edge per surviving crossing pair to leave a planar graph. Taking expectations gives
+\[
+           p^2E-p^4t_j^2/2\le3pm,
+           \qquad t_j^2/2\ge E^3/(64m^2),
+\]
+which yields the first term. By summing the line counts with multiplicity,
+\[
+      T=\sum_{j=3}^n\binom{j-1}2t_j
+        \le16m^2\log n+mn^2 .
+\]
+Here $\sum_{j=3}^n 1/(j-1)\le\log n$.
+
+\newpage
+\hd{19\quad From incidence counts to an order}
+For pivot row $a$, and each unordered pair of other rows $b,c$, set
+\[
+ d=\gcd(|b-a|,|c-a|),\qquad
+ H_a=\max(|b-a|,|c-a|)/d,\qquad
+ s_a=\sum_{\{b,c\}}\frac1{H_a}.
+\]
+The gcd is the same at each of the three possible pivots. For fixed rows $a<b<c$ put $h=(c-a)/d$. The uncolored collinear triples using these three rows have horizontal displacements from the first site $q(b-a)/d,q(c-a)/d$ for integer $q$, by coprimality. Thus their number is
+\[
+ \sum_{q\in\mathbb Z}(n-h|q|)_+\ \ge\ n^2/h.
+\]
+For example, the trapezoid sum of the convex function $(n-hx)_+$ on the positive half-line dominates its integral. The three contributions to $\sum s_a$ total at most $4/h$, since the endpoint heights are $h$ and the middle height is at least $h/2$. Therefore
+\[
+                  \sum_a s_a\le4T/n^2,
+          \qquad \min_a s_a\le64r\log n+4n .
+\]
+
+\lead{Uniformity along a row} Fix a minimizing row $a$ and any supported site of it. For each other row pair, the same parameterization from $a$ applies, with signed vertical displacements. The endpoint having larger absolute vertical displacement confines $q$ to an interval of length at most $n/H_a$. At least one of $(b-a)/d,(c-a)/d$ is odd, so equality of colors forces $q\equiv d\bmod 2$. At most $1+n/(2H_a)$ choices remain.
+
+Consequently, counting all remaining rows as earlier, the pair cost at every such pivot is at most
+\[
+      (4/n+O(n^{-2}))^2
+       \left(\binom{r-1}2+\frac n2s_a\right)
+           \le512\kappa\log n+O(1).
+\]
+Choose this row last, remove it and repeat. This proves the criterion with fixed positive slack and establishes the third application. \hfill$\square$
+
+{\footnotesize\color{slate}
+[1] T. Prellberg, \emph{A discrete wavefront construction for the no-three-in-line problem}, \link{https://arxiv.org/abs/2612.12629}{arXiv:2612.12629v1} (2026), Theorem 2 and its proof.
+
+[2] \emph{Exact marginals at linear mass}, accompanying research draft, 29 December 2026.
+
+[3] D. A. Freedman, On tail probabilities for martingales, \emph{Ann. Probability} 3 (1975), 100--118.}
+\end{document}

@@ -1,0 +1,299 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=23mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{blue}{HTML}{143147}
+\definecolor{sea}{HTML}{006656}
+\definecolor{fog}{HTML}{E8F4F0}
+\definecolor{slate}{HTML}{486174}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={Bounds for the checkerboard no-three-in-line problem}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}Discrete geometry\enspace / \enspace Checkerboard no-three-in-line}
+\fancyhead[R]{\small\sffamily\color{sea}RESEARCH DRAFT}
+\fancyfoot[L]{\small\sffamily\color{slate}Bounds for one color\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{blue}\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\D}{D_{\rm mono}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\link}[2]{\href{#1}{#2}}
+\newcommand{\e}{\varepsilon}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\begin{document}
+\color{blue}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\hd{How many points can one color hold?}
+Choose points \((i,j)\) from \(\{0,\ldots,n-1\}^2\) with \(i+j\) of one parity. No three chosen points may lie on a straight line of any slope. Let \(\D(n,\e)\) be the maximum on parity \(\e\), and \(\D(n)\) the larger of the two maxima.
+
+Let \(\alpha=1.5768233968738084505\ldots\) be the middle real root of
+\[
+  401x^3-1744x^2+2240x-768=0.
+\]
+Prellberg [1, Theorem 3] established \(\D(n)\le\alpha n+O(1)\). His Conjecture 2 predicts that \(\D(n)/n\) tends to \(\alpha\). For even boards, Luo [7] gives the explicit bound \((3324/2107)n\). We sample the continuous line weights in [1] at midpoints.
+
+\boxit{\lead{Theorem 1}For every integer \(n\ge1\),
+\[
+ \D(n)\le\left\lfloor \alpha n+\frac{5(8-5\alpha)}{n}\right\rfloor .
+\]
+The coefficient \(5(8-5\alpha)=0.579415078\ldots\) is the smallest possible for a bound of this form. Moreover,
+\[
+ \D(n)\le\fl{\alpha n}
+\]
+for every even \(n\) and for every \(1\le n\le10^{43}\) other than \(n=5\).}
+
+\lead{Theorem 2}For each parity \(\e\), an adaptation of the wavefront method [3] gives
+\[
+  \liminf_{n\to\infty}\frac{\D(n,\e)}{n}\ \ge\
+  \frac{1368607247}{1287000000}=1.0634088943\ldots .
+\]
+There is still a substantial gap between this construction and the upper bound.
+
+\sub{Why a single rounded line cannot be exact}
+The reported values [4--6] at \(n=17,24,31\) are \(26,36,48\). Over the two equal steps of seven, the gains are 10 and 12. For any \(a,b\), a step of seven in \(\fl{an+b}\) can only add \(\fl{7a}\) or \(\lceil7a\rceil\). Those gains differ by at most one. This rules out a single affine floor formula valid for all \(n\), including the usual rounding rule obtained by adding \(1/2\).
+
+The upper bound gives 39 at \(n=25\). The separate exhaustive calculation for that board gives 38. Across the data in [1,4--6] and that calculation, the difference \(\fl{\alpha n}-\D(n)\) is always zero or one for \(6\le n\le26\) and \(n=31\). Whether this persists is open. It would be stronger than Conjecture 2.
+
+{\small\color{slate}\textbf{Prior work.} L\"obbecke [8] proved the same sharp coefficient for fractional weights. Project [9] reports the integer upper bound for all sizes except 5 and a stronger lower coefficient of 1.148101801. This note gives alternative arguments for review, with no novelty claim. It was prepared with OpenAI Codex.}
+\newpage
+\hd{1\quad Sampling a continuous cover}
+\lead{Input from [1]}Use the nonnegative, continuous, piecewise quadratic functions \(A,B\) in [1, \S4.2, equations (1)--(6)]. Theorem 1 there gives
+\[
+ A(x)+A(1-y)+B(x+y)+B(x-y)\ge1
+ \quad(0\le y\le x,\ x+y\le1),\qquad
+ 4\int_0^1(A+B)=\alpha .
+\]
+The transfer in [1,2] uses bounded variation. We exploit the curvature of these specific functions by sampling at midpoints.
+
+\sub{Weights and parity}
+Put \(U_i=(2i+1-n)/n\), \(G(t)=B(1-|t|)\) on \([-1,1]\), and \(F(t)=A(1-|t|)\) on that interval with zero extension to \(\R\). At the point \((i,j)\) assign its column, row and two diagonals the respective weights
+\[
+  G(U_i),\qquad G(U_j),\qquad
+  F\big((U_i+U_j)/2\big),\qquad F\big((U_i-U_j)/2\big).
+\]
+Take \(u=1-|U_i|\), \(v=1-|U_j|\), \(x=(u+v)/2\) and \(y=|u-v|/2\).
+The two \(F\) terms are \(A(x)\) and \(A(1-y)\) in some order. The \(G\) terms are \(B(x+y)\) and \(B(x-y)\). Their sum is at least one.
+
+On color \(\e\), the two diagonal labels \(i+j+1-n\) and \(i-j\) have respective parities \(b_1\equiv\e+1-n\) and \(b_2\equiv\e\pmod2\). At most two points occupy each line. Thus the following quantity bounds the number of points, even for the relaxation that imposes only the four line capacities on nonnegative fractional masses.
+\[
+ W=4\sum_{i=0}^{n-1}G(U_i)+2\sum_{\nu=1}^2
+       \sum_{k\in 2\Z+b_\nu}F(k/n).
+ \tag{1}
+\]
+The extra diagonal labels outside the grid contribute zero. Each sum uses spacing \(2/n\). Replacing sums by integrals divided by the spacing gives \(\alpha n\).
+
+\sub{Curvature of the weights}
+Write \(p,c,d,e,f,g,K,r,\ell\) for the constants in [1]. In particular \(1-p=\alpha/2\), as follows by substitution in the cubic. Away from the joins, \(F''=-2K\mathbf1_I\) and \(G''=K\mathbf1_J\), where
+\[
+\begin{aligned}
+ I&=\{t: |t|\le1-d\ \text{or}\ 1-c\le |t|\le1-p\},\\
+ J&=\{t: 1-g\le |t|\le1-f\ \text{or}\ 1-e\le |t|\le1\}.
+\end{aligned}
+\]
+The lengths coincide, \(L=4(c-p)=2(g-f+e)\). There are three intervals in \(I\) and four in \(J\). All derivative jumps are upward. The jumps for \(A\) at \(p,c,d\) are
+\[
+ j=-2Kp-2r,\qquad \ell+2Kc+2r,\qquad 2K(1-d)-\ell.
+\]
+For \(B\) at \(e,f,g\) they are \(K(f-e)/2,K(f-e)/2,-Kg-r\). Reflection preserves these jumps. Neither function acquires a jump at the center since \(A'(1)=B'(1)=0\). The checker verifies the signs and \(1.2556<K<1.2557,\ j>1.4664\).
+
+\newpage
+\hd{2\quad The midpoint error and its sign}
+Let \(k(w)=\tfrac12\operatorname{dist}(w,2\Z)^2\). Its period is 2. A mesh of spacing \(2/n\) with cell boundaries \(nt\in a+2\Z\) has error kernel \(k_a(t)=k(nt-a)\). On each cell \([l,r]\) with midpoint \(m\), two integrations by parts give
+\[
+ \frac2n H(m)-\int_l^r H(t)\,dt=-\frac1{n^2}\int_{[l,r]} k_a(t)\,dH'(t).
+\]
+Indeed \(k_a(t)/n^2\) is half the squared distance to the closer endpoint. Its derivative drops by \(2/n\) at the midpoint. For continuous piecewise quadratics, \(dH'\) includes an atom of mass equal to each derivative jump. An atom at a cell boundary contributes zero.
+
+Let \(k_1^*,k_2^*\) use boundaries of parity \(b_1+1,b_2+1\), and \(k_0^*\) boundaries of parity \(n\) for the axes. Applying the identity to (1) gives
+\[
+ n(W-\alpha n)=2K\left(\int_I(k_1^*+k_2^*)-\int_J k_0^*\right)-P, \tag{2}
+\]
+where \(P\) sums jumps times the corresponding kernels, with multiplicity two for \(G\). In particular \(P\ge0\). The two jumps at \(\pm(1-p)\) alone give
+\[
+ P\ge 2j\sum_{\nu=1}^2 k\big(\alpha n/2-b_\nu-1\big). \tag{3}
+\]
+
+\sub{Bounding the smooth term}
+The mean of \(k\) is \(1/6\). A periodic primitive of \(k-1/6\) is \((w^3-w)/6\) on \([-1,1]\), with absolute value at most \(1/(9\sqrt3)\). Thus replacing the kernel by its mean on one interval costs at most \(2/(9\sqrt3\,n)\). There are \(2\cdot3+4=10\) such terms. It follows that
+\[
+ n(W-\alpha n)\le KL/3+\frac{40K}{9\sqrt3\,n}-P
+       <0.554+\frac{3.23}{n}-P.
+\]
+For \(n\ge128\) this is less than \(0.5794-P\).
+
+\sub{When can the next integer fit?}
+Suppose \(m=\lceil\alpha n\rceil\) points fit with \(n\ge128\). Then \(0<\delta=m-\alpha n<0.5794/n\). If \(n\) is even, the two boundary parities differ, so the two distances in (3) are \(t,1-t\) for some \(t\in[0,1]\). This gives \(P\ge j/2>0.733\), impossible.
+
+If \(m\) is odd, both distances are at least \((1-\delta)/2\), giving \(P\ge j(1-\delta)^2/2>0.5794\), again impossible. Thus \(n\) is odd and \(m=2s\). Both boundary parities must agree with \(s\), since the opposite choice gives \(P\ge 2j(1-\delta/2)^2\). Only the color \(\e\equiv s-1\pmod 2\) can remain.
+\newpage
+\hd{3\quad Reducing the possible exceptions}
+\lead{Small boards}For \(2\le n\le127\) the program \texttt{check.py} evaluates (1) with rational interval bounds on both colors. It gives \(W<\fl{\alpha n}+1\) except at \(n=5\), where \(W<9\). The following eight points on that board have no collinear triple.
+\[
+ (0,1),\ (0,3),\ (1,0),\ (1,4),\ (3,0),\ (3,4),\ (4,1),\ (4,3).
+\]
+The case \(n=1\) is immediate. As \(0.5794<5(8-5\alpha)\), this proves the first inequality of Theorem 1 for every \(n\), and \(n=5\) forces the stated coefficient. The even case is complete as well.
+
+\sub{Continued fractions}
+For an exception with \(n\ge128\), the previous page shows that
+\[
+  0<\frac{s}{n}-\frac{\alpha}{2}<\frac{0.5794}{2n^2}.
+\]
+Write \(s/n=a/b\) in lowest terms, \(n=qb\). Legendre's continued-fraction theorem says that a reduced fraction within \(1/(2b^2)\) of an irrational number must be a convergent. Here \(\alpha\) is irrational by the rational root test. Thus \(a/b\) is a convergent of \(\alpha/2\), \(b,q\) are odd, and
+\[
+       0<q^2 b(2a-\alpha b)<0.5794. \tag{4}
+\]
+The factor \(q^2\) matters because \(s,n\) need not be coprime.
+
+The checker bisects the cubic 430 times on \([1.5,1.6]\). It extracts a continued-fraction digit only if both endpoints give the same floor and stops when the convergent denominator reaches \(10^{43}\) or more. Among 87 convergents below this cutoff, (4) leaves just eight pairs \((s,n)\), including all permitted odd multiples. One is \((1,1)\). For \((313,397)\), the direct cover gives
+\[
+ 397(W-397\alpha)<0.372<0.441<397(626-397\alpha).
+\]
+The six other denominators appear on the next page. Since \(10^{43}\) is even, its endpoint is already covered.
+
+\sub{A structural restriction at any larger size}
+Suppose a set of \(2s>\alpha n\) points exists for an odd \(n\ge128\), with \(2s=\lceil\alpha n\rceil\). In either diagonal family the \(s\) labels \(-s+1,-s+3,\ldots,s-1\) must all contain two points. Indeed \(A\) is nondecreasing from its displayed derivatives. At the outermost of these labels its argument is \(p+h\) with \(h=(1-\delta/2)/n<c-p\). Its weight satisfies
+\[
+ n A(p+h)=j(1-\delta/2)-Kn h^2>1.44 .
+\]
+A vacant place would waste more than \(1.44/n\), exceeding \(W-2s<0.5794/n\). These \(s\) lines use all \(2s\) points. Rotating to diagonal coordinates therefore gives a full two-per-row and two-per-column configuration on an \(s\times s\) grid, still constrained by the original board.
+
+\newpage
+\hd{4\quad Six rational covers}
+For each remaining \(n\), only \(s=\lceil\alpha n\rceil/2\) and \(\e\equiv s-1\pmod2\) need consideration. We modify the cover for this board. Its breakpoints are chosen at sampled arguments so that the resulting line weights can be summed exactly.
+
+\sub{Construction}
+Use \(p'=(n-s-1)/n\). Replace \(c,d\) by their nearest multiples of \(1/n\) whose numerators have parity \(s\). Replace \(e,f,g\) by the nearest multiples with odd numerators. The program uses the lower endpoints of rational enclosures for these choices. Feasibility is checked from scratch, so no assumption on rounding accuracy is needed.
+
+Using these six rational parameters in place of the old ones, recompute \(K,r\) by [1, equation (3)] and the continuous pieces by [1, equations (4)--(6)]. Denote the resulting functions by \(A',B'\) and the cover cost from (1) by \(W'\). Here the primes distinguish the new functions from the original pair.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Side length \(n\) & \(\fl{1000 n(2s-W')}\)\\
+\midrule
+\texttt{56022013803880011}&171\\
+\texttt{92194560436321597145}&222\\
+\texttt{3637665645282231477368035}&87\\
+\texttt{3446998744954807246653521988573823}&235\\
+\texttt{41378685950699994767133208535446059}&343\\
+\texttt{4144787267818887938487602675150919024075}&74\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{How the certificates are checked}
+The file \texttt{extra.py} verifies continuity and nonnegativity on every interval. It writes \(z=1-y\) and checks the obstacle inequality in the form
+\[
+ A'(x)+A'(z)+B'(1+x-z)+B'(x+z-1)-1\ge0.
+\]
+There are \(4^4\) choices of pieces. Constraining each argument to its closed piece gives a bounded polygon, possibly empty or degenerate. The checker intersects each pair of bounding lines and keeps the feasible intersections. It tests the quadratic at each vertex and along every segment joining two vertices. Finally it checks the interior stationary point if the Hessian is invertible. With singular Hessian an interior stationary minimum extends along a null direction to the boundary. This covers all possible minima.
+
+For the cost, each piece is a quadratic on an arithmetic progression. The identities for \(\sum 1,\sum i,\sum i^2\) suffice, counting reflected labels twice except at zero. All six margins are positive in exact rational arithmetic. Hence the next integer cannot fit in any of the remaining cases. This finishes Theorem 1. \(\square\)
+
+\newpage
+\hd{5\quad A lower bound for either color}
+\lead{Input from [3]}Represent a site by \(w=((i+1/2)/n,(j+1/2)/n)\) and visit sites in decreasing distance from \(c_0=(1,1)\), breaking ties arbitrarily. Give them nonnegative masses \(m_v=O(1/n)\), omitting sites of zero mass. By [3, Theorem 2], a set of size at least \(\sum_v m_v-o(n)\) exists if, for some fixed \(0<\eta<1/4\) and all sufficiently large \(n\),
+\[
+ \sum_{v\in L}m_v\le 2-\eta\ \ \text{for every line }L,\qquad
+ R_v=\sum_{\substack{a<b<v\\a,b,v\ {\rm collinear}}}m_a m_b
+ \le (1-2\eta)\log n\ \ \text{for all sites }v.
+\]
+Here \(<\) denotes visit order and sites refer to those retained. We use \(\eta=10^{-4}\).
+
+\sub{The density and its line masses}
+Partition \([0,1)^2\) into cells of side \(1/6\) and set \(\rho(x,y)=b_{\fl{6x},\fl{6y}}/10\), with \(\rho=0\) outside the square. Use the array in [3, equation (10)].
+\[
+ (b_{ij})=
+ \begin{pmatrix}
+ 0&27&28&23&22&19\\
+ 27&31&14&12&12&21\\
+ 28&14&5&8&10&15\\
+ 23&12&8&7&8&12\\
+ 22&12&10&8&7&10\\
+ 19&21&15&12&10&9
+ \end{pmatrix}.
+\]
+Fix a color and keep only those sites. Start with \(m_v=\lambda\rho(w_v)/n\), where \(\lambda=1.416\). Each cell contains \(n^2/72+O(n)\) sites of that color. The total is \(\lambda\,541n/720+O(1)\).
+
+A primitive integer direction of height \(h\) (largest absolute coordinate) retains every step through a retained site if both components are odd. Otherwise it retains every other step. Thus the axial line masses are at most \(\lambda\cdot119/120+O(1/n)\). For slope \(+1\) they are at most \(\lambda\cdot67/60+O(1/n)\) by the maximum diagonal sum. For \(h=2\) the bound is \(3.1\lambda/4+O(1/n)\), and for \(h\ge3\) it is \(3.1\lambda/3+O(1/n)\), by counting sites. These all obey the first inequality.
+
+\sub{Capping lines of slope \(-1\)}
+On each such line reduce masses proportionally if needed to cap the total at \(\lambda\,84.7/60=1.99892\). These lines partition the sites. For \(t=6(x+y)\) the uncapped mass on a line of the retained parity is \(\lambda L(t)/60+O(1/n)\). Each cell contributes a triangular function supported over two units of \(t\), peaking at its center intercept. Thus \(L\) is piecewise linear between integers, with values from \(0\) through \(12\) given by
+\[
+  0,\ 0,\ 54,\ 87,\ 74,\ 73,\ 78,\ 69,\ 46,\ 31,\ 20,\ 9,\ 0.
+\]
+\newpage
+\hd{6\quad Counting earlier pairs}
+The retained intercepts are spaced \(12/n\) apart. The total mass removed is
+\[
+ \frac{\lambda n}{720}\int_0^{12}(L(t)-84.7)_+\,dt+O(1),
+ \qquad
+ \int_0^{12}(L(t)-84.7)_+\,dt
+   =\frac{2.3^2}{2}\left(\frac1{33}+\frac1{13}\right)=\frac{12167}{42900}.
+\]
+It remains to control \(R_v\). Capping can only decrease this sum, so use the uncapped masses.
+
+For a direction \(d\) with \(\|d\|_\infty=1\), set
+\[
+ f_w(d)=\int_{\R}\rho(w+td)\,\mathbf1_{\{|w+td-c_0|\ge|w-c_0|\}}\,dt,
+ \qquad
+ J(w)=\int_{-1}^1\!\left(f_w((1,u))^2+f_w((u,1))^2\right)du .
+\]
+By [3, Lemma 5], \(J(w)<3.28\) uniformly. On a primitive direction \(e\) of height \(h\), set \(\theta_e=1\) for two odd components and \(\theta_e=1/2\) otherwise. Earlier sites have total mass \(\lambda\theta_e f_w(e/h)/h+O(1/n)\) on that line. This follows by summing along the retained progression, since the cell boundaries and circle cut it into boundedly many pieces and ties contribute at most two sites. The contribution to \(R_v\) is at most half the square of this mass. The cross terms and squared errors sum to \(O(1)\) over \(O(h)\) directions at each \(h\le n\).
+
+\sub{The parity factor}
+For either angular integrand \(g(u)\) in \(J\), the bounded variation estimate of [3, \S4] gives
+\[
+ \sum_{h\le n}\frac1{h^2}
+ \sum_{\substack{|b|\le h\\(b,h)=1}}g(b/h)
+ =\frac{\log n}{\zeta(2)}\int_{-1}^1 g(u)\,du+O(1).
+\]
+The bound is uniform because for fixed \(t\), changing \(u\) crosses only boundedly many cell edges and circle intersections. Restricting \(h,b\) to odd integers multiplies the leading coefficient by \(1/3\). Indeed, insert the Möbius divisor sum for coprimality with \(h=dj,\ b=da\), all odd. Summing over odd \(a\) gives \((j/2)\int g+O(1)\), and the odd harmonic sum contributes another factor \(1/2\). The coefficient is \(\frac14\sum_{d\ {\rm odd}}\mu(d)/d^2=1/(3\zeta(2))\). The errors are bounded since \(\sum_d(1+\log d)/d^2\) converges.
+
+Hence the factor for \(\theta_e^2\) is \(1/3+(2/3)/4=1/2\). Counting each direction up to sign, with harmless duplication at the diagonals, yields
+\[
+ R_v\le\frac{3\lambda^2}{2\pi^2}J(w_v)\log n+O(1).
+\]
+The coefficient is below \(0.99953<1-2\eta\). The criterion now gives Theorem 2, since \(\lambda(541-12167/42900)/720=1368607247/1287000000\). \(\square\)
+
+\newpage
+\hd{Verification and sources}
+\sub{Reproducing the finite checks}
+Keep \texttt{check.py} and \texttt{extra.py} in the same directory and run \texttt{python3 check.py} with assertions enabled. Both files use only the Python standard library. The checker uses rational intervals for algebraic constants, and rational arithmetic throughout the six large certificates. It prints the remaining pairs \((s,n)\) and the six margins on page 5.
+
+The code checks numerical inequalities in the arguments, including the jumps, finite covers, continued fractions and arithmetic of the lower bound. It takes the continuum certificate in [1] and the sweep criterion and angular estimate in [3] as inputs. It does not rerun the original authors' computer calculations or the searches for individual exact board sizes. The exact board data on page 1 are illustrative.
+
+\sub{Preprints}
+\lead{[1]}Thomas Prellberg, \emph{No-three-in-line sets on the checkerboard grid},
+\link{https://arxiv.org/abs/2605.09215v2}{arXiv:2605.09215v2} (2026). See Theorems 1 and 3, Conjecture 2 and \S4.2.
+
+\lead{[2]}Jujhar Aujla, Thomas Prellberg and Nirvair Sandhu,
+\emph{Moment Obstructions and Continuum-to-Discrete Bounds for Checkerboard No-Three-in-Line Sets},
+\link{https://arxiv.org/abs/2609.12340v2}{arXiv:2609.12340v2} (2026). See \S5 for the transfer from a continuous cover.
+
+\lead{[3]}Thomas Prellberg, \emph{A discrete wavefront construction for the no-three-in-line problem},
+\link{https://arxiv.org/abs/2612.12629v1}{arXiv:2612.12629v1} (2026). See Theorem 2, equation (10), \S4 and Lemma 5.
+
+\sub{Related computations}
+\lead{[4]}\link{https://github.com/Grisha-Pochuev/monochromatic-no-three-in-line-solver}{Grisha-Pochuev, \emph{Exact Solutions for the Monochromatic No-Three-in-Line Problem on Checkerboard Grids}}. See the \(17\times17\) record.
+
+\lead{[5]}Robin L\"obbecke, computer-assisted proof for \(n=24\),
+\link{https://doi.org/10.5281/zenodo.25693897}{Zenodo 25693897} (2026).
+
+\lead{[6]}Seth Christopher, \emph{Two exact values for the checkerboard no-three-in-line problem},
+\link{https://doi.org/10.6084/m9.figshare.35477218.v1}{Figshare 35477218, version 1} (2026). See the \(n=26\) and \(n=31\) constructions and upper certificates.
+
+\lead{[7]}Xun Luo, \link{https://github.com/Master-LX/checkerboard-no-three-in-line-n22}{\emph{Exact Resolution of \(\D(22)=33\), Symmetry Inversion at \(n=24\), and Hybrid Quadrature Dual Bounds for Checkerboard No-Three-in-Line Sets}} (2026). See Theorem 6.1 for even boards.
+
+\lead{[8]}Robin L\"obbecke, \link{https://github.com/robin1409/checkerboard-lp}{\emph{The four-direction checkerboard LP}} (28 December 2026). See the main theorem for the coefficient \(40-25\alpha\).
+
+\lead{[9]}Alswek123, \link{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/followup/checkerboard/results.md}{\emph{The checkerboard problem}}. See the \link{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/followup/checkerboard/wide/signed.md}{integer bound} and \link{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/main/followup/mono/angle160}{sweep with coefficient 1.148101801}. These reports were located after the initial draft. Their formal proofs have not been independently replayed here.
+
+\end{document}

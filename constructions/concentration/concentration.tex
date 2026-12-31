@@ -1,0 +1,388 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=16pt]{geometry}
+\usepackage{fontspec,tikz,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\IfFileExists{fonts/Serif700.ttf}{
+\setmainfont{Serif400.ttf}[Path=fonts/,BoldFont=Serif700.ttf,ItalicFont=Italic400.ttf]
+\setsansfont{PS400.ttf}[Path=fonts/,BoldFont=PS700.ttf]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}}
+\definecolor{ink}{HTML}{302F2B}
+\definecolor{sage}{HTML}{405F51}
+\definecolor{fog}{HTML}{EBEFE8}
+\definecolor{umber}{HTML}{974D37}
+\definecolor{paper}{HTML}{FCFAF5}
+\pagecolor{paper}
+\hypersetup{colorlinks=true,urlcolor=sage,pdftitle={Concentration on the checkerboard}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sage}Discrete geometry\enspace / \enspace Checkerboard no-three-in-line}
+\fancyhead[R]{\small\sffamily\color{umber}RESEARCH DRAFT}
+\fancyfoot[L]{\small\sffamily\color{sage}Concentration\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sage}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{ink}\fontsize{21}{26}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sage}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{umber}#1.}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\e}{\varepsilon}
+\newcommand{\DM}{D_e(M,N)}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\begin{document}\color{ink}
+\pdfbookmark[0]{Concentration on the checkerboard}{overview}
+\hd{Concentration on the checkerboard}
+Let $S_n$ be a set of sites on one color of $\{0,\ldots,n-1\}^2$
+with no three collinear. Color means the parity of $x+y$. Suppose
+\[
+  |S_n|=\alpha n+o(n),\qquad \alpha=1.57682339687\ldots
+\]
+where $\alpha$ is the middle root of $401x^3-1744x^2+2240x-768$.
+This includes any sequence attaining at least $\lfloor\alpha n\rfloor-1$
+by the known upper bound [1,2]. The existence of such a sequence is open.
+
+\boxit{\textbf{Theorem 1.} Suppose a bounded number of modular curves
+of bounded degree cover all but $o(n)$ sites of $S_n$. Each may use
+a different prime $q\ge n$. Then at least \textbf{63 nonlinear
+components} are needed for all large $n$. In particular any one
+nonzero polynomial covering that many sites has degree at least 126.}
+
+\begin{center}
+\begin{tikzpicture}[x=5.1cm,y=5.1cm]
+\fill[fog] (0,0)--(1,1)--(0,1)--cycle;
+\draw[ink!60] (0,0) node[below]{\small $0$}--(1,1) node[right]{\small $(1,1)$}--(0,1) node[left]{\small $1$}--cycle;
+\draw[fill=sage!46,draw=sage] (0,.661402)--(0,.423177)--(.179836,.243341)--(.179836,.724907)--(.063505,.724907)--cycle;
+\draw[fill=sage!46,draw=sage] (.243341,.243341)--(.542289,.542289)--(.359672,.724907)--(.243341,.724907)--cycle;
+\draw[fill=umber!72,draw=umber] (.179836,.904743)--(.211588,.872990)--(.243341,.904743)--(.243341,1)--(.179836,1)--cycle;
+\node at (.096,.503) {$B$};
+\node at (.344,.538) {$B$};
+\draw[umber] (.243341,.938)--(.373,.938) node[right]{$A$};
+\node[anchor=west,text width=9.0cm,align=left] at (1.29,.50) {\small
+\textbf{Where the sites must lie.} Fold the board by all eight square
+symmetries. The axes of this diagram are distances from the nearest
+edges, scaled to $[0,1]$ and ordered as $r\le s$.\\[5pt]
+The small region $A$ occupies about $1.41\%$ of the board.
+It must contain about $16.1\%$ of the points in the limit.
+The density requirement rises further along its lower left edge.};
+\end{tikzpicture}
+\end{center}
+\boxit{\textbf{Theorem 2.} For all sufficiently large $n$, at least
+25 disjoint pairs of $S_n$ share one nonzero displacement $v$ with
+$\|v\|_\infty\le 6\sqrt n$. After any deletion of at most $.019n$
+sites, there are still 21 disjoint pairs with a common nonzero
+displacement of length at most $n^{2/3}$ in this norm.}
+
+Section 6 gives a separate finite result. On the $28$ by $28$ board
+even a legal 40-set must have three pairs with a common short
+displacement. The large-board thresholds above are not effective.
+
+{\small\color{sage}Research draft for independent review. Developed with
+OpenAI Codex. Theorem 1 uses published and preprint estimates on curves.
+Theorem 2 uses an exact area certificate. No claim of priority.}
+\newpage
+
+\pdfbookmark[1]{1. The equality regions}{eq}
+\hd{1\quad The equality regions}
+Use centered coordinates $X=(x+1/2)/n-1/2$ and $Y=(y+1/2)/n-1/2$.
+Sort $1-2|X|,1-2|Y|$ as $r\le s$. Sorting the two diagonal arguments
+$1-|X+Y|$ and $1-|X-Y|$ gives
+\[
+                 z=(r+s)/2,\qquad w=1-(s-r)/2.
+\]
+Unit area on the square becomes $2\,dr\,ds=4\,dz\,dw$ on the folded
+domain. Give each point mass $1/n$ and take any weak limit $\mu$.
+
+\sub{The four prices}
+Use the parameters and proof in [2, Sections 4--6], based on [1,3].
+For the positive root $t$ of $t^3+12t^2+24t-18=0$, put
+\[
+\begin{aligned}
+ p&=(411-252t-34t^2)/1203=1-\alpha/2, &
+ h&=(342-438t-40t^2)/1203,\\
+ g&=(450+690t+74t^2)/1203, &
+ a&=h/2,\\
+ c&=(1+p)/2-h, & d&=(1+p)/2+h .
+\end{aligned}
+\]
+Here $h=.06350478436\ldots$. By [2] each site costs at least $T$,
+with total capacity price $\alpha nT+O(1)$. Thus unused capacity
+and excess have total cost $o(n)$. The limiting measure is carried
+by the equality set. The combined $z,w$ marginal is $4\,du$ on
+$[p,1]$. The combined $r,s$ marginal is $4\,du$ on $[0,g]$ and
+at most $4\,du$ elsewhere. Indeed positive-price intervals are full
+in the limit, and each family has two slots per level with signed
+spacing $2/n$ before folding. In particular no endpoint has mass.
+
+\sub{How equality restricts location}
+The measure is supported on the union of two regions $A$ and $B$.
+\[
+\begin{array}{ll}
+ A:\ c\le z\le w\le d, & |r-p|\le a,\quad s\ge1-2h,\\
+ B:\ p\le z\le c,\quad d\le w\le1, &
+ s\le g,\quad |r-p|,|s-p|\ge a .
+\end{array}
+\]
+Here are details using the notation of [2]. In the local case
+$z\ge c-.05,\ w\le d+.05$, each correction $-R$ is nonnegative
+and strict for a negative input. Equality in the affine bound forces
+$z,w\in[c,d]$ and $Q(r)=W(r)$, hence $|r-p|\le a$. Also $s=1+z-w$.
+
+In the other case the two gains $G(z-c),G(d-w)$ must vanish.
+Indeed [2] has no loss if $s\le\ell+k$. Above this, its estimates
+are strict, since for $r\le\ell+k<s$ one has
+$s-\ell<v_*+k$ by $j-.05<k$. The other large-argument bounds
+are already strict. Thus $z\le c,\ w\ge d$, and both axial prices
+equal $V_0$. This forces the axial conditions in $B$ except possibly
+at the null level $\ell+k$. Also $z\ge p$ by the signed bound.
+\newpage
+
+\pdfbookmark[1]{2. The narrow band}{band}
+\hd{2\quad The narrow band}
+The mass of $A$ is $4h$ because it accounts for both diagonal
+incidences in $[c,d]$, and $B$ accounts for none there up to endpoints.
+In $(z,w)$ coordinates $A$ is the ordered half of the square
+$[c,d]^2$ cut by $|z+w-1-p|\le h/2$. Its area in the original
+board is $7h^2/2$.
+
+Let $0<\delta\le h/2$. On $A$, $w\ge(c+d-h/2)/2=c+3h/4$.
+Hence every incidence in $(c,c+\delta)$ is a $z$ incidence there.
+Writing $u=z-c$, we have
+\[
+          0<u<\delta,\qquad d-h/2-u\le w\le d .
+\]
+This band $R_\delta$ has mass and area
+\[
+      \mu(R_\delta)=4\delta,\qquad
+      |R_\delta|=4\int_0^\delta(h/2+u)\,du=2\delta(h+\delta).
+\]
+Its boundary is null for $\mu$ by the four marginal bounds. The
+density required on shrinking bands tends to $2/h>31.49$.
+
+\sub{A test for candidate sets}
+Suppose candidate sites $C_n$ satisfy, for each fixed polygon $R$
+in the square or finite union of such polygons,
+\[
+   \#(C_n\cap R)/n\le \tfrac12\Lambda_n |R|+o(1),             \tag{1}
+\]
+in centered coordinates, with $\Lambda_n$ bounded. It follows that
+\[
+  |S_n\setminus C_n|/n\ \ge\
+         4\delta-\Lambda_n\delta(h+\delta)-o(1).               \tag{2}
+\]
+The bound holds along the whole sequence by compactness, since it
+holds for every weak limit. It also holds if a matched site must
+only be within $o(n)$ grid steps of a distinct candidate. Use a fixed
+enlargement in (1), then shrink it to the closed band.
+
+\boxit{Covering all but $o(n)$ sites requires
+$\liminf\Lambda_n\ge4/h=62.987\ldots$. For $\Lambda_n\le62$,
+$\delta=1/2000$ in (2) forces more than $.000015n$ missed sites
+for all large $n$.}
+
+For another useful test, $|A\cup B|<.31616$ by the polygon check
+in Section 5. Thus at most $(.15808\Lambda_n+o(1))n$ sites can be
+covered. This bound uses a shrinking neighborhood of the entire
+support, and is stronger for small $\Lambda_n$.
+\newpage
+\pdfbookmark[1]{3. Modular curves}{mod}
+\hd{3\quad Modular curves}
+Fix $\kappa>0$. Use nonzero equations over prime fields with primes
+$q\ge\kappa n$ and bounded total degree across the list. Repeated
+factors may be dropped. Count the distinct geometrically irreducible
+nonlinear components defined over the ground field of each equation,
+and put
+\[
+                        \Lambda_n=\sum_C n/q_C .
+\]
+This allows unrelated coefficients and primes, varying with $n$.
+We impose no condition that the reductions avoid modular triples.
+
+\sub{Components with negligible contribution}
+A component not defined over the ground field shares all its rational
+points with a distinct conjugate, hence has $O(1)$ rational points
+by Bézout. Each has $O_\kappa(1)$ lifts. A line contributes only
+$O_\kappa(\sqrt n)$ selected sites. Indeed evaluating $as+bt$ on
+a direction $(s,t)$ for $0\le a,b\le\lfloor\sqrt q\rfloor$ gives a
+collision modulo $q$. Subtraction gives a nonzero normal of size
+at most $\sqrt q$. Its integer values on the line occupy one residue
+over a range of length at most $2n\sqrt q$. Each value holds at most
+two sites. These negligible contributions may be discarded before
+applying (2) to the original sites.
+
+\sub{Nonlinear components}
+For $\kappa n\le q\le n^{3/2}$ use the standard box estimate as
+in [4, Section 9], separately on the two parity classes of $(x,y)$
+making up one color. For each fixed axis-parallel rectangle $R$,
+the number of candidate sites on one component is
+\[
+              \frac{n^2 |R|}{2q}+O_{D,\kappa}(\sqrt q\log^2(2q)).
+\]
+Here $D$ bounds the degrees. Indeed split coordinate progressions of
+step two into $O_\kappa(1)$ injective pieces. Each has normalized
+Fourier $\ell^1$ norm $O(\log(2q))$ by the geometric series.
+At zero frequency use Hasse--Weil on the normalization, allowing
+$O_D(1)$ exceptional points. At nonzero frequency the linear phase
+has pole degree between 1 and $D<q$ and cannot be an Artin--Schreier
+difference plus a constant. Bombieri's bound [5] gives $O_D(\sqrt q)$.
+The error is $o(n)$. Outer approximation by fixed rectangular meshes
+gives (1) on polygons.
+
+For $q>n^{3/2}$ use Le Quang-Ham [6, Corollary 8.3] with the board
+$Q$ in the field and $P=Q+Q$. Every $u\in C\cap Q$ gives $n^2$
+incidences $(u+y,y)\in P\times Q$ with difference in $C$. Thus
+\[
+        n^2 |C\cap Q|\ll_D n^{8/3}+n^2+n^4/q=o(n^3).
+\]
+This proves (1) for the nonlinear components in all ranges. For
+$q\ge n$ each summand in $\Lambda_n$ is at most one. Equation (2)
+proves Theorem 1. In particular a single geometrically irreducible
+nonlinear component over such a prime covers at most
+$(.15808+o(1))n$ sites of a near-optimal set.
+\newpage
+
+\pdfbookmark[1]{4. Counting repeated differences}{dif}
+\hd{4\quad Counting repeated differences}
+Write $r_U(v)$ for the number of ordered pairs in $U$ with
+difference $v$. Pairs with one fixed $v\ne0$ in $S_n$ are disjoint,
+since otherwise three sites would be collinear. We use the translate
+count of [7] with a spatial weight.
+
+Let $F$ be the step function of Section 5, with $F\le53$. It satisfies
+for every limit $\mu$ of Section 1
+\[
+ \int F\,d\mu\ge A_0,\qquad
+ \int_{A\cup B} F_+^2\,dX\,dY\le B_0,\qquad
+ \frac{2A_0^2}{B_0}>24.09,\quad
+ \frac{2(A_0-53\cdot .019)^2}{B_0}>20.                       \tag{3}
+\]
+Here $A_0>12$ and $F_+=\max(F,0)$. Take any subset $U\subset S_n$
+after at most $\rho n$ deletions, with $\rho=0$ or $.019$.
+Take $T'$ to be the even-color shifts in $\{0,\ldots,t-1\}^2$,
+$1\ll t=o(n)$, $k=|T'|$ and $N(b)=\#\{(u,a)\in U\times T':u+a=b\}$.
+
+\sub{The weighted second moment}
+Take a fixed closed polygonal neighborhood of $A\cup B$ on the
+board, relative to the square, and set $f=F_+$ inside it and zero
+elsewhere. The jumps of $F$ have limiting mass zero by line capacity.
+So does the edge of the square. All but $o(n)$ original points lie
+in the neighborhood and avoid every jump and board edge by more
+than the shift range. Hence
+\[
+                  \sum_b N(b) f(b)\ge nk(A_0-53\rho-o(1)),
+\]
+using centered coordinates for $f$. Here each omitted point costs
+at most 53 before multiplication by $k$. Sum $f^2$ on the original
+color only. Its sum divided by $n^2$ tends to half the area integral,
+by Riemann sums. Apply Cauchy--Schwarz and then shrink the neighborhood.
+Counting the same pairs of translates in two ways gives
+\[
+ \frac{|U|}{k}+\sum_{v\ne0}\frac{r_U(v)r_{T'}(v)}{k^2}
+       =\frac{\sum_b N(b)^2}{k^2}
+       \ge\frac{2(A_0-53\rho)^2}{B_0}-o(1).                   \tag{4}
+\]
+
+For no deletions use $t=\lfloor6\sqrt n\rfloor$. Then $|U|/k\to
+\alpha/18<.09$. Since $\sum_v r_{T'}(v)=k^2$, some shift occurs
+at least 25 times. In fact $\sum_{v\ne0:r_{T'}(v)>0}(r_U(v)-24)_+
+\ge(.09-\alpha/18-o(1))k>.04n$ since $r_{T'}\le k$.
+For $\rho=.019$ use $t=\lfloor n^{2/3}\rfloor$, so $|U|/k=o(1)$.
+Even any bounded number of exceptional shifts then contributes $o(1)$.
+This proves Theorem 2.
+\newpage
+\pdfbookmark[1]{5. Checking the weight}{wt}
+\hd{5\quad Checking the weight}
+Form the four arguments $u=|3X\pm Y|,|X\pm3Y|$ and set
+\[
+           F=\phi(r)+\phi(s)+\psi(z)+\psi(w)+\sum_u\eta(u).
+\]
+Each $u$ has marginal at most $2\,du$ since before taking absolute
+values it has spacing $2/n$ on one color and capacity two.
+The three rows of \texttt{weights100.txt}, divided by $10^5$, are
+the heights of $\phi,\psi,\eta$ on consecutive intervals from left
+to right. Use zero outside the listed grids. Values at jumps are
+immaterial. Use the rounded values
+\[
+       \bar p=.21158830157,\quad \bar h=.06350478437,\quad
+       \bar g=.72490691406 ,
+\]
+and form $\bar a,\bar c,\bar d$ by the formulas in Section 1.
+
+\begin{itemize}
+\item For $\phi$ use all hundredths in $[0,1]$ plus
+$\bar p\pm\bar a,\bar g,1-2\bar h$.
+\item For $\psi$ use $\bar p,\bar c,\bar d,1$ and all multiples
+of $1/200$ between $\bar p$ and 1.
+\item For $\eta$ use $-4,1.10,1.12,1.14,1.155,1.165,1.18,1.19,
+1.205,1.22,1.235,1.25,1.27,4$. The extreme intervals have height zero.
+\end{itemize}
+Since $\bar p>p,\ \bar g<g,\ \phi\le0$ beyond $\bar g$ and $\eta\le0$,
+the marginal conditions give the first bound of (3) with
+$A_0=4\int\phi+4\int\psi+8\int\eta$.
+
+\sub{Integer polygon integration}
+The verifier \texttt{audit.py} clips the rounded regions by the
+grid lines. In folded coordinates the four extra arguments are
+\[
+  (4-3r-s)/2,\quad(2-3r+s)/2,\quad(4-r-3s)/2,\quad|2+r-3s|/2.
+\]
+The final absolute value may be omitted since a negative input has
+magnitude at most $1/2$ where $\eta=0$. Each polygon contributes
+its doubled area times the square of the positive part of its height.
+Coordinates are scaled by $240\cdot10^{11}$ and all divisions at
+intersections are checked. The verifier adds $.0001$ to the sum
+in original units to obtain $B_0$.
+
+Indeed each initial parameter error is below $10^{-11}$ by rational
+bisection. The region change lies in at most 14 strips of half-width
+$2\cdot10^{-11}$ about axial or diagonal levels. Each projection of
+area has density at most 4. Thus the area error is below $3\cdot10^{-9}$
+and multiplying by $53^2$ still fits the allowance. The 9,336 cells
+give area $.3161546752\ldots$, $A_0=12.04747\ldots$ and the two
+ratios in (3) exceed $24.0947$ and $20.2351$, respectively.
+\newpage
+
+\pdfbookmark[1]{6. A finite check}{short}
+\hd{6\quad A finite check at side 28}
+\boxit{\textbf{Proposition.} Every legal set of 40 points on one
+color at side 28 has three disjoint pairs with the same nonzero
+displacement of Euclidean length at most $\sqrt{80}$. For a legal
+43-set, at least 20 unordered pairs in excess of two per displacement
+up to sign are forced within this distance.}
+
+Reflect a coordinate if necessary to use the even color $P$.
+Now take the 37 even shifts $T'$ of squared norm at most 20.
+For $m=40,43$ use the respective file \texttt{weights40.txt}
+or \texttt{weights43.txt}. Divide by $10^5$. The first row is a
+nonnegative weight $w$ on the 111 lines indexed from zero by
+\[
+     (x+y)/2,\quad 41+(x-y)/2,\quad 55+x,\quad 83+y .
+\]
+The second gives $y_b$ in lexicographic order on $P+T'$. For
+$0\le N(b)\le m$ the integer inequality
+\[
+ N(b)(N(b)-1)\ge y_b N(b) -
+           \max_{j=0,\ldots,m}\{jy_b-j(j-1)\}
+\]
+is immediate. Assign each site $u$ the score
+$\sum_{a\in T'} y_{u+a}+\sum_{L\ni u} w_L$.
+Sum the $m$ smallest scores, subtract $2\sum_Lw_L$ by line capacity,
+and subtract all the displayed maxima. The resulting lower bound on
+$\sum_b N(b)(N(b)-1)=\sum_{v\ne0}r_U(v)r_{T'}(v)$ is
+$2783.30440$ for 40 sites and $3811.04486$ for 43 sites, checked
+by \texttt{finitecheck.py}. Each exceeds $2\cdot37\cdot36=2664$.
+Since $\max_{v\ne0}r_{T'}(v)=30$, the 43-site excess up to sign
+is at least $\lceil(3811.04486-2664)/60\rceil=20$.
+
+\sub{Sources}
+{\small\raggedright
+[1] T. Prellberg, \href{https://arxiv.org/abs/2605.09215v2}{\emph{No-three-in-line sets on the checkerboard grid}}, Section 4.\par
+[2] \emph{Dyadic obstructions on the checkerboard}, companion note,
+Sections 4--6. See also \emph{Residue pairs on a near-optimal checkerboard}.\par
+[3] Alswek123, \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/cd104994c78e1ee00438546f65556e89fe9f1cdb/followup/checkerboard/wide/signed.md}{\emph{A strict integer bound on the checkerboard}}, Sections 1--2.\par
+[4] Alswek123, \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/cd104994c78e1ee00438546f65556e89fe9f1cdb/followup/arcs/curves/box.tex}{\emph{Primes at least as large as the board}}.
+We use its box count without imposing the arc condition.\par
+[5] E. Bombieri, \href{https://doi.org/10.2307/2373048}{\emph{On exponential sums in finite fields}},
+Amer. J. Math. 88 (1966), Theorem 5.\par
+[6] Le Quang-Ham, \href{https://arxiv.org/abs/2609.33327v1}{\emph{A planar algebraic Zarankiewicz theorem over prime fields}}, Corollary 8.3, preprint.\par
+[7] Alswek123, \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/cd104994c78e1ee00438546f65556e89fe9f1cdb/followup/mono/conic.md}{\emph{The sharp single-conic coefficient on a checkerboard}},
+using the translation method of J. Cilleruelo.\par}
+\end{document}

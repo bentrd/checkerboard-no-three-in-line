@@ -1,0 +1,171 @@
+% Typeset from the project root using python3 paper/build.py.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=24mm,bottom=22mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,xcolor,graphicx,booktabs}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{153832}
+\definecolor{sea}{HTML}{076C58}
+\definecolor{orange}{HTML}{B23E18}
+\definecolor{light}{HTML}{EAF3EE}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={The monochromatic no-three-in-line number of the 25 by 25 grid}}
+\setlength\parindent{0pt}
+\setlength\parskip{8pt}
+\setlength\abovedisplayskip{4pt}
+\setlength\belowdisplayskip{4pt}
+\setlength\emergencystretch{1.5em}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\fontsize{21}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\lead}[1]{\textbf{\textcolor{sea}{#1.}}\enspace}
+\newcommand{\barhead}[1]{{\small\sffamily\bfseries\color{sea}#1}}
+\newcommand{\source}[2]{\href{#1}{\textcolor{sea}{#2}}}
+\pagestyle{empty}
+\raggedbottom
+\begin{document}
+\color{ink}
+\fontsize{12}{16}\selectfont
+\input{totals.tex}
+\titleline{How many points fit on one color?}
+\begingroup\setlength{\fboxsep}{10pt}
+\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep}{
+\lead{Result}On either color of a \(25\times25\) checkerboard, the largest set of square
+centers with no three on any straight line has exactly \(\mathbf{38}\) points.}}\endgroup
+
+The coordinates run from \(-12\) to \(12\) in both directions. The color of \((x,y)\)
+is \(p=(x+y)\bmod 2\). The two colors have different sizes, so we handle them
+separately. There is no restriction on the slope of a forbidden line.
+
+\begin{center}
+\includegraphics[width=\linewidth]{boards.pdf}
+\end{center}
+
+\lead{Constructions}For each list below, include the 19 listed points and their
+negatives. The origin is at the center, with the positive \(y\)-axis upward.
+
+\input{points.tex}
+
+\lead{Verification}The script \texttt{verify.py} checks that the points are distinct,
+in bounds and of the indicated color. For each of the \(\binom{38}{3}=8{,}436\)
+triples \(a,b,c\) in each construction, it checks \(\det(b-a,c-a)\ne0\).
+
+\lead{Upper bound}It suffices to exclude a set of 39, since every larger set
+would contain such a subset. Adapting the signed line weights and search in
+\source{https://doi.org/10.5281/zenodo.25693897}{L\"obbecke's \(24\times24\) proof},
+we reduce the problem to 33 pairs of diagonal counts, then exhaust all
+placements consistent with them. The selected points need not have any symmetry.
+
+\newpage
+\titleline{From 39 points to 85 pairs of counts}
+\lead{Line weights}For \(x=k\) and \(y=k\) use the weight \(A(|k|)\).
+For \(x+y=k\) and \(x-y=k\) use the signed weight \(B(|k|)\).
+The \(A\) columns run from 0 to 12. The \(B\) columns run from \(p\) to
+\(24-p\) in steps of two, since other diagonals contain no eligible cells.
+\begin{center}
+\setlength\tabcolsep{3.45pt}
+\footnotesize
+\begin{tabular}{cccrrrrrrrrrrrrr}
+\toprule
+\(p\)&\(d\)& &\multicolumn{13}{c}{Weights in order of increasing absolute offset}\\
+\midrule
+0&234&\(A\)&0&0&0&0&0&3&8&15&24&35&48&63&80\\
+ &&\(B\)&138&136&130&120&106&93&80&66&48&26&0&$-30$&$-64$\\[3pt]
+1&62&\(A\)&0&0&0&0&0&2&3&6&8&12&15&20&24\\
+ &&\(B\)&35&34&32&29&25&22&18&13&7&0&$-8$&$-17$&\\
+\bottomrule
+\end{tabular}
+\end{center}
+Direct substitution at each eligible cell verifies the covering inequality
+\[
+  A(|x|)+A(|y|)+B(|x+y|)+B(|x-y|)\ge d.
+\]
+Let \(L\) run over the four families, with weight \(w_L\) and occupancy
+\(n_L\le2\). Define the cell excess to be the left side minus \(d\).
+For a proposed set \(S\) of 39 points we obtain the identity
+\[
+  \underbrace{2\sum_L \max(w_L,0)-39d}_{\text{available slack}}
+  =\sum_{q\in S}\operatorname{excess}(q)
+  +\sum_L\big(2\max(w_L,0)-n_L w_L\big).
+\]
+Every term on the right is nonnegative. A positive weight charges each
+vacancy, and a negative one charges each occupied slot. The slack is
+\(9200-39\cdot234=74\) on color 0 and \(2440-39\cdot62=22\) on color 1.
+The respective outer weights are 80 and 24, so all four sides must each
+contain two points. Replacing 39 by 40 gives negative slack on both colors.
+
+\lead{Diagonal counts}Write \(U_k\) for the count on \(x+y=k\) and \(V_k\)
+for that on \(x-y=k\). For each family enumerate strings of counts in increasing
+order of signed \(k\). Counts range from 0 to 2, capped also by the line length,
+and sum to 39. Discard a string as soon as its charges exceed the slack.
+Keep pairs for which the two charges together fit the slack.
+
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+Color&Strings&Ordered pairs&Symmetry classes&After shifts\\
+\midrule
+0&46&316&42&15\\
+1&50&324&43&18\\
+\bottomrule
+\end{tabular}
+\end{center}
+The transformations \((x,y)\mapsto(-y,-x),(y,x),(x,-y)\) respectively
+reverse \(U\), reverse \(V\), or exchange the strings. They preserve the board,
+the color and collinearity. Keep one representative under these operations.
+The check in \texttt{audit\_inputs.py} counts orientations before taking the quotient.
+
+\newpage
+\titleline{Pruning placements without losing a solution}
+\fontsize{11.55}{15.45}\selectfont
+\lead{Translated weights}Once \(U,V\) are fixed we can choose any nonnegative
+column and row prices \(a_x,b_y\), signed diagonal prices \(t_i,z_j\), and
+integer \(d\) such that \(c(x,y)=a_x+b_y+t_{x+y}+z_{x-y}-d\ge0\).
+For column and row occupancies \(n_x,m_y\), summing gives
+\[
+\begin{split}
+ R&=2\sum_x a_x+2\sum_y b_y+\sum_i U_i t_i+\sum_j V_j z_j-39d\\
+  &=\sum_{q\in S} c(q)+\sum_x(2-n_x)a_x+\sum_y(2-m_y)b_y.
+\end{split}
+\]
+If \(R<0\), discard the pair. If \(c(q)>R\), delete \(q\). Any column or row
+with price exceeding \(R\) must be full.
+
+\lead{Reproducing the 49 tests}For each \((h,k)\in\{-3,\ldots,3\}^2\),
+use the table for color \((p+h+k)\bmod 2\), including its \(d\).
+Set \(a_x=A(|x+h|)\) and \(b_y=A(|y+k|)\). Extend \(A\) to \(12+r\)
+by \(A(12)+r(A(12)-A(11))+r(r+1)\) for \(r>0\). Initialize \(z_j\)
+to \(\max(0,B(|j+h-k|))\) within the table and \(-100\) outside it.
+Then, over cells of the original color, set in this order
+\[
+ t_i=\max_{x+y=i}(d-a_x-b_y-z_{x-y}),\qquad
+ z_j=\max_{x-y=j}(d-a_x-b_y-t_{x+y}).
+\]
+The second maximum guarantees the covering inequality. Take the union of
+deletions and forced lines over the tests. For the search keep one system
+minimizing \(R/d\). Assign each forced interior line price \(R+1\), which
+preserves the identity on any solution since that line has no vacancy.
+
+\lead{Exhaustion}The diagonal strings and the four sides give exact demands.
+Each interior row or column has capacity two. After choosing a cell remove
+it, every cell on a saturated line, and every remaining cell collinear with
+the new point and any earlier one. The last rule uses all Euclidean directions.
+
+For any line let \(f\) be its free cell count and \(m\) its remaining demand
+or capacity. Reject if \(f<m\) on an exact line. Subtract the chosen cell
+costs from \(R\), then charge every interior line of price \(a\) for
+\(\max(0,m-f)\) unavoidable vacancies. Reject negative remainder \(r\).
+Every further point of a solution must cost at most \(r\). This limit can only
+decrease because each \(m-f\) is nondecreasing. Indeed, choosing a point decreases the free count on
+each incident line by at least as much as its capacity decreases. Exclusions
+only decrease the free count. An interior line with \(a>0\)
+must still supply at least
+\(\max(0,\min(m,f)-\lfloor r/a\rfloor)\) points.
+
+Choose a line needing \(e>0\) more points, using \(e=m\) on exact lines.
+Such a line exists before depth 39 because the diagonal demands sum to 39
+in each family. Of its \(f\) available cells, the first one chosen in any
+completion lies among the first \(f-e+1\). Branch over precisely these choices,
+excluding earlier candidates from later branches. Thus induction on the
+remaining depth covers every completion.
+\newpage
+\titleline{Computational record}
+\input{record.tex}
+\end{document}

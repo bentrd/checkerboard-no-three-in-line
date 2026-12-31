@@ -1,0 +1,378 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=16pt]{geometry}
+\usepackage{fontspec,tikz,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\IfFileExists{fonts/Serif700.ttf}{
+\setmainfont{Serif400.ttf}[Path=fonts/,BoldFont=Serif700.ttf,ItalicFont=Italic400.ttf]
+\setsansfont{PS400.ttf}[Path=fonts/,BoldFont=PS700.ttf]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}}
+\definecolor{ink}{HTML}{302F2B}
+\definecolor{sage}{HTML}{405F51}
+\definecolor{fog}{HTML}{EBEFE8}
+\definecolor{umber}{HTML}{974D37}
+\definecolor{paper}{HTML}{FCFAF5}
+\pagecolor{paper}
+\hypersetup{colorlinks=true,urlcolor=sage,pdftitle={Two translations of a modular hyperbola}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sage}Discrete geometry\enspace / \enspace Checkerboard no-three-in-line}
+\fancyhead[R]{\small\sffamily\color{umber}RESEARCH DRAFT}
+\fancyfoot[L]{\small\sffamily\color{sage}Independent translations\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sage}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{ink}\fontsize{21}{26}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sage}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{umber}#1.}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\e}{\varepsilon}
+\newcommand{\DM}{D_e(M,N)}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\Fbar}{\overline{\mathbb F}_p}
+\newcommand{\T}{\operatorname{Tr}}
+\newcommand{\inv}{\mathrm{inv}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Dl}{\mathcal D}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\VV}{\mathcal V}
+\begin{document}\color{ink}
+\pdfbookmark[0]{Two translations of a modular hyperbola}{p1}
+\hd{Two translations of a modular hyperbola}
+\boxit{\textbf{Theorem.} For each fixed $0<c<3/4$, a positive lower density of
+integers $n$ admit at least $n+c\log_2 n$ points on each specified
+checkerboard color of $\{0,\ldots,n-1\}^2$ with no three collinear.
+The two colors are considered separately.
+Section~5 extends this to every $c<c_*\simeq 0.75448695649$.}
+
+The proof finds a placement for every sufficiently large prime $p$ and
+then uses a sieve to count board sizes. The gain comes from allowing
+\emph{independent translations} before cutting off rows and columns.
+The main input is Deligne's weight bound on a curve. An argument using
+division by two on a Jacobian supplies the necessary nonvanishing of
+local monodromy.
+
+\sub{The geometric construction}
+Use the \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/cd104994c78e1ee00438546f65556e89fe9f1cdb/followup/mono/conic.md}{single-conic construction} with shifts. On a $2p$ square, where $p$ is an odd prime, take all sites of one
+color satisfying
+\[
+             (x+a)^2-(y+b)^2=k\pmod p,\qquad k\in\Fp^*.
+\]
+There are $p-1$ modular solutions by the factorization of the left side.
+Each has four lifts, two of each color. The selected sites are legal.
+Indeed, an integer line has a primitive integer equation that reduces
+to a line modulo $p$. That line meets the conic in at most two points,
+as is also clear from the form $uv=k$. If two lifts on our color
+coincide modulo $p$, their two coordinate differences have absolute
+value $p$. They are on a line of slope $1$ or $-1$, which has at most
+one intersection with this conic modulo $p$. A third lift of that
+intersection on this color is impossible.
+
+Write $\chi$ for the quadratic character, including $\chi(0)=0$.
+Let $m<p$ and $H=\{0,\ldots,m-1\}$. Independent choices of $a,b$
+make the last $m$ column residues and last $m$ row residues any
+two intervals $x+H$ and $y+H$ modulo $p$. The discarded sizes on
+either specified color are bounded in sum by
+\[
+  \sum_{i\in H}\big(1+\chi((x+i)^2-k)\big)+
+  \sum_{j\in H}\big(1+\chi((y+j)^2+k)\big).
+\]
+For each square root along a single line, exactly one lift has the
+specified color. Intersections between deleted lines can be charged
+twice. At most four tests vanish, since each equality is quadratic
+in the distinct residues. With $d$ positive signs, the crop therefore
+keeps at least $2p-6-2d$ points of each color on side $2p-m$.
+
+\newpage
+\pdfbookmark[0]{2   The character sums}{p2}
+\hd{2\quad The character sums}
+Assume $1\le m$ and $2m^2<p$. Write $U$ for the affine $k$-line with
+$0$ and all $\pm d^2/4$ for $1\le d<m$ removed. Its complement in
+the projective line has at most $2m$ geometric points. For $I\subset H$
+put
+\[
+  g_I(z)=\prod_{i\in I}(z+i),\qquad
+  S_I(k)=\sum_{x\in\Fp}\chi\left(\prod_{i\in I}((x+i)^2-k)\right).
+\]
+In particular $S_\varnothing=p$. For nonempty $I$ we have
+\begin{equation}
+  \left|\sum_{k\in U(\Fp)} S_I(k)\right|\ll m^2p . \tag{1}
+\end{equation}
+Indeed, writing $\chi_2$ for the quadratic character on
+$\mathbb F_{p^2}$ gives
+\[
+ 2\sum_{k\in\Fp} S_I(k)
+   =\left(\sum_{z\in\Fp}\chi(g_I(z))\right)^2
+    +\sum_{z\in\mathbb F_{p^2}}\chi_2(g_I(z)).
+\]
+The first term parametrizes $k=t^2$ with $t\in\Fp$ using $z=x\pm t$.
+The second parametrizes $t^p=-t$ using $z=x+t$ and the norm identity
+$\chi_2=\chi\circ N$. Every nonzero $k$ occurs twice, and $k=0$
+occurs once in each term. Apply the Weil bound for the squarefree
+polynomial $g_I$ over both fields and remove $O(m)$ exceptional values.
+
+\textbf{Mixed estimate.} For nonempty $I,J$ with
+$\max(|I|,|J|)\ge 3$,
+\begin{equation}
+  \left|\sum_{k\in U(\Fp)} S_I(k) S_J(-k)\right|
+    \ll m^3p^{3/2}. \tag{2}
+\end{equation}
+When $1\le |I|,|J|\le 2$, the ordinary Weil bound at each good $k$
+gives $O(p^2)$ for this sum.
+
+\sub{Cohomological interpretation}
+Over $U$ take the smooth proper family of double covers
+\[
+       C_{I,k}\colon w^2=\prod_{i\in I}((X+i)^2-k).
+\]
+Its branch points are distinct and the two points at infinity are
+rational. Its genus is $r-1$, $r=|I|$. Let $\VV_I$ denote its first
+cohomology sheaf with $\Q_2$ coefficients. We use smooth proper base
+change and the weight-one purity of first cohomology. The point count
+gives
+\[
+   S_I(k)=-1-\T(\operatorname{Frob}_k\mid\VV_I),
+\]
+with geometric Frobenius. Let $\VV_J^-$ denote the corresponding
+pullback by $k\mapsto-k$. We prove in Section~3 that
+$\mathcal F=\VV_I\otimes\VV_J^-$ is tame and its geometric dual has no
+invariant vectors.
+
+\newpage
+\pdfbookmark[0]{The mixed estimate}{p3}
+\hd{The mixed estimate}
+Poincar\'e duality then gives $H_c^2(U_{\Fbar},\mathcal F)=0$,
+and $H_c^0$ vanishes because $U$ is connected and nonproper and the
+sheaf is lisse. If $s$ geometric points were removed from the
+projective line, the tame Grothendieck--Ogg--Shafarevich formula gives
+\[
+   \dim H_c^1(U_{\Fbar},\mathcal F)=(s-2)\operatorname{rank}\mathcal F
+       \le 8m^3.
+\]
+The sheaf is pure of weight two. Deligne's weight bound
+(Weil II, Theorem 3.3.1) puts the absolute values of the Frobenius
+eigenvalues here at most $p^{3/2}$. The trace formula proves (2)
+for the product of the two traces. The two single traces and constant
+from expanding the product of the character sums cost only
+$O(mp^{3/2})$ by the ordinary Weil bound.
+
+\sub{3\quad The local argument}
+All geometric arguments are over $\Fbar$. The Kummer sequence identifies
+$H^1(C,\Z_2(1))$ with the $2$-adic Tate module of its Jacobian.
+Tate twists are trivial for geometric monodromy, and the Weil pairing
+identifies this representation with its dual over $\Q_2$.
+Pass to the double cover $k=t^2$, which is \emph{\'etale over $U$}.
+It suffices to rule out invariants on this cover. The $2r$ branch
+sections of the first family have coordinates $\alpha_{i,\pm}=-i\pm t$.
+Those of the second have coordinates $-j\pm\sqrt{-1}\,t$.
+
+For clarity, on a split double cover $w^2=\prod_{a}(X-\alpha_a)$
+of degree $2r$ the $2$-torsion classes of the Jacobian are even subsets
+$E$ of branch labels modulo complementation. The class for $E$ has
+divisor
+\[
+  D_E=\sum_{a\in E}W_a-\frac{|E|}{2}(\infty_++\infty_-),
+   \qquad W_a=(\alpha_a,0).
+\]
+Twice this divisor is the divisor of the product of the factors in $E$.
+The full set gives the divisor of $w$, and symmetric difference gives
+addition. No proper nonempty $E$ gives a principal divisor, since
+its product would have to be a square up to a constant in the
+geometric function field. In the quadratic extension adjoining $w$,
+a base-field element becomes a square only if it or its quotient by
+$w^2$ is already a square. Simple zeros or poles exclude both cases.
+These classes account for all $2^{2r-2}$ geometric points of order
+dividing two.
+
+Consequently geometric monodromy on the Tate module is trivial modulo
+two after the quadratic base change. The kernel of reduction modulo
+two in $\operatorname{GL}_d(\Z_2)$ is pro-$2$. Thus wild inertia, a
+pro-$p$ group, acts trivially, also at infinity. This remains true
+downstairs because the cover has degree two and $p$ is odd.
+
+\newpage
+\pdfbookmark[0]{Excluding a fixed vector}{p4}
+\hd{Excluding a fixed vector}
+We may assume $r=|I|\ge 3$, interchanging the families and replacing
+$k$ by $-k$ if needed. At $t_0=(i-j)/2\ne0$ for $i,j\in I$,
+the sections $-i+t$ and $-j-t$ meet to order one. All simultaneous
+collisions at this parameter are disjoint pairs, with no triple.
+At least one branch point is unpaired. Otherwise the proper nonempty
+set $I\subset\Fp$ would be invariant by translation by $2t_0\ne0$.
+The second family is smooth here, since an equality
+$(i-j)^2=-(b-c)^2$ modulo $p$ for two nonzero differences of
+magnitude at most $m-1$ contradicts $2m^2<p$.
+
+Suppose a nonzero vector of the rational Tate module of the first
+family is fixed by all these inertia groups, one choice of paths
+being made to the geometric generic point. Scale it by a power of
+two to be integral and primitive. Its reduction modulo two is a
+nonzero class $D_E$, with $E$ independent of the paths because
+all branch sections are labeled globally. Its reduction modulo four
+is an inertia-invariant half of that class at each such place.
+In particular $D_E$ is divisible by two in the Jacobian over
+$K=\Fbar((t-t_0))$, whose absolute Galois group is local inertia.
+
+\sub{Divisibility and colliding roots}
+We claim that a colliding pair cannot be separated by $E$.
+If one were separated, replace $E$ by its complement if necessary
+so that an unpaired label $v$ lies outside $E$. Let $u$ be the member
+of the separated pair outside $E$. The rational function
+\[
+   f=(X-\alpha_u)/(X-\alpha_v),\qquad
+   \operatorname{div}f=2(W_u-W_v),
+\]
+has no zeros or poles on the support of $D_E$. If $[D_E]$ were
+twice a $K$-rational divisor class, $f(D_E)$ would be a square in
+$K$. Indeed, a rational point at infinity identifies rational
+Jacobian points with degree-zero divisor classes over $K$.
+Choose a representative $D$ of the half avoiding $W_u,W_v$
+by the moving lemma on a smooth curve. Write
+$D_E=2D+\operatorname{div}h$. Then Weil reciprocity gives
+\[
+   f(D_E)=f(D)^2 h(\operatorname{div}f)
+          = f(D)^2\left(h(W_u)/h(W_v)\right)^2,
+\]
+where evaluation on closed points uses norms. On the other hand
+\[
+          f(D_E)=\prod_{a\in E}
+              \frac{\alpha_a-\alpha_u}{\alpha_a-\alpha_v}
+\]
+has valuation one, since $u$ meets exactly its partner in $E$,
+transversely, and $v$ is unpaired. This is impossible.
+
+All pairs $(i,+),(j,-)$ with $i\ne j$ thus have the same membership
+at their two ends. Their graph is $K_{r,r}$ minus a perfect matching,
+connected for $r\ge 3$. This forces $E$ empty or full, contrary to
+primitivity. The second family has trivial inertia at all places
+used in this argument. Expanding a fixed tensor in any basis of the
+second factor would give fixed vectors in the first factor, which we
+just excluded. This also applies to the geometric dual as required.
+
+\newpage
+\pdfbookmark[0]{4   Counting the sides}{p5}
+\hd{4\quad Counting the sides}
+Fix $0<\beta<3/4$ and let $m=\lfloor\beta\log_2 p\rfloor$.
+Sum the product of all $2m$ factors $(1-\chi)/2$ from the first page
+over $x,y\in\Fp$, $k\in U(\Fp)$. Its constant term is
+$4^{-m}p^2|U(\Fp)|$. After factoring out $4^{-m}$, the remaining
+terms are bounded in total by
+\[
+   O\left(2^m m^2p^2 + m^4p^2 + 4^m m^3 p^{3/2}\right)
+      =o(p^3).
+\]
+The first term uses (1) with one empty subset. The second handles
+both nonempty subsets of sizes at most two. The last uses (2).
+A positive product excludes all positive signs. Thus for every
+large prime $p$ we have at least $2p-6$ points on side $2p-m$.
+
+\sub{Positive lower density}
+For $0<c<\beta$ pad this board to any integral side $n$ with
+\[
+  2p-m\le n\le 2p-6-c\log_2(2p).
+\]
+To see positive lower density, take $X/4<p<X/3$. The interval for
+each such prime has length $\asymp\log X$ and lies in $[1,X]$.
+For their multiplicity function $M(n)$ we have
+$\sum M(n)\gg X$ by the prime number theorem. Only pairs of primes
+at gaps $d\ll\log X$ can give intersecting intervals.
+The standard upper-bound sieve for prime pairs gives, uniformly for
+positive even $d\ll\log X$,
+\[
+  \#\{p\le X\colon p,p+d\text{ prime}\}
+  \ll \frac{X}{\log^2 X}
+  \prod_{\substack{q\mid d,\ q>2\\ q\text{ prime}}}
+                 \left(1+\frac{1}{q-2}\right).
+\]
+The product has bounded mean, by expanding over squarefree divisors
+and using $\prod_{q>2}(1+1/(q(q-2)))<\infty$ over primes.
+Odd gaps do not occur in the range. Each intersection contributes
+$O(\log X)$, so $\sum M(n)^2\ll X$ including the diagonal.
+Cauchy--Schwarz gives $\gg X$ distinct sides at most $X$.
+
+\newpage
+\pdfbookmark[0]{5   A distance test}{p6}
+\hd{5\quad A distance test}
+Here is a refinement using the idea of the Elias bound from coding theory.
+Set $N=2m$, choose $a=1/240$, let $w=\lfloor aN\rfloor$ and let
+$B=\binom Nw$. Identify a sign string with its set $S$ of positive
+positions. Write $R(S)$ for the number of ordered pairs of $w$-subsets
+having symmetric difference $S$, and set
+\[
+  F(S)=\left(1+2w(1-w/N)-|S|\right)R(S).
+\]
+Two independent uniform $w$-subsets have mean distance $2w(1-w/N)$.
+Hence the mean of $F$ over the whole cube equals $\mu=B^2/2^N$.
+A positive value requires $|S|<1+2a(1-a)N$.
+Use the multilinear extension when some tests vanish. This averages
+over completions by signs, so positivity still bounds the actual
+number of positive signs.
+
+For a function $G$ on the cube, write
+$\widehat G(T)=2^{-N}\sum_S(-1)^{|S\cap T|}G(S)$.
+Equivalently one can use the signs themselves as coordinates, changing
+some coefficient signs. Each coefficient of $R$ in the displayed convention
+is $2^{-N}(\sum_{|A|=w}(-1)^{|A\cap T|})^2$.
+Thus $\|\widehat R\|_1=R(\varnothing)=B$.
+The linear factor multiplying $R$ has coefficient norm $O(N)$ since
+$|S|$ is a sum of $N$ coordinate indicators. Products correspond to
+convolution, so $\|\widehat F\|_1\ll NB$.
+Also each coefficient of $F$ has magnitude at most $O(N)\mu$, by
+$|F|\ll NR$ and $\sum_S R(S)=B^2$.
+
+\sub{How many signs can fail?}
+Put $H_2(a)=-a\log_2 a-(1-a)\log_2(1-a)$. Replacing the product in
+Section~4 by this test gives a main term $\mu p^2|U(\Fp)|$. The
+unmixed and small exceptional terms cost
+$O(\mu N(2^m m^2+m^4)p^2)$, and (2) bounds the remaining terms by
+$O(NB m^3p^{3/2})$. Since $B=2^{NH_2(a)+O(\log N)}$, the errors are
+$o(\mu p^3)$ for $m=\lfloor\beta\log_2 p\rfloor$ with
+\[
+        0<\beta<\frac{3/4}{1-H_2(a)}<1 .
+\]
+The crop has size at least $2p-8-8a(1-a)m$ on side $2p-m$.
+Using this decreased size for the upper interval endpoint in
+Section~4 proves the density conclusion for every
+\[
+      c<c_*:=\frac{(3/4)(1-8a(1-a))}{1-H_2(a)}
+         =0.75448695649\ldots .
+\]
+
+
+\smallskip
+{\small\color{sage}Research draft for independent review. This is a result about an explicit family. The larger, probabilistic lower bounds are asymptotically stronger. The construction here does not settle the proposed lower bound $\lfloor\alpha n\rfloor-1$.}
+\newpage
+\pdfbookmark[0]{Appendix   The prime pair estimate}{p7}
+\hd{Appendix\quad The prime pair estimate}
+Here are details of the sieve bound on page 5. We give the usual Selberg argument to make the uniformity in $d$ explicit. Let $d$ be positive and even, $z=X^{1/12}$. For a squarefree $r$, let $\rho(r)$ count solutions of $n(n+d)\equiv0\bmod r$. The function is multiplicative, with $\rho(q)=1$ for primes dividing $d$ and $2$ for the others. Write
+\[
+  f(r)=\rho(r)/r,\quad
+  h(r)=\prod_{q\mid r}\frac{f(q)}{1-f(q)},\qquad G=\sum_{r\le z} h(r).
+\]
+All indices in the sums below are squarefree. Denote the M\"obius function by $\mu$. Choose weights supported on $r\le z$ by
+\[
+  \lambda_r f(r)=\frac{\mu(r)}G\sum_{\substack{a\le z\\r\mid a}} h(a).
+\]
+Then $\lambda_1=1$, $|\lambda_r|\le r$, and divisor inversion gives
+$\sum_{r\le z,\,a\mid r}\lambda_r f(r)=\mu(a)h(a)/G$.
+For prime pairs with $n>z$, only the first weight contributes to $\sum_{r\mid n(n+d)}\lambda_r$. Square and sum over all $1\le n\le X$. The main term divided by $X$ is
+\[
+ \sum_{r,s}\lambda_r\lambda_s f([r,s])
+ =\sum_{a\le z}\frac1{h(a)}
+       \left(\sum_{a\mid r}\lambda_r f(r)\right)^2=\frac1G.
+\]
+This uses $1/f((r,s))=\sum_{a\mid(r,s)}1/h(a)$, with $(r,s)$ the gcd and $[r,s]$ the lcm. The error is at most
+$\sum_{r,s\le z}rs\,\rho([r,s])=O(z^6)$, and $n\le z$ costs at most $z$.
+
+\sub{Lower bound on the denominator}
+Restrict to products of primes $q\le y=z^{1/8}$. Under weights proportional to $h$, such a random product contains $q$ with probability $f(q)$. The expected logarithm of the product is at most $2\sum_{q\le y}(\log q)/q=(2+o(1))\log y$ by the prime number theorem. Thus at least half the total weight lies on products at most $z$. Consequently
+\[
+ G\ge\frac12\prod_{q\le y}(1-f(q))^{-1}
+ \gg(\log y)^2
+ \prod_{\substack{q\mid d\\q>2}}\left(1+\frac1{q-2}\right)^{-1}.
+\]
+Indeed for $q>2$ the factor for $q\nmid d$ is at least $(1-1/q)^{-2}$, and for $q\mid d$ it is reduced by the displayed ratio. The product of $(1-1/q)^{-1}$ dominates the harmonic sum through $y$. This proves the claimed bound.
+\end{document}

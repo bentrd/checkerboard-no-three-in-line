@@ -1,0 +1,481 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=22mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{blue}{HTML}{143147}
+\definecolor{sea}{HTML}{006656}
+\definecolor{fog}{HTML}{E8F4F0}
+\definecolor{slate}{HTML}{486174}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={Dyadic obstructions on the checkerboard}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}Discrete geometry\enspace / \enspace Checkerboard no-three-in-line}
+\fancyhead[R]{\small\sffamily\color{sea}RESEARCH DRAFT}
+\fancyfoot[L]{\small\sffamily\color{slate}Dyadic obstructions\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{blue}\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\Z}{\mathbb Z}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\begin{document}
+\pdfbookmark[0]{Dyadic obstructions on the checkerboard}{overview}
+\hd{Dyadic obstructions on the checkerboard}
+Let $S$ be a set of sites on $\{0,\ldots,n-1\}^2$ of one color
+$x+y\equiv e\pmod 2$, where $e\in\{0,1\}$. Assume at most two sites
+on each row, column and diagonal of slope $\pm1$. A \emph{legal} set
+has no three collinear in any direction. Put
+\[
+ u=(x+y-e)/2,\qquad v=(x-y-e)/2.
+\]
+These coordinates identify the infinite lattice of this color with
+$\Z^2$. Split the sites by the parity of $u$. A secant of one part
+can forbid sites in the other part. How many such interactions must
+a large set have?
+
+Write $\alpha=1.5768233968\ldots$ for the middle root of
+$401z^3-1744z^2+2240z-768$. Set $A=\alpha/2$, $M=An$ and, for $n$
+large, choose the power of two $q$ with $M/4<q\le M/2$.
+For a pair write $\Delta u,\Delta v$ for the coordinate differences.
+Let $\nu_2$ denote the exponent of two, with $\nu_2(0)=+\infty$.
+
+\boxit{\textbf{Theorem 1.} Suppose $|S|=\alpha n+o(n)$ as
+$n\to\infty$. There are
+pairwise disjoint pairs of sites satisfying
+\[
+ 2\mid\Delta u,\qquad q\mid\Delta v,\qquad
+ \nu_2(\Delta u)\le\nu_2(\Delta v).                            \tag{1}
+\]
+One can take at least $((3A-2)/20-o(1))n$ pairs in \emph{each} parity
+class of $u$ and restrict $|\Delta v|$ to $0,q,2q,3q$. If $S$ is
+legal, the open segments of these pairs force vacancies of the opposite
+$u$ parity on at least $((3A-2)/80-o(1))n$ distinct $v$ levels.
+The conclusions hold separately with $u$ and $v$ interchanged.}
+
+For large $n$ this gives more than $n/28$ pairs in total and,
+for legal sets, vacancies on more than $n/220$ levels. These levels
+can contain selected sites elsewhere. Some of the forced vacancies
+may come from diagonal pairs with $\Delta v=0$.
+
+If $|S|\ge\lfloor\alpha n\rfloor-1$, the lower bounds become
+$(3A-2)n/20-O(\sqrt n)$ pairs per parity and, for legal sets,
+$(3A-2)n/80-O(\sqrt n)$ affected levels.
+
+\sub{A consequence for constructions}
+One way to avoid mixed triples is to require that no segment
+joining two sites of one part has an intervening site of the
+chosen color and opposite $u$ parity, selected or otherwise. Theorem 2 bounds this
+construction by $1.575n+O(1)$.
+
+The unrestricted question of attaining $\lfloor\alpha n\rfloor-1$
+sites for every $n\ge6$ remains open. Any family meeting that target
+would satisfy the hypothesis of Theorem 1 by the upper bound proved
+here. Such a family would settle the limiting conjecture in [1].
+
+{\small\color{slate}Research draft for independent review. Developed
+with OpenAI Codex. The four-direction prices come from [2]. The
+proofs below include the required price estimates. No claim of priority.}
+\newpage
+
+\pdfbookmark[1]{1. Comparing two diagonal counts}{section1}
+\hd{1\quad Comparing two diagonal counts}
+Center the coordinates by putting
+\[
+ U=u-(n-1-e)/2,\qquad V=v+e/2 .
+\]
+Then $|U|+|V|\le(n-1)/2$. Call a level of $u$ or $v$ \emph{central}
+if its centered coordinate is in $[-M/2,M/2)$. There are $M+O(1)$
+central levels in each family.
+
+Consider a subset $C$ of a single $u$ parity. On each central
+$u$ level of that parity set a target of two points. On each central
+$v$ level set a target of one point. All other targets are zero.
+Let $D(C)$ be the sum over both families of the absolute differences
+between actual and target counts, level by level. Both families
+have total target $M+O(1)$. Put
+\[
+                      \beta=(3A-2)/5=0.0730470\ldots .
+\]
+\boxit{\textbf{Lemma.} If no pair in $C$ satisfies (1), then
+$D(C)\ge\beta n-O(1)$. The estimate is uniform in the color and
+the chosen parity.}
+
+The targets reflect two facts. Near the upper bound, almost all
+central $u$ levels carry two points. A part containing no pair of
+type (1) can use any $v$ level only once. The lemma quantifies the
+conflict between these requirements.
+
+\sub{Grouping the levels}
+Take $s=q$ or $s=2q$. For distinct points of $C$, the absence
+of (1) gives
+\[
+     v\equiv v'\pmod s \ \Longrightarrow\
+     u\equiv u'\pmod{2s}.
+\]
+Indeed $\nu_2(u-u')>\nu_2(v-v')$ whenever $q\mid v-v'$, and
+$s$ is a power of two. Thus each occupied residue of $v$ modulo $s$
+maps to a single residue of $u$ modulo $2s$. Map the empty residues
+arbitrarily to residues of the prescribed parity.
+
+Fix one such $u$ residue. Let $a$ count its central levels and let
+$b_1,\ldots,b_l$ count the central levels in the $l$ residues of $v$
+mapped to it. Put $B=\sum b_j$. Let $d$ be the contribution to $D(C)$
+from all the levels in this group. The two actual totals agree, so
+\[
+                         d\ge |2a-B| .                         \tag{2}
+\]
+If $a=1$ and the single central level satisfies $|U|>(n-1-s)/2$,
+the available interval in $v$ there has length less than $s$.
+At most one point of each incoming residue can occur on that level.
+Write $R\le l$ for the count there and $X$ for the other points
+in the group. Then
+\[
+ d\ge (2-R+X)+(B-R-X)\ge 2+\sum_{j=1}^l(b_j-2).                \tag{3}
+\]
+\newpage
+
+\pdfbookmark[1]{2. The two dyadic scales}{section2}
+\hd{2\quad The two dyadic scales}
+Let $E_s$ be the number of groups to which (3) applies. Then
+\[
+               2E_s\ge M-n+s-2(M-2s)_+-O(1).                  \tag{4}
+\]
+Indeed the central levels of the chosen $u$ parity with
+$|U|>(n-1-s)/2$ contribute $(M-n+s)_++O(1)$ target slots.
+A level with a second central representative in its residue modulo
+$2s$ must lie in an end interval of length $(M-2s)_+$ on one side
+or the other. The target density along either interval is one slot
+per unit length up to $O(1)$ rounding.
+
+\sub{Counting residues with three central levels}
+At $s=q$ we have $a\le2$. Each $b_j$ is 2 or 3 if $M\le3q$,
+and 3 or 4 otherwise. In either case (2) bounds $d$ below by
+the number of threes in its group. For $l=1$ this follows by parity.
+For $l\ge2$ use $B\ge2l+\#\{j:b_j=3\}$ and $2a\le4$.
+An empty group contributes no threes.
+
+\lead{Case $M\le3q$}
+There are $M-2q+O(1)$ threes in total. Equation (3) adds two to
+their count in each of the $E_q$ groups. By (4),
+\[
+ D(C)\ge\max\{M-2q,3q-n\}-O(1)\ge(3M-2n)/5-O(1).
+\]
+The last step averages the two bounds with weights $3/5$ and $2/5$.
+
+\lead{Case $M>3q$}
+There are $4q-M+O(1)$ threes. Now also group at $s=2q$.
+There $b_j\in\{1,2\}$, so $d\ge\sum_j(b_j-2)$ in every group.
+Using the extra two from (3) and applying (4) gives
+\[
+ D(C)\ge M-4q+M-n+2q-O(1).
+\]
+Consequently $D(C)\ge\max\{4q-M,2M-n-2q\}-O(1)
+\ge M-2n/3-O(1)$.
+This implies the lemma since $A>2/3$.
+
+\sub{From the lemma to a matching}
+Section 6 proves that if $|S|=\alpha n+o(n)$, all but $o(n)$
+points are central in both coordinates, and each $u$ parity contains
+$M+o(n)$ points. Within either parity choose a maximal family of
+disjoint pairs satisfying (1). Delete the endpoints of its $m$ pairs,
+leaving $C$. Its $v$ levels are now distinct, since a repeated
+$v$ would give (1). No central target is exceeded, and there are only
+$o(n)$ points outside either central interval. Hence
+\[
+             \beta n-O(1)\le D(C)=2M-2|C|+o(n)=4m+o(n).
+\]
+Discarding pairs with a noncentral $v$ endpoint costs $o(n)$
+pairs. The others have $|\Delta v|<M<4q$, proving the pair count
+with the four indicated differences. More generally, deleting sites
+to eliminate (1) requires at least $(\beta/2-o(1))n$ deletions in
+each part, since the argument applies to any remaining set free of (1).
+\newpage
+
+\pdfbookmark[1]{3. Interior sites and separated sets}{section3}
+\hd{3\quad Interior sites and separated sets}
+Assume now that $S$ is legal. Combine the two matchings retained
+at the end of Section 2. This gives
+at least $(\beta/2-o(1))n$ pairs. For each pair $P,Q$, let
+$k=\nu_2(\Delta u)$. By (1) this is finite and positive, and
+$2^k\mid\Delta v$. The points
+\[
+           P+\frac{j}{2^k}(Q-P),\qquad j=1,3,\ldots,2^k-1,
+\]
+are integral in $(u,v)$, lie inside the segment and have the opposite
+$u$ parity. Each must be vacant.
+
+\sub{Counting the affected levels}
+Let $F$ consist of the residues modulo $q$ of the $v$ levels of
+these vacant sites over all the pairs. The endpoints of one pair
+have a common $v$ residue $r$. Put $h=\Delta v/2^k$. Its additive
+order in $\Z/q\Z$ divides $2^k$ because $q\mid\Delta v$.
+
+If the order is one then $r\in F$. Otherwise the odd multiples of $h$
+in the display run through exactly half the subgroup generated by $h$.
+Thus every such $r$ belongs to a coset of a subgroup in which at
+least half the residues belong to $F$.
+
+Since $q$ is a power of two, all subgroups of $\Z/q\Z$ are nested.
+Their cosets are nested or disjoint. The maximal cosets meeting the
+half-density condition are therefore disjoint and have total size
+at most $2|F|$. Each residue contains at most four central $v$ levels
+because $M<4q$. By capacity two it accounts for at most eight
+endpoints, hence at most four pairs. We obtain
+\[
+                  (\beta/2-o(1))n\le8|F|.
+\]
+There are at least $|F|$ distinct affected levels. Reflection in an
+axis interchanges the diagonal coordinates up to signs and integral
+translations. This completes Theorem 1.
+
+\sub{A restriction on each part separately}
+Take two sites of one $u$ parity. Their segment consists of
+$m=\gcd(|\Delta u|,|\Delta v|)$ primitive steps in the checkerboard
+lattice. The $u$ component $\Delta u/m$ of a step is even precisely
+when $\nu_2(\Delta u)>\nu_2(\Delta v)$. In this case the whole
+line meets the lattice only in the same parity.
+
+Conversely, an odd $u$ component forces $m$ even, since the endpoints
+share a parity. The first step reaches an opposite-parity site
+strictly inside the segment and hence on the board. Thus the
+primitive step condition is equivalent to the within-board requirement
+that the segment have no intervening checkerboard site of opposite
+$u$ parity.
+
+\boxit{\textbf{Theorem 2.} Suppose $C$ has one $u$ parity, at most
+two sites on each $u$ level and $\nu_2(\Delta u)>\nu_2(\Delta v)$
+on every pair. Then $|C|\le 63n/80+O(1)$.}
+
+The union of two legal parts satisfying this strict inequality within
+each part is legal. Any mixed triple would put an opposite-parity site
+on a line through two sites in the same part. Theorem 2 bounds the
+size of the union by $63n/40+O(1)$.
+\newpage
+\pdfbookmark[1]{4. The prices and their boundary}{section4}
+\hd{4\quad The prices and their boundary}
+We give the four-direction argument needed to finish both theorems.
+We use Prellberg's prices [1] in the parametrization of [2] at
+zero perturbation. The sign of the diagonal expression before
+truncation will account for points outside the central intervals.
+
+\sub{Parameters}
+Let $t$ be the unique root in $(.57609,.57610)$ of
+$f(t)=t^3+12t^2+24t-18$. The endpoint signs are opposite and $f$
+is increasing there. Define
+\[
+\begin{aligned}
+ p&=(411-252t-34t^2)/1203, & h&=(342-438t-40t^2)/1203,\\
+ g&=(450+690t+74t^2)/1203, & \ell&=(26976+28050t+2677t^2)/55338,\\
+ c&=(1+p)/2-h, & d&=(1+p)/2+h,\\
+ j&=1-2h-\ell, & k&=\ell-g .
+\end{aligned}
+\]
+Then $p=1-A$ and $j^2=k^2+h^2/4$. For an algebraic check, put
+$H(z)=401z^3-1744z^2+2240z-768$. Substitution gives
+\[
+\begin{aligned}
+ H(2-2p)&=\frac{64 f(t)}{4341627}
+             (4913t^3+50286t^2+53652t-275958),\\
+ j^2-k^2-h^2/4&=-2(5t-69)f(t)/83007.
+\end{aligned}
+\]
+The signs of $H$ at $0,1,2,3$ are $-,+,-,+$. The bounds below, from
+the interval for $t$, identify $2-2p$ as the middle root.
+\[
+\begin{array}{ll}
+ .21158<p<.21159, & .06350<h<.06351,\\
+ .72490<g<.72492, & .79554<\ell<.79555.
+\end{array}
+\]
+
+\sub{Two price functions on $[0,1]$}
+Put $\lambda=c-p=1-d$, $B=\lambda(2\ell-c-p)$ and
+$R(y)=\min(y,0)(\min(y,0)+j)$. The diagonal price is $P$ and
+the row or column price is $Q$, where
+\[
+\begin{aligned}
+ L(z)&=B+(\ell-p)(z-c),\\
+ P_0(z)&=L(z)-R(z-c)-R(d-z), \qquad P(z)=\max\{0,P_0(z)\},\\
+ V_0(z)&=((z-\ell)^2-k^2)/2,\\
+ W(z)&=V_0(p)+h^2/8+(p-\ell)(z-p),\\
+ Q(z)&=\max\{0,W(z),V_0(\min\{z,\ell\})\}.
+\end{aligned}
+\]
+We will use $T=2B+2h(\ell-p)+W(p)$. Directly from the parameter
+bounds, $.79<T<.81$, $.077<j<.078$ and $.070<k<.071$.
+\newpage
+
+\pdfbookmark[1]{5. The price of a single site}{section5}
+\hd{5\quad The price of a single site}
+Sort $|2x+1-n|/n, |2y+1-n|/n$ as $a\ge b$. Put
+$z=1-(a+b)/2$, $w=1-(a-b)/2$. These are the diagonal arguments
+$1-2|U|/n,1-2|V|/n$ in increasing order. The axial arguments are
+$r=z+w-1=1-a$ and $s=1+z-w=1-b$. We claim that
+\[
+               P_0(z)+P_0(w)+Q(r)+Q(s)\ge T.                   \tag{5}
+\]
+If $z\ge c-.05$ and $w\le d+.05$, all four subtracted $R$ terms
+are nonpositive since $j>.05$. In this case use
+$L(z)+L(w)+W(r)=T$.
+
+\sub{The remaining sites}
+Define $G(y)=y(y+j)-R(y)-R(2h-y)$. It vanishes on $y\le0$,
+equals $y(y+j)$ for $0\le y\le2h$, and continues linearly with
+slope $4h+2j$. Expanding both sides and using $j^2=k^2+h^2/4$
+gives
+\[
+ P_0(z)+P_0(w)+V_0(r)+V_0(s)=T+G(z-c)+G(d-w).
+\]
+For $y\le\ell+k$ we have $Q(y)\ge V_0(y)$ since $V_0\le0$
+on $[\ell,\ell+k]$. Above this threshold
+the loss from replacing $V_0(y)$ by $Q(y)$ is at most
+$(1-\ell)^2/2$. If $r>\ell+k$ then $z\ge r$ and $z-c>.31$.
+Thus $G(z-c)>(.31-.128)(.252+.154)>(1-\ell)^2$ covers both losses.
+
+Suppose $r\le\ell+k<s$. Write $v_*=\max\{z-c,d-w\}$. The smaller
+of these arguments is below $-.05$ in the remaining case. Hence
+\[
+ k<s-\ell=j+(z-c)+(d-w)\le\min\{v_*+k,v_*+j\},
+\]
+using $j-.05<k$. In particular $v_*>0$. For $v_*\le2h$ the factors
+of $2V_0(s)$ are bounded by $v_*$ and $2(v_*+j)$ respectively.
+For $v_*\ge2h$ use $G(v_*)\ge 2h(2h+j)>(1-\ell)^2/2$.
+This proves (5).
+
+In particular, truncating $P_0$ at zero yields the more informative
+inequality for the nonnegative prices
+\[
+ P(z)+P(w)+Q(r)+Q(s)
+ \ge T+(-P_0(z))_++(-P_0(w))_+ .
+\]
+An exterior point can therefore contribute to the excess in each
+of its two diagonal coordinates.
+
+\sub{A quantitative boundary estimate}
+The sign of $P_0(z)$ is the sign of $z-p$, and
+\[
+             |P_0(z)|\ge1.14\min\{|z-p|,.025\}.                \tag{6}
+\]
+Indeed for $z\le c$ we have
+$P_0(z)=(z-p)(2(\ell-p)-(z-p))$, giving the bound through
+$p+.025$. Beyond this point $P_0$ is concave on each piece cut
+at $c,d$. Its values at $c,d,1$ are all above $.25$ by substitution,
+so the endpoint bounds suffice.
+\newpage
+
+\pdfbookmark[1]{6. Total prices and concentration}{section6}
+\hd{6\quad Total prices and concentration}
+Write $I=\int_0^1P(z)\,dz$ and $J=\int_0^1Q(z)\,dz$. We verify
+\[
+                         4(I+J)=2AT.                           \tag{7}
+\]
+On $[p,1]$ the affine term of $P_0$ integrates to
+$A(B+h(\ell-p))$. The two corrections have equal integrals since
+$c-p=1-d=\lambda$. Thus
+\[
+             I=A(B+h(\ell-p))-2\lambda^3/3+j\lambda^2 .
+\]
+For $Q$, start with $V_0$ on $[0,g]$ and zero beyond. The only
+change is to replace $V_0$ by $W$ on $[p-h/2,p+h/2]$, since
+$W(z)-V_0(z)=h^2/8-(z-p)^2/2$ and $W$ decreases past $g$.
+Consequently
+\[
+                  J=(\ell^3-k^3)/6-k^2g/2+h^3/12 .
+\]
+For an explicit check, substitution gives
+\[
+  4(I+J)-2AT=-\frac{2f(t)}{99857421}
+              (12299t^3+157452t^2+410886t+151902)=0 .
+\]
+
+\sub{The four families of lines}
+A slot is one unit of the capacity of a line. Give each slot its
+nonnegative price $P$ or $Q$ at the argument of Section 5.
+In each family the signed coordinates before taking absolute values
+have spacing $2/n$ and span $[-1,1]$ up to $O(1/n)$ at the ends.
+For example $2U/n=(x+y+1-n)/n$ changes by $2/n$ between diagonal
+levels of one color. Since the prices are Lipschitz, the sum for
+one slot per level equals $nI+O(1)$ per diagonal family and
+$nJ+O(1)$ per axial family, by a Riemann sum.
+
+With two slots per level the total price is $\alpha nT+O(1)$
+by (7). Each selected point uses four slots worth at least $T$ by
+(5). This proves $|S|\le\alpha n+O(1)$.
+
+\sub{Near equality}
+If $|S|=\alpha n+o(n)$ the unused slots are worth $o(n)$.
+On either central interval, for fixed $0<\delta<.025$, a vacant
+slot with diagonal argument $z\ge p+\delta$ costs at least
+$1.14\delta$ by (6). The other central slots number $O(\delta n+1)$.
+Sending $\delta$ to zero after $n$ tends to infinity gives $o(n)$
+vacancies per central interval. Each has $2M+O(1)$ slots, so only
+$o(n)$ points are outside either interval. Each $u$ parity has
+$M+O(1)$ central slots and therefore contains $M+o(n)$ points,
+as required in Section 2.
+
+If $|S|\ge\lfloor\alpha n\rfloor-1$, the unused slots are worth
+$O(1)$. Taking $\delta=n^{-1/2}$ for sufficiently large $n$ bounds
+the vacancy and exterior counts by $O(\sqrt n)$. The only other
+losses in Sections 1--3 are bounded rounding errors, so this also
+proves the stated $O(\sqrt n)$ version of Theorem 1.
+\newpage
+
+\pdfbookmark[1]{7. The cost of separating the parts}{section7}
+\hd{7\quad The cost of separating the parts}
+Take $C$ as in Theorem 2. On each pair,
+$\nu_2(\Delta u)>\nu_2(\Delta v)$. Thus $v,x,y$ are each injective
+on $C$, since $\Delta x=\Delta u+\Delta v$ and
+$\Delta y=\Delta u-\Delta v$ have the same finite valuation
+as $\Delta v$. Give $v,x,y$ one slot per level. Give $u$ two slots
+per level of the prescribed parity and zero on the other parity.
+The total price is
+\[
+                      2n(I+J)+O(1)=AnT+O(1),
+\]
+since the $u$ levels now have twice the spacing and twice the
+multiplicity of the $v$ levels.
+
+\sub{Charging each discrepancy}
+Each unit of $D(C)$ from Section 1 is either an unused central
+diagonal slot or an occupied exterior one. A central vacancy with
+argument $z$ leaves $P_0(z)$ unused. An occupied exterior slot
+contributes $-P_0(z)$ to the excess above $T$ guaranteed in Section 5.
+The two gains add for a point exterior in both coordinates. Thus
+each discrepancy costs at least $|P_0(z)|$, including zero cost for
+a boundary argument equal to $p$.
+
+By the lemma there are at least $\beta n-O(1)$ such units. For
+$0\le t'\le.025$ at most $4nt'+O(1)$ units can have $|z-p|\le t'$.
+Indeed each diagonal family has two boundary regions, each of
+length $nt'$ in its integer coordinate. The parity condition on
+$u$ balances its doubled capacity.
+
+By (6) each unit costs at least $1.14\min\{|z-p|,.025\}$. Integrate
+the count with $|z-p|>t'$ up to $\beta/4<.025$ to obtain
+\[
+ (An-|C|)T\ge
+  1.14n\int_0^{\beta/4}(\beta-4t')\,dt'-O(1)
+      =1.14n\beta^2/8-O(1).
+\]
+As $.78841<A<.78842$ and $T<.81$,
+\[
+           A-\frac{1.14\beta^2}{8\cdot .81}
+           <.7875=\frac{63}{80}.
+\]
+This proves Theorem 2.
+
+\sub{Sources}
+{\small\raggedright
+[1] Thomas Prellberg, \emph{No-three-in-line sets on the checkerboard
+grid}, Conjecture 2 and Section 4.\par\nobreak
+\url{https://arxiv.org/abs/2605.09215v2}
+
+[2] \emph{A strict integer bound on the checkerboard}, Sections 1--2.
+Alswek123 repository, 14 Dec 2026.\par\nobreak
+\url{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/followup/checkerboard/wide/signed.md}\par
+}
+\end{document}

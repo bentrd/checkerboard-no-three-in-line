@@ -1,0 +1,39 @@
+\fontsize{11.35}{14.75}\selectfont
+All 33 searches finished with zero hits at depth 39. The table gives the
+zero-based profile ID, the initial search budget \(R\) and recursive visits.
+The IDs are local to each color. The total is \textbf{\visits\ visits}.
+
+\begin{center}
+\fontsize{10.5}{12.2}\selectfont
+\renewcommand{\arraystretch}{1.05}
+\input{table.tex}
+\end{center}
+
+\lead{What was counted}For the 31 nonzero IDs, \texttt{search.c} starts at
+the empty board. For ID 0 on each color, \texttt{fast.c} additionally removes
+unaffordable candidates after each choice. At depth six it numbers the
+arrivals starting from zero and follows a branch in job \(j\) exactly when
+its number is \(j\) modulo 64. Every job reaches the same frontier of 6,822
+arrivals on color 0 or 3,929 on color 1. All 64 residues were run on each.
+The counts include the repeated visits above these frontiers.
+
+\lead{Unsplit check}Running \texttt{search.c} on all 33 cases gives the same
+conclusion. ID 0 takes 742,227,308 visits on color 0 and 408,032,047 on
+color 1. This alternative record shares the other 31 cases with the table.
+Use \texttt{-{}-unsplit} with \texttt{-{}-full} to replay it.
+
+\lead{Replay}The companion archive contains the integer input tables, C17
+source, Python verifier and all 159 result rows. Run
+\texttt{python3 replay.py -{}-full -{}-jobs 4} to reconstruct and verify the
+inputs and repeat the searches with scalar code. The run without
+\texttt{-{}-full} only checks the constructions, arithmetic, input and log
+coverage, positive controls and three sample trees. The totals alone cannot
+certify an exclusion.
+
+\lead{Provenance}This computer-assisted proof draft was developed with
+OpenAI Codex. It has not been peer reviewed. The line-cover method follows
+\source{https://arxiv.org/abs/2605.09215}{Prellberg} and
+\source{https://github.com/cohenmax95/checkerboard-no-three-in-line-n24}{Cohen}.
+The signed weights and search adapt
+\source{https://github.com/robin1409/checkerboard-no-three-in-line-24}{L\"obbecke's M24 code}
+under its MIT license. The result here only concerns the single-color problem.

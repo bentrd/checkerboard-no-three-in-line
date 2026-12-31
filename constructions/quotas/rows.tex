@@ -1,0 +1,271 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=22mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{blue}{HTML}{143147}
+\definecolor{sea}{HTML}{006656}
+\definecolor{fog}{HTML}{E8F4F0}
+\definecolor{slate}{HTML}{486174}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={Two sites on every prescribed row}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}Discrete geometry\enspace / \enspace Checkerboard no-three-in-line}
+\fancyhead[R]{\small\sffamily\color{sea}RESEARCH DRAFT}
+\fancyfoot[L]{\small\sffamily\color{slate}Arbitrary rows\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{blue}\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\D}{D_{\rm mono}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\link}[2]{\href{#1}{#2}}
+\newcommand{\e}{\varepsilon}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}[1]{{\bf1}_{\{#1\}}}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\Gg}{\mathcal G}
+\newcommand{\mmm}{\mathcal M}
+\begin{document}
+\hd{Two sites on every prescribed row}
+
+Choose either checkerboard color on $\{0,\dots,n-1\}^2$. A placement is legal when no three of its sites lie on a straight line.
+
+\boxit{\textbf{Theorem.} For all sufficiently large $n$, specify any family of at most $\lfloor n/10\rfloor$ rows. There is a legal placement on the chosen color with exactly two sites per prescribed row and none elsewhere. Moreover there is a distribution on such placements giving each allowed site in a prescribed row the same chance as every other allowed site in its row.}
+
+The gaps between the prescribed rows can be arbitrary. The proof uses the criterion from the accompanying draft \emph{Prescribed line counts in an ordered sweep}, Sections 1--13. The present argument improves its arbitrary-row application, which used $\lfloor n/513\rfloor$ rows. It gives no effective threshold on $n$.
+
+\sub{What we need to order}
+
+The empty family is trivial. Give each site of the chosen color on each prescribed row mass $x_i$ equal to two divided by its row's color population. Thus $x_i=4/n+O(n^{-2})$. Every nonhorizontal line has mass at most $0.4+o(1)$. The prescribed rows have quota two each.
+
+Order the supported sites in groups. Each row has a final group, its batch, of mass bounded below by a positive constant. Its remaining sites are singleton groups preceding its batch. Write $j\prec i$ if the group of $j$ strictly precedes that of $i$. By the criterion it suffices to find such an order with
+\[
+ R_v=\sum_{\substack{j\prec i\prec v\\j,i,v\text{ collinear}}}x_j x_i
+          \le (1-\e)\log n
+\]
+for every supported site $v$, for some fixed $\e>0$.
+
+\lead{Method} We build the order backwards. On each step we can remove a thin vertical strip of one row. The three choices of pivot row in a collinear triple share a geometric bound. Summing this bound reduces the problem to estimating the effect of common divisors of row spacings.
+
+{\small\color{slate}Research draft for independent review. Developed with OpenAI Codex. The accompanying proof of the probabilistic criterion is a mathematical dependency. This result leaves the proposed general lower bound on total size unresolved.}
+
+\newpage
+\hd{1\quad Moving one row at a time}
+
+Use horizontal coordinates divided by $n$. Fix $\delta=1/M$ for a large constant integer $M$. Each active row $i$ retains the interval $[0,w_i)$, initially $[0,1)$. In a reverse step take $[w_i-\delta,w_i)$ in a chosen row. On the first visit to that row remove the strip as one batch of mass $2\delta+O(1/n)$. On later visits remove its sites singly in arbitrary order. A row is dropped when its interval is empty.
+
+Let $A$ be the set of active row numbers, $r=|A|\ge1$. For any $a<b<c$ in $A$, put
+\[
+ d=\gcd(b-a,c-a),\qquad h=(c-a)/d,\qquad
+ t=(b-a)/(c-a),\qquad (u_a,u_b,u_c)=(0,t,1).
+\]
+For a pivot in row $i$ at coordinate $s$, collinearity means that the other two coordinates are $s+(u_j-u_i)z$ with $z$ the horizontal displacement from first to last. Let $D_i(s)$ be the length of the interval of $z$ allowed by the other two closed row intervals $[0,w_j]$.
+
+\sub{A shared boundary identity}
+\[
+ \sum_{i\in\{a,b,c\}}D_i(w_i)
+   =\min(w_c,w_b/t)+\min(w_a,w_b/(1-t))\le2. \tag{1}
+\]
+Indeed the area of the rectangle $[0,w_a]\times[0,w_c]$ cut by $(1-t)x+ty\le w_b$ has partial derivatives $D_i(w_i)$. For each pivot the change from $(s,z)$ to $(x,y)$ has absolute determinant one, and sections vary continuously. For the simultaneous derivative add $q>0$ to all three widths and translate both coordinates back by $q$. This leaves the upper bounds unchanged, with the two lower bounds moved to $-q$. The lower bound on the middle coordinate is automatic. The two added strips give the right side of (1) on differentiating at zero.
+
+\lead{Counting} In integer coordinates the displacements from the first site have the form $0,\ell(b-a)/d,\ell h$ for integer $\ell$, since the last two coefficients are coprime. The common color forces $\ell\equiv d\bmod 2$. Thus $z$ has spacing $2h/n$ and at most $1+nD_i(s)/(2h)$ pairs are possible.
+
+\newpage
+\hd{2\quad Reducing the risk to row spacings}
+
+Write
+\[
+        U(A)=\sum_{a<b<c\text{ in }A}\frac1h .
+\]
+For each pivot row sum $1+n\sup_s D_i(s)/(2h)$ over all its triples, taking the supremum in its rightmost strip. This bounds all nonhorizontal predecessor pairs at any site in the strip. We may include pairs in groups that will later be removed.
+
+Each $D_i$ is at most two, and has Lipschitz constant at most $2/\min(t,1-t)$ by its interval endpoints. When $\min(t,1-t)\ge\sqrt\delta$, replacing all three boundary values in (1) by strip suprema increases the sum by at most $6\sqrt\delta$.
+
+For fixed endpoints at distance $g=c-a$, the possible reduced denominators $h$ divide $g$. For each such $h$, at most $2h\sqrt\delta$ numerators have $\min(t,1-t)<\sqrt\delta$. Hence these exceptional triples contribute to $U(A)$ at most
+\[
+       2\sqrt\delta\;r\sum_{g=1}^n\tau(g)=O(\sqrt\delta\,rn\log n)
+\]
+where $\tau$ counts divisors and $\sum_{g\le n}\tau(g)=\sum_{j\le n}\lfloor n/j\rfloor$. The same count using at most $h$ numerators bounds $U(A)$ by $O(rn\log n)$.
+
+\lead{Choosing a row} Sum the pair bounds over the $r$ rows and take the smallest. Multiply by $(4/n+O(n^{-2}))^2$. The additive ones cost $O(r^2/n^2)$ after averaging. Horizontal pairs cost at most two by the row mass. Thus all sites of some eligible strip have
+\[
+     R_v\le \frac{16}{nr}U(A)+O(\sqrt\delta\log n)+O(1).             \tag{2}
+\]
+The constants are independent of $A$ and $M$.
+
+\boxit{\textbf{Arithmetic estimate.} Uniformly in nonempty $A\subseteq\{0,\dots,n-1\}$,
+\[
+ \frac{2U(A)}{nr\log n}
+ \le \frac6{\pi^2}\left(\frac1{12}+\frac{291}{240}\frac rn\right)+o(1).
+ \tag{3}
+\]
+We prove this next. The estimate itself is independent of the sweep criterion.}
+
+\newpage
+\hd{3\quad A penalty for uneven residues}
+
+For integers $z_1<\cdots<z_N$ let
+\[
+ T=\sum_{i<j<k}\frac1{z_k-z_i}.
+\]
+Fix a prime $p$ and let $n_a$ count the $z_i$ in residue $a$ modulo $p$. We claim
+\[
+  2T\le N^2-\sum_{a=0}^{p-1}(n_a-N/p)^2+O_p(N\log(2N)). \tag{4}
+\]
+We may assume $N\ge2$. Partition the integers into blocks $[jp,(j+1)p)$. For site $i$ let $m_i$ be the number of sites in its block, and set $c_i=1-m_i/p$.
+
+For $s=k-i$ the distance $z_k-z_i$ is at least $\sum_{\ell=i}^{k-1}p/m_\ell-2p$, by counting complete blocks. Both the distance and the sum are at least $s$. Apply concavity of $y\mapsto 1-1/y$ to obtain
+\[
+  1-\frac{s}{z_k-z_i}\ge
+     \frac1s\sum_{\ell=i}^{k-1}c_\ell-\frac{2p}{s}.
+\]
+The errors sum to $O_p(N\log(2N))$. As the numerator in $T$ for endpoints $i,k$ is $s-1$, we obtain
+\[
+       2T\le N^2-2\sum_{\ell=1}^N c_\ell W_\ell + O_p(N\log(2N)),
+ \qquad W_\ell=\sum_{i\le\ell<k}\frac1{k-i}.
+\]
+
+\sub{Where the cheapest weights lie}
+Put $W_0=W_N=0$. The differences $W_{j+1}-W_j=H_{N-j-1}-H_j$, with $H_j$ harmonic numbers, show symmetry and concavity. Thus in order of increasing $b_j=\min(j,N-j)$, the weights increase while $W_j/b_j$ decreases for positive $b_j$. With $\sum W_j=N(N-1)/2$ and $\sum b_j=\lfloor N^2/4\rfloor$, every prefix has at least the overall ratio of sums when its denominator is positive.
+
+The $l$ smallest distances among $j=1,\ldots,N$ sum to $\lfloor l^2/4\rfloor$. Hence the $l$ smallest weights sum to at least $l^2/2-O(N)$, also for $l=0,1$.
+
+\newpage
+\hd{4\quad From residues to a Fourier sum}
+
+Apply the weight bound to each set $\{i:c_i\ge y\}$ and integrate over $0<y\le1$. This gives
+\[
+        2\sum_i c_i W_i\ge\sum_{i,j}\min(c_i,c_j)-O(N).
+\]
+Let $v_i$ be the probability vector uniform on residues occupied in the block of $i$. Then $\sum_i v_i=(n_a)_a$. For $\mathbf u$ uniform on all $p$ residues,
+\[
+ \langle v_i-\mathbf u,v_j-\mathbf u\rangle
+ \le 1/\max(m_i,m_j)-1/p\le\min(c_i,c_j).
+\]
+Summing proves (4).
+
+\sub{Splitting the common divisor}
+Let $B_d=\sum_{a\bmod d}|A\cap(a+d\Z)|^2$ and let $\varphi$ be Euler's totient. By $\gcd(b-a,c-a)=\sum_{d\mid b-a,\ d\mid c-a}\varphi(d)$, we have
+\[
+ U(A)=\sum_{d\le n}\frac{\varphi(d)}d
+       \sum_{a\bmod d} T\big(\{(z-a)/d:z\in A\cap(a+d\Z)\}\big),
+\]
+where an empty list contributes zero and other lists are sorted. The squared residue deviations in (4) sum, for this $d$, to $B_{pd}-B_d/p$. Each list has length at most $1+n/d$. Thus the total error over $d$ is $O_p(rn)$ since $\sum_{d\le n}\log(2+2n/d)=O(n)$. This gives for each fixed $p$
+\[
+  2U(A)\le\sum_{d\le n}\frac{\varphi(d)}d
+      \left[B_d-\big(B_{pd}-B_d/p\big)\right]+O_p(rn).              \tag{5}
+\]
+
+Set $F(s)=\sum_{a\in A}\exp(2\pi ias)$ and $E_q=\sum_{0\le j<q,\ (j,q)=1}|F(j/q)|^2$, including $E_1=r^2$. Orthogonality gives
+\[
+ B_d=\frac1d\sum_{q\mid d}E_q,\qquad
+ B_{pd}-B_d/p=\frac1{pd}\sum_{\substack{q\mid pd\\ q\nmid d}}E_q.
+\]
+\newpage
+\hd{5\quad The contribution of a denominator}
+
+The coefficient of $E_q$ from the $B_d$ terms in (5) is
+\[
+ L_q=\sum_{\substack{d\le n\\q\mid d}}\frac{\varphi(d)}{d^2}
+     =\frac6{\pi^2}w_q\log n+O_q(1),
+ \qquad w_q=\frac1q\prod_{p\mid q}\frac p{p+1},
+\]
+where the product uses primes. Indeed expand $\varphi(d)/d=\sum_{l\mid d}\mu(l)/l$ with the M\"obius function $\mu$. For fixed $q$ the logarithmic coefficient is $\sum_l\mu(l)/(l\,{\rm lcm}(q,l))$. Its Euler product gives $w_q/\zeta(2)$. The harmonic sum over common multiples has error after extracting the logarithm bounded in total by
+$O_q(\sum_l(1+\log l)/l^2)$, including the tail.
+
+When $p\mid q$, the subtracted term in (5) has coefficient $(L_{q/p}-L_q)/p$. Otherwise it has coefficient zero. Average (5) with weights
+\[
+          (\lambda_2,\lambda_3,\lambda_5,\lambda_7)
+          =(63,60,18,99)/240.
+\]
+For fixed $q$ the resulting coefficient of $E_q$ is $(6/\pi^2)\rho_q\log n+O_q(1)$, where
+\[
+ \rho_q=w_q\left(1-\sum_{p=2,3,5,7}\lambda_p f_p(q)\right),\quad
+ f_p(q)=
+ \begin{cases}
+ 0 &p\nmid q,\\
+ 1 &p\mid q,\ p^2\nmid q,\\
+ 1-1/p &p^2\mid q .
+ \end{cases}
+\]
+
+\sub{Energy in the first few denominators}
+For each fixed $Q$,
+\[
+                     \sum_{q\le Q}E_q\le(n+O_Q(1))r .                 \tag{6}
+\]
+Indeed form the matrix with rows indexed by the distinct reduced fractions $t=j/q$ and entries $\exp(2\pi iat)$, $0\le a<n$. The row Gram matrix has diagonal $n$ and off-diagonal entries $O_Q(1)$ by the geometric series. Its maximum absolute row sum bounds its largest eigenvalue. Apply the matrix to the indicator of $A$.
+
+\newpage
+\hd{6\quad Uniformity and the finite calculation}
+
+\lead{The tail} For variable $M$,
+$\sum_{q\le M}E_q=O((M^2+n)r)$. The reduced fractions are separated by at least $1/M^2$ on the circle. Bound $|F|^2$ at each one by its average on a centered interval of that length plus the integral there of $2|FF'|$. The intervals have disjoint interiors. Parseval and Cauchy--Schwarz give the claim from $\|F\|_2^2=r$ and $\|F'\|_2\le2\pi n\sqrt r$.
+
+For $q>Q$ discard the subtracted terms in (5). As $L_q\le(1+\log(n/q))/q$ for $q\le n$ and vanishes thereafter, summing over $M<q\le 2M$ with $M=Q,2Q,4Q,\ldots$ bounds the tail by
+\[
+ O\left(r\sum_{M<n} (M+n/M)(1+\log(n/M))\right)
+       =O(rn+rn\log n/Q).
+\]
+Here the sum of $M(1+\log(n/M))$ is $O(n)$ by a geometric series from the largest scale down. Thus for fixed $Q\ge60$,
+\[
+  2U(A)\le\frac6{\pi^2}\log n\sum_{q\le Q}\rho_q E_q
+                 +O_Q(rn)+O(rn\log n/Q).
+\]
+
+\sub{A short certificate}
+Use $\gamma_q$ from the table, zero elsewhere.
+\[
+\begin{array}{c|rrrrrrrrrrrr}
+q&1&2&3&4&5&6&10&12&15&20&30&60\\ \hline
+\gamma_q&220&39&25&16&17&-9&-9&-8&-7&-4&3&2
+\end{array}
+\]
+We use two finite inequalities given by
+\[
+  \rho_q\le\frac1{12}+\frac{\gamma_q}{240},
+    \qquad \sum_{q\mid60}\gamma_q c_q(t)\le291,                       \tag{7}
+\]
+where $c_q(t)=\sum_{d\mid\gcd(q,t)}d\mu(q/d)$ is the Ramanujan sum. For $q>60$ the first is immediate from $\rho_q\le1/q$. Otherwise use direct substitution. The second depends only on $\gcd(t,60)$. In the order of the divisors above its left side takes values
+\[
+              111,171,243,291,291,291,291,291,273,291,291,291 .
+\]
+The file \texttt{spacings.py} performs both checks in rational arithmetic.
+
+\newpage
+\hd{7\quad Finishing the construction}
+
+By expanding the squared absolute values in $E_q$ we get
+\[
+ E_q=\sum_{a,b\in A}c_q(a-b).
+\]
+Indeed the exponential sum over reduced numerators is $c_q$ by inclusion and exclusion over common divisors. Hence (6) and (7) imply
+\[
+ \sum_{q\le Q}\rho_q E_q
+       \le\frac1{12}\big(n+O_Q(1)\big)r+\frac{291}{240}r^2.
+\]
+Insert this into the estimate of Section 6 and divide by $rn\log n$. The error is $O_Q(1/\log n)+O(1/Q)$. Choosing $Q$ large and then $n$ large proves (3) uniformly in the size and position of the active set.
+
+\sub{Why one tenth works}
+Throughout the reverse elimination $r/n\le1/10$. Combining (2) and (3), the leading coefficient before the error from strip width is at most
+\[
+  8\cdot\frac6{\pi^2}
+       \left(\frac1{12}+\frac{291}{2400}\right)
+   <\frac{24550}{24649}<0.997 ,
+\]
+using just $\pi>3.14$. First take $M$ sufficiently large that the $O(\sqrt\delta)$ contribution to the coefficient is less than $0.001$. Then take $n$ large enough to absorb the remaining errors. Every step has an eligible row with risk bounded away from $\log n$ by a fixed fraction. Reverse the resulting list of groups.
+
+The batches are disjoint, last on their own rows and of mass at least $\delta$ for large $n$. The risk, batch mass and unprescribed line bounds hold with a common fixed positive slack. Applying the criterion now gives exactly the desired row counts and inclusion probabilities. \hfill$\square$
+
+\boxit{\textbf{Scope.} This theorem guarantees two points on any given tenth of the rows. It supplies no points outside those rows. Filling a near-extremal board would require much more. In particular the row orders constructed for different families do not imply that their placements can be combined.}
+
+{\small\color{slate}The numerical coefficients were found by optimizing linear inequalities. Verification uses only the displayed table and integer arithmetic. The sweep criterion is proved separately in \texttt{quotas.pdf}. See that draft for the underlying work of T. Prellberg and the probability estimates.}
+\end{document}

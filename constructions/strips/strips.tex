@@ -1,0 +1,701 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=16pt]{geometry}
+\usepackage{fontspec,tikz,amsmath,amssymb,booktabs,xcolor,fancyhdr,titlesec,needspace,longtable,array,calc,hyperref}
+\IfFileExists{fonts/Serif700.ttf}{
+\setmainfont{Serif400.ttf}[Path=fonts/,BoldFont=Serif700.ttf,ItalicFont=Italic400.ttf]
+\setsansfont{PS400.ttf}[Path=fonts/,BoldFont=PS700.ttf]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}}
+\definecolor{ink}{HTML}{302F2B}
+\definecolor{sage}{HTML}{405F51}
+\definecolor{fog}{HTML}{EBEFE8}
+\definecolor{umber}{HTML}{974D37}
+\definecolor{paper}{HTML}{FCFAF5}
+\pagecolor{paper}
+\hypersetup{colorlinks=true,urlcolor=sage,pdftitle={Four strips in a near-optimal checkerboard placement}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sage}Discrete geometry\enspace / \enspace Checkerboard no-three-in-line}
+\fancyhead[R]{\small\sffamily\color{umber}RESEARCH DRAFT}
+\fancyfoot[L]{\small\sffamily\color{sage}Four strips\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sage}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{ink}\fontsize{21}{26}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sage}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{umber}#1.}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\e}{\varepsilon}
+\newcommand{\DM}{D_e(M,N)}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\subpage}[2]{\newpage\pdfbookmark[0]{#1}{#2}\hd{#1}}
+\pdfstringdefDisableCommands{\def\quad{ }}
+
+
+\setcounter{secnumdepth}{-1}
+\renewcommand\arraystretch{1.15}
+\titleformat{\section}{\sffamily\color{ink}\bfseries\fontsize{20}{24}\selectfont}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\color{sage}\bfseries\large}{}{0pt}{}
+\titlespacing{\section}{0pt}{0pt}{8pt}
+\titlespacing{\subsection}{0pt}{9pt}{2pt}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}}
+\widowpenalty=10000 \clubpenalty=10000
+\allowdisplaybreaks[1]
+\titleformat{\subsubsection}{\sffamily\color{umber}\bfseries\normalsize}{}{0pt}{}
+\titlespacing{\subsubsection}{0pt}{7pt}{1pt}
+\begin{document}\color{ink}
+
+\pdfbookmark[1]{Summary}{summary}
+{\sffamily\color{sage}\bfseries PLACEMENT GEOMETRY \hfill 29 DECEMBER 2026\par}
+\vspace{7pt}
+{\sffamily\bfseries\color{ink}\fontsize{25}{28}\selectfont
+Four strips in a near-optimal\\checkerboard placement\par}
+\vspace{6pt}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[ink](-4,-4)rectangle(4,4);
+\begin{scope}[x=.0157cm,y=.0157cm]
+\clip(-250.5,-250.5)rectangle(250.5,250.5);
+\foreach \angle in {0,90,180,270}{
+\begin{scope}[rotate=\angle]
+\fill[paper,opacity=.055](190,-251)rectangle(204,251);
+\fill[paper,opacity=.072](-251,419)--(251,-83)--(251,-25)--(-251,477)--cycle;
+\draw[paper,opacity=.15](197,-251)--(197,251);
+\draw[sage!50!paper,line width=.6pt] (197,29)--(190,22)--(190,-22)--(197,-29)--(204,-22)--(204,22)--cycle;
+\end{scope}}
+\foreach \x/\y in {-204/0,-204/8,-203/-13,-203/-7,-202/-18,-202/8,-201/17,-201/21,-200/-14,-200/-6,-199/-23,-199/27,-198/-28,-198/-26,-197/19,-197/27,-196/-22,-196/10,-195/-3,-195/5,-194/20,-194/26,-193/-15,-193/5,-192/10,-192/16,-191/-11,-191/-9,-190/-22,-190/-2,-28/198,-27/-199,-27/-197,-26/-194,-26/198,-23/199,-22/190,-22/196,-21/-201,-20/-194,-19/-197,-18/202,-17/-201,-16/-192,-15/193,-14/200,-13/203,-11/191,-10/-196,-10/-192,-9/191,-8/-204,-8/-202,-7/203,-6/200,-5/-195,-5/-193,-3/195,-2/190,0/-204,0/204,2/-190,3/-195,5/193,5/195,6/-200,7/-203,8/202,8/204,9/-191,10/192,10/196,11/-191,13/-203,14/-200,15/-193,16/192,17/201,18/-202,19/197,20/194,21/201,22/-196,22/-190,23/-199,26/-198,26/194,27/197,27/199,28/-198,190/2,190/22,191/9,191/11,192/-16,192/-10,193/-5,193/15,194/-26,194/-20,195/-5,195/3,196/-10,196/22,197/-27,197/-19,198/26,198/28,199/-27,199/23,200/6,200/14,201/-21,201/-17,202/-8,202/18,203/7,203/13,204/-8,204/0}{
+\fill[paper](\x,\y)circle(.76pt);}
+\draw[white,opacity=.5](-5,0)--(5,0) (0,-5)--(0,5);
+\draw[orange!50!paper](182,-36)rectangle(212,36);
+\end{scope}
+\draw[umber!75!paper,thin](3.34,.565)--(5.35,3.54) (3.34,-.565)--(5.35,-3.54);
+\begin{scope}[shift={(6.65,0)},x=.111cm,y=.111cm]
+\fill[fog](-11.6,-32) rectangle (11.6,32);
+\fill[sage!12!paper] (0,29)--(-7,22)--(-7,-22)--(0,-29)--(7,-22)--(7,22)--cycle;
+\foreach \x in {-7,-6,...,7}{
+\draw[sage,opacity=.34,line width=.28pt](\x,{29-abs(\x)})--(\x,{-29+abs(\x)});}
+\draw[sage!70!paper,line width=.55pt](0,29)--(-7,22)--(-7,-22)--(0,-29)--(7,-22)--(7,22)--cycle;
+\foreach \x/\y in {-7/2,-7/22,-6/9,-6/11,-5/-16,-5/-10,-4/-5,-4/15,-3/-26,-3/-20,-2/-5,-2/3,-1/-10,-1/22,0/-27,0/-19,1/26,1/28,2/-27,2/23,3/6,3/14,4/-21,4/-17,5/-8,5/18,6/7,6/13,7/-8,7/0}{
+\fill[umber](\x,\y)circle(1.65pt);}
+\end{scope}
+\node[anchor=west,text width=3.64cm,inner sep=0pt,align=left] at (8.42,0)
+{{\sffamily\bfseries\color{sage}Side 501\par}
+An example using 120 sites. No line through any two contains a third.\par
+\vspace{10pt}
+{\sffamily\bfseries\color{umber}East arm\par}
+Each of 15 columns carries two sites. Rotate the 30 sites through successive quarter turns to fill the other arms.\par
+\vspace{10pt}
+{\sffamily\bfseries\color{sage}The gap\par}
+The full target is 788 sites. Extending this example to that size remains open.};
+\end{tikzpicture}
+\end{center}
+Write \(\alpha=1.57682339687\ldots\) for the middle root of \(401x^3-1744x^2+2240x-768\). Select sites on one color of \(\{0,\ldots,n-1\}^2\). The full rule forbids three on any straight line. The four principal directions are horizontal, vertical and the two diagonals of slope \(\pm1\).
+
+Suppose a placement has at least \(\lfloor\alpha n\rfloor-1\) sites. The first result below only needs the four principal directions. Four short strips must contain \[
+                  4hn+O(\sqrt n)=0.25401913747\ldots n+O(\sqrt n)
+\] sites, divided equally up to \(O(\sqrt n)\). The strips use nearly every slot on four bands of diagonals. Their average squared transverse displacement is prescribed to leading order. A sharper estimate for this moment uses the slightly wider sectors of the two-price argument.
+
+\textbf{\color{sage}Partial construction.} There is an elementary formula filling an integer version of these strips for every odd width in the four principal directions. Under the full rule, a finite library fills the strips on both colors for every \(20\le n\le629\). The sites in the rest of the board are still needed. At \(n=28\) the particular eight sites given here cannot extend to 43 even if all other sites are chosen freely.
+
+\newpage
+
+\Needspace{7\baselineskip}\subsection{The necessary strips}\label{the-necessary-strips}
+
+Set \(A=\alpha/2\), \(B=((n-1)/2,(n-1)/2)\) and \((U,V)=2(P-B)/n\) for a board point \(P\). Let \(t\) be the root of \(t^3+12t^2+24t-18=0\) in \((0.57609,0.57610)\). Put \[
+ p=1-A,\qquad h=(342-438t-40t^2)/1203,\qquad
+ c=(1+p)/2-h,\qquad d=c+2h .
+\] Here \(h=0.06350478436\ldots\). The east strip has \[
+                 |U-A|\le h/2,\qquad |U-A|+|V|\le2h .
+\] Rotate it about the board center by multiples of \(90^\circ\) to get all four. Its \textbf{\color{sage}longitudinal band} is the interval of columns defined by the first inequality alone. The narrow coordinate is called longitudinal since its axis runs from the board center through the strip center.
+
+\textbf{\color{sage}Claim 1.} Each strip contains \(hn+O(\sqrt n)\) sites. The four longitudinal bands together have at most 11 unfilled slots for \(n\ge100\), counting two slots per line. Only \(O(\sqrt n)\) slots in the bands are filled from outside their respective strips.
+
+Consider both signed diagonal labels \(P_1+P_2+1-n\) and \(P_1-P_2\). For each label take the two bands whose absolute label divided by \(n\) lies in \([A/2-h,A/2+h]\). The four strips together fill all but \(O(\sqrt n)\) slots in these four diagonal bands.
+
+
+\vspace{14pt}
+\begin{center}
+\begin{tikzpicture}[x=1.89cm,y=1.89cm]
+\fill[ink](-1.85,-2.52) rectangle (1.85,2.52);
+\begin{scope}
+\clip (-1.85,-2.52) rectangle (1.85,2.52);
+\foreach \s in {1,-1}{
+\begin{scope}[xscale=\s]
+\fill[paper,opacity=.085] (-2,-4)--(-2,0)--(2,4)--(2,0)--cycle;
+\draw[paper,opacity=.47](-2,0)--(2,4) (-2,-4)--(2,0);
+\end{scope}}
+\fill[orange!50!paper,opacity=.13] (-.5,-3)rectangle(.5,3);
+\draw[orange!55!paper](-.5,-3)--(-.5,3) (.5,-3)--(.5,3);
+\filldraw[fill=sage!32!paper,draw=paper,line width=.7pt] (0,2)--(.5,1.5)--(.5,-1.5)--(0,-2)--(-.5,-1.5)--(-.5,1.5)--cycle;
+\draw[ink,opacity=.54,dashed] (0,-2)--(0,2) (-.5,0)--(.5,0);
+\fill[umber] (0,0)circle(1.7pt);
+\draw[paper,thin,|<->|](-.5,2.25)--(.5,2.25)node[midway,above,fill=ink,inner sep=2pt,text=paper] {$h$};
+\draw[paper,thin,|<->|](-1.44,-2)--(-1.44,2)node[midway,fill=ink,inner sep=3pt,text=paper] {$4h$};
+\draw[paper,dotted] (-1.54,2)--(0,2) (-1.54,-2)--(0,-2);
+\node[below,text=paper] at (0,-2.08){$U=A$};
+\end{scope}
+\node[anchor=west,text width=8cm,inner sep=0pt,align=left] at (2.31,0)
+{{\sffamily\bfseries\large\color{sage}The east strip, enlarged\par}
+\vspace{5pt}
+The pale hexagon is the intersection of one band of columns with two bands of diagonals. The center is at $(A,0)$. Widths here use the rescaled coordinates $(U,V)$.\par
+\vspace{9pt}
+{\sffamily\bfseries\color{umber}Counting columns\par}
+A width of $h$ spans about $hn/2$ columns. Each must supply two sites, apart from a bounded total of vacant slots.\par
+\vspace{9pt}
+{\sffamily\bfseries\color{sage}Counting diagonals\par}
+A diagonal band meets two adjacent strips. The two together use almost all its slots. No equality of their contributions on an individual diagonal is assumed.};
+\end{tikzpicture}
+\end{center}
+
+
+\newpage
+
+\Needspace{7\baselineskip}\subsection{Proof by line prices}\label{proof-by-line-prices}
+
+We use \href{https://arxiv.org/abs/2605.09215}{Prellberg's prices} in the parametrization of \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/followup/checkerboard/wide/signed.md}{Alswek123's two-sector argument}. The latter already gives the count in the wider sectors used below. Our aim here is to locate sites inside these sectors and identify the line populations a construction should reproduce.
+
+Order \(|U|,|V|\) as \(a\ge b\) and put \[
+ r=1-a,\qquad s=1-b,\qquad z=1-(a+b)/2,\qquad w=1-(a-b)/2 .
+\] Use the axial prices \(Q(r),Q(s)\), the diagonal prices \(P(z),P(w)\) and the fee \(T\) of Dyadic obstructions, Sections 4--6. In price formulas \(P\) denotes the price function. Put \(E=P(z)+P(w)+Q(r)+Q(s)-T\). Each \(E\) is nonnegative. By the midpoint bound, for \(n\ge100\) the sum of all site excesses and the prices of all unused line slots is less than \(1.607\).
+
+Write \(\ell,k,j\) for the parameters in those formulas. We have \[
+\begin{gathered}
+ .21158<p<.21159,\quad .06350<h<.06351,\quad
+ .79554<\ell<.79555,\\
+ .070<k<.071,\qquad .077<j=1-2h-\ell<.078 .
+\end{gathered}
+\] Call a site \textbf{\color{sage}central in the two-price partition} if \(z\ge c-.05\) and \(w\le d+.05\). Denote this class by \(C\). Its members lie in four sectors around the axes, well away from the board center. Indeed \(a\ge A-2h-.10\) and \(b\le2h+.10\). Every strip lies inside \(C\).
+
+\subsubsection{Longitudinal slots}\label{longitudinal-slots}
+
+Write \(V_0(u)=((u-\ell)^2-k^2)/2\). For \(|u-p|\le h/2\) the axial price \(Q(u)\) equals the affine function \[
+ W(u)=V_0(u)+h^2/8-(u-p)^2/2>0.14 .
+\] In the longitudinal bands, 12 vacancies would cost more than \(1.607\). At a point outside \(C\) with an axial argument \(u\) in this interval we have \[
+ E\ \ge\ Q(u)-V_0(u)\ \ge\ (h/4)(h/2-|u-p|).
+\] For the first inequality, the proof of (5) in Section 5 of the dyadic argument works with \(V_0(u)\) left unchanged. Only the other argument can exceed \(\ell+k\), and the gains used there already pay its possible loss. The second inequality follows by factoring the difference of squares.
+
+\subsubsection{Diagonal slots}\label{diagonal-slots}
+
+At a point of \(C\), the identity for the affine prices in the same proof gives \[
+ E\ge .027\big((c-z)_++(w-d)_+\big)+(Q(r)-W(r)).
+\] Indeed the correction for each negative argument \(y\) among \(z-c,d-w\) is \(-y(y+j)\ge .027|y|\), since \(y\ge-.05\). The other corrections are nonnegative. Here \(v_+=\max(v,0)\).
+
+In the east longitudinal band, any member of \(C\) has \(a=U\) because \(b\le2h+.10<A-h/2\). Such a site belongs to the east strip precisely when \(z\ge c\) and \(w\le d\). Those outside the strip pay at least .027 times one of the positive diagonal violations above.
+
+For either charge, violations of depth at least \(1/\sqrt n\) occur at most \(O(\sqrt n)\) times by the total price bound. Smaller depths lie on \(O(\sqrt n)\) levels by the spacing \(2/n\) on the chosen color, with at most two sites per level. This argument also counts boundary ties. There are \(hn/2+O(1)\) columns in the east longitudinal band. Applying the same proof in every orientation gives the axial assertions of Claim 1.
+
+Each strip site consumes two diagonal slots in the specified bands, since \(c\le z\le w\le d\). Each of the four diagonal bands contains \(hn+O(1)\) levels with two slots each. The strips therefore consume \(8hn+O(\sqrt n)\) out of \(8hn+O(1)\) available slots. This proves Claim 1.
+
+\newpage
+
+\Needspace{7\baselineskip}\subsection{A more precise transverse moment}\label{a-more-precise-transverse-moment}\fontsize{10.4}{12.35}\selectfont\setlength{\parskip}{3pt}
+
+For a site of \(C\), rotate its nearest axis to the east and let \((X,Y)\) be the offset in lattice units from the nominal center \(B+(An/2,0)\) in this orientation. Thus \(X=(a-A)n/2\) and \(|Y|=bn/2\). Put \(q_0=hn/2\).
+
+\textbf{\color{sage}Claim 2.} Averaging over the selected sites of \(C\) gives \[
+ \overline{X^2}=q_0^2/12+O(n),\qquad
+ \overline{Y^2}=5q_0^2/4+O(n).
+\] Averaging over the four smaller strips in Claim 1 gives the same main terms with errors \(O(n^{3/2})\). No rotation symmetry of the placement is assumed.
+
+\subsubsection{Keeping the boundary errors small}\label{keeping-the-boundary-errors-small}
+
+By equation (6) of the \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/followup/checkerboard/wide/signed.md}{two-sector argument}, the number in \(C\) is \(4hn+O(1)\). Indeed the number outside is \(2(1-p-2h)n+O(1)\). Compare the two lists of entries \[
+ \{X\},\qquad \{X+Y,X-Y\}
+\] over \(C\) with their respective full bands. For the second list take the absolute values of the original diagonal labels and subtract \(An/2\). Rotation can exchange the two entries. The full bands become \([-q_0/2,q_0/2]\) and \([-2q_0,2q_0]\), respectively. We claim the \textbf{\color{sage}sum of distances to the nearer band endpoint} over missing and extra entries, with multiplicity, is \(O(n)\) in each list.
+
+For longitudinal entries outside their band, \(r\le p+2h+.10<\ell\). Hence \[
+ Q(r)-W(r)\ge ((r-p)^2-h^2/4)/2
+             \ge (h/2)(|r-p|-h/2).
+\] For missing entries either the slot is empty, with price above .14, or a site outside \(C\) occupies it and the earlier depth bound applies. A member of \(C\) can occupy a longitudinal slot only on its own long axis. Summing the charges and converting to lattice units proves the longitudinal estimate.
+
+For diagonal entries outside their band the earlier diagonal inequality applies. An unused slot in a diagonal band has price bounded below by a positive constant, by (6) of the dyadic proof since \(c>p+.025\). Consider a slot filled by a point outside \(C\). Its argument belongs to \([c,d]\), while the other violates the expanded interval. Write \(v\) for the larger of \(z-c,d-w\). Then \(0\le v\le2h\), and the smaller argument is below \(-.05\). The distance inside the band to the nearer endpoint is at most \(nv\).
+
+By the quadratic identity in Section 5 of the dyadic proof the gain before the axial corrections is \(v(v+j)\). The smaller axial argument \(r\le z\le d\) costs no loss. If \(s>\ell+k\) then \(s-\ell\le v+j-.05\). Even after allowing the loss \(V_0(s)\) the remaining gain is at least \[
+ v(v+j)-\big((v+j-.05)^2-k^2\big)/2
+ =v^2/2+.05v+\big(k^2-(j-.05)^2\big)/2\ge .05v .
+\] For \(s\le\ell+k\) there is no loss. This proves the total-distance assertion for the diagonals as well. A site charged twice only changes the absolute constant.
+
+\subsubsection{Summing the squares}\label{summing-the-squares}
+
+For either band \([-b_0,b_0]\), sum the function \(u^2-b_0^2\). The total error from missing and extra entries is \(O(n^2)\), because the absolute value of this function is at most \(O(n)\) times the distance from the nearer endpoint. The counts agree up to \(O(1)\) by the sector count and level spacing. Restoring the constant term thus still gives error \(O(n^2)\).
+
+The full levels have mean square \(b_0^2/3+O(n)\) by summing on arithmetic progressions of step one or two. Divide by the corresponding number of entries, of order \(n\). The longitudinal list gives the first estimate in Claim 2. The diagonal list has mean square \(4q_0^2/3+O(n)\) and \[
+             ((X+Y)^2+(X-Y)^2)/2=X^2+Y^2.
+\] Subtracting proves the second estimate. Restriction to the strips discards \(O(\sqrt n)\) sites by Claim 1, each contributing at most \(O(n^2)\).
+
+\newpage
+
+\Needspace{7\baselineskip}\normalsize\setlength{\parskip}{4.5pt}\subsection{An integer construction in four directions}\label{an-integer-construction-in-four-directions}
+
+Choose an odd integer \(q\ge1\), write \(m=(q-1)/2\) and take \(L\ge6q\) integral. Use a new integer origin and the east arm \[
+               (L+x,y),\quad |x|\le m,\quad
+               |x|+|y|\le2q-1,\quad x+y\text{ odd}.
+\] Include three rotated copies. A full arm uses \(2q\) sites, two at every \(x\). We shall fill the two slots on each of the \(2q\) odd offsets from \(-(2q-1)\) through \(2q-1\) around both \(+L\) and \(-L\) in each diagonal projection.
+
+\textbf{\color{sage}Formula.} For \(i=0,\ldots,q-1\) set \[
+ j=(-2i-1)\bmod q,\qquad x=i+j-q+1,\qquad y=j-i\pm q .
+\] Use both signs. The index \(j\) permutes the residues since \(q\) is odd. For \(i\le m\) we have \(x=-i\), and for \(i>m\) we have \(x=q-i\). Each column thus receives two sites. The values of \(x+y\) are \(2j+1,2j-2q+1\) and the values of \(x-y\) are \(2i+1,2i-2q+1\). Each list runs through every odd offset once. This also proves the arm inequalities and parity condition.
+
+On rotation the two lists combine, giving exactly two sites per designated level in both diagonal projections. The longitudinal levels of opposite arms are disjoint and avoid the transverse levels, since \(L-m>2q-1\). To check the remaining axial capacities it is enough that each magnitude \(|y|\) occurs at most twice in the east arm, since zero does not occur.
+
+Write \(\delta_i=j-i\). The two magnitudes are \(q\pm\delta_i\). When \(3\nmid q\) the residues \(\delta_i\equiv-3i-1\pmod q\) are distinct. Each sign therefore gives no repetition. When \(3\mid q\), every \(\delta_i\) is \(-1\) modulo three. No two are negatives, and each occurs at most twice because \(\delta_i\) is strictly decreasing on each of the two index intervals. This proves the four-direction assertion.
+
+The exact mean squares of \(x,y\) in this construction are \((q^2-1)/12\) and \((5q^2-1)/4\). They follow from averaging the squared columns and squared odd offsets as in Claim 2. Long oblique lines can occur. A digit construction limits their size while retaining the four principal constraints. For every sufficiently large side it gives \(4hn-O(\sqrt n)\) sites in the strips and at most \(O(n^{0.538})\) on any line. Along a sequence of sides the error in the count falls to \(O(1)\) and the line bound becomes \(O(n^{0.076})\).
+
+\subsubsection{Rounding on the board}\label{rounding-on-the-board}
+
+Use the origin \((C_0,C_0)\) with \(C_0=\lfloor(n-1)/2\rfloor\). Choose the nearest odd \(q\) to \(hn/2\) and the nearest integer \(L\) to \(An/2\) with \(L+1\) of the desired parity. At even \(n\) we use color zero first, then reflect the entire board for color one. These choices give \(q=q_0+O(1)\), \(L=An/2+O(1)\).
+
+For \(n\ge20\) we have \(L\ge6q\) and \(L+m\le C_0\). Indeed \(L\ge An/2-1\) and \(6q\le3hn+6\) suffice for \(n\ge35\), and below that \(q=1\). Also \(L+m\le (A/2+h/4)n+1<n/2\). Rounding moves each boundary by \(O(1)\) lattice units. Thus a placement as in Claim 1 has all but \(O(\sqrt n)\) of the rounded longitudinal and diagonal slots filled by sites in the rounded arms. Only \(O(1)\) levels changed at any boundary. This concerns the line counts only. There is no reason to assume that the site choices coincide with the formula.
+
+\newpage
+
+\Needspace{7\baselineskip}\subsection{Filling the arms in all directions}\label{filling-the-arms-in-all-directions}
+
+\textbf{\color{sage}Claim 3.} For every odd \(1\le q\le19\) and every integer \(L\ge12q\), the arms admit a full quarter-turn invariant placement with no three collinear in any direction. The same holds for all parameters from the rounding rule on both colors for \(20\le n\le629\), including some smaller ratios \(L/q\).
+
+For example, take \(q=3\). The east arm, written as offsets \((x,y)\), is \[
+ (-1,-4),\ (-1,-2),\ (0,-5),\ (0,-1),\ (1,-4),\ (1,-2).
+\] This single pattern works for every \(L\ge18\). The other patterns are also given as local integer offsets, one row per pattern starting with its width. They were found by searching for two sites per column with prescribed diagonal counts and eliminating triples. Their verification is independent of the search.
+
+\subsubsection{Checking infinitely many separations}\label{checking-infinitely-many-separations}
+
+For \(L\ge6q\) no straight line can meet three distinct arms. Normalize its normal to \((a,b)\) with \(\max(|a|,|b|)=1\). On an arm its linear functional differs from the value at the nominal arm center by at most \(2q-1\). Any three center values among \(\pm aL,\pm bL\) have range at least \(L\), greater than \(2(2q-1)\).
+
+Check each east arm for triples directly by comparing unoriented primitive directions at each pivot. Any remaining triple can be rotated so that exactly two sites are east. Subtract the east center. The pair is now fixed and the third point is an affine function of \(L\), so the determinant of their differences is affine in \(L\). The verifier rules out identically zero determinants and records each integral root at least \(6q\). The intersection of the forbidden lists at each width gives the separations missed by the library.
+
+For \(q=1,3,\ldots,19\) respectively, the first separations from which every larger integer is covered are \[
+ 6,\ 18,\ 30,\ 60,\ 88,\ 85,\ 133,\ 140,\ 180,\ 218
+\] within the range \(L\ge6q\). These numbers concern the given library. Other patterns might work at smaller separations. The reflection search proves that for odd \(3\le q\le19\) the arms cannot be filled under the additional symmetry \((X,Y)\mapsto(X,-Y)\) about the chosen origin.
+
+\newpage\subsection{An obstruction on side 28}\label{an-obstruction-on-side-28}
+
+The rounding rule at 28 uses \(q=1,L=11\) on the even color. The eight offsets about \((13,13)\) are \((\pm1,\pm11)\) and \((\pm11,\pm1)\), with independent signs. They form a legal set. Exclude these sites and every other site on a line they determine. This leaves 199 candidates for the rest of the placement.
+
+The certificate gives a unit price \(D=32216\) followed by 98 triples \((i,j,w)\). The indices, starting at zero, identify a line by two sites in the lexicographically ordered list of even sites. Pay its nonnegative price \(w\) times its remaining capacity, two less the number of prescribed sites on it. At each candidate pay any remaining shortfall from \(D\) after adding all incident prices. Each additional selected site is covered to value at least \(D\), and all the payments together cost \(1119506=34.75D\). Thus at most 34 further sites can be added. Reflecting gives the corresponding obstruction on the odd color.
+
+This certificate excludes only extensions containing the specified eight sites. It leaves the unrestricted question on side 28 open.
+
+
+\begin{center}
+\begin{tikzpicture}[x=.246cm,y=.246cm]
+\fill[ink] (-1.3,-1.3) rectangle (28.3,28.3);
+\fill[paper](0,0)circle(1.27pt);
+\fill[paper,opacity=.22](0,2)circle(1.05pt);
+\fill[paper](0,4)circle(1.27pt);
+\fill[paper](0,6)circle(1.27pt);
+\fill[paper](0,8)circle(1.27pt);
+\fill[paper,opacity=.22](0,10)circle(1.05pt);
+\fill[paper,opacity=.22](0,12)circle(1.05pt);
+\fill[paper,opacity=.22](0,14)circle(1.05pt);
+\fill[paper,opacity=.22](0,16)circle(1.05pt);
+\fill[paper](0,18)circle(1.27pt);
+\fill[paper](0,20)circle(1.27pt);
+\fill[paper](0,22)circle(1.27pt);
+\fill[paper,opacity=.22](0,24)circle(1.05pt);
+\fill[paper](0,26)circle(1.27pt);
+\fill[paper](1,1)circle(1.27pt);
+\fill[paper](1,3)circle(1.27pt);
+\fill[paper](1,5)circle(1.27pt);
+\fill[paper](1,7)circle(1.27pt);
+\fill[paper](1,9)circle(1.27pt);
+\fill[paper,opacity=.22](1,11)circle(1.05pt);
+\fill[paper,opacity=.22](1,13)circle(1.05pt);
+\fill[paper,opacity=.22](1,15)circle(1.05pt);
+\fill[paper](1,17)circle(1.27pt);
+\fill[paper](1,19)circle(1.27pt);
+\fill[paper](1,21)circle(1.27pt);
+\fill[paper](1,23)circle(1.27pt);
+\fill[paper](1,25)circle(1.27pt);
+\fill[paper](1,27)circle(1.27pt);
+\fill[paper,opacity=.22](2,0)circle(1.05pt);
+\fill[paper,opacity=.22](2,2)circle(1.05pt);
+\fill[paper,opacity=.22](2,4)circle(1.05pt);
+\fill[paper,opacity=.22](2,6)circle(1.05pt);
+\fill[paper,opacity=.22](2,8)circle(1.05pt);
+\fill[paper,opacity=.22](2,10)circle(1.05pt);
+\fill[orange!60!paper](2,12)circle(2.5pt);
+\fill[orange!60!paper](2,14)circle(2.5pt);
+\fill[paper,opacity=.22](2,16)circle(1.05pt);
+\fill[paper,opacity=.22](2,18)circle(1.05pt);
+\fill[paper,opacity=.22](2,20)circle(1.05pt);
+\fill[paper,opacity=.22](2,22)circle(1.05pt);
+\fill[paper,opacity=.22](2,24)circle(1.05pt);
+\fill[paper,opacity=.22](2,26)circle(1.05pt);
+\fill[paper](3,1)circle(1.27pt);
+\fill[paper](3,3)circle(1.27pt);
+\fill[paper](3,5)circle(1.27pt);
+\fill[paper](3,7)circle(1.27pt);
+\fill[paper](3,9)circle(1.27pt);
+\fill[paper,opacity=.22](3,11)circle(1.05pt);
+\fill[paper,opacity=.22](3,13)circle(1.05pt);
+\fill[paper,opacity=.22](3,15)circle(1.05pt);
+\fill[paper](3,17)circle(1.27pt);
+\fill[paper](3,19)circle(1.27pt);
+\fill[paper](3,21)circle(1.27pt);
+\fill[paper](3,23)circle(1.27pt);
+\fill[paper](3,25)circle(1.27pt);
+\fill[paper](3,27)circle(1.27pt);
+\fill[paper](4,0)circle(1.27pt);
+\fill[paper,opacity=.22](4,2)circle(1.05pt);
+\fill[paper](4,4)circle(1.27pt);
+\fill[paper](4,6)circle(1.27pt);
+\fill[paper](4,8)circle(1.27pt);
+\fill[paper,opacity=.22](4,10)circle(1.05pt);
+\fill[paper,opacity=.22](4,12)circle(1.05pt);
+\fill[paper,opacity=.22](4,14)circle(1.05pt);
+\fill[paper,opacity=.22](4,16)circle(1.05pt);
+\fill[paper](4,18)circle(1.27pt);
+\fill[paper](4,20)circle(1.27pt);
+\fill[paper](4,22)circle(1.27pt);
+\fill[paper,opacity=.22](4,24)circle(1.05pt);
+\fill[paper](4,26)circle(1.27pt);
+\fill[paper](5,1)circle(1.27pt);
+\fill[paper](5,3)circle(1.27pt);
+\fill[paper](5,5)circle(1.27pt);
+\fill[paper](5,7)circle(1.27pt);
+\fill[paper,opacity=.22](5,9)circle(1.05pt);
+\fill[paper,opacity=.22](5,11)circle(1.05pt);
+\fill[paper](5,13)circle(1.27pt);
+\fill[paper,opacity=.22](5,15)circle(1.05pt);
+\fill[paper,opacity=.22](5,17)circle(1.05pt);
+\fill[paper](5,19)circle(1.27pt);
+\fill[paper](5,21)circle(1.27pt);
+\fill[paper](5,23)circle(1.27pt);
+\fill[paper](5,25)circle(1.27pt);
+\fill[paper](5,27)circle(1.27pt);
+\fill[paper](6,0)circle(1.27pt);
+\fill[paper,opacity=.22](6,2)circle(1.05pt);
+\fill[paper](6,4)circle(1.27pt);
+\fill[paper](6,6)circle(1.27pt);
+\fill[paper,opacity=.22](6,8)circle(1.05pt);
+\fill[paper,opacity=.22](6,10)circle(1.05pt);
+\fill[paper,opacity=.22](6,12)circle(1.05pt);
+\fill[paper,opacity=.22](6,14)circle(1.05pt);
+\fill[paper,opacity=.22](6,16)circle(1.05pt);
+\fill[paper,opacity=.22](6,18)circle(1.05pt);
+\fill[paper](6,20)circle(1.27pt);
+\fill[paper](6,22)circle(1.27pt);
+\fill[paper,opacity=.22](6,24)circle(1.05pt);
+\fill[paper](6,26)circle(1.27pt);
+\fill[paper](7,1)circle(1.27pt);
+\fill[paper](7,3)circle(1.27pt);
+\fill[paper](7,5)circle(1.27pt);
+\fill[paper,opacity=.22](7,7)circle(1.05pt);
+\fill[paper,opacity=.22](7,9)circle(1.05pt);
+\fill[paper](7,11)circle(1.27pt);
+\fill[paper](7,13)circle(1.27pt);
+\fill[paper](7,15)circle(1.27pt);
+\fill[paper,opacity=.22](7,17)circle(1.05pt);
+\fill[paper,opacity=.22](7,19)circle(1.05pt);
+\fill[paper](7,21)circle(1.27pt);
+\fill[paper](7,23)circle(1.27pt);
+\fill[paper](7,25)circle(1.27pt);
+\fill[paper](7,27)circle(1.27pt);
+\fill[paper](8,0)circle(1.27pt);
+\fill[paper,opacity=.22](8,2)circle(1.05pt);
+\fill[paper](8,4)circle(1.27pt);
+\fill[paper,opacity=.22](8,6)circle(1.05pt);
+\fill[paper,opacity=.22](8,8)circle(1.05pt);
+\fill[paper](8,10)circle(1.27pt);
+\fill[paper,opacity=.22](8,12)circle(1.05pt);
+\fill[paper,opacity=.22](8,14)circle(1.05pt);
+\fill[paper](8,16)circle(1.27pt);
+\fill[paper,opacity=.22](8,18)circle(1.05pt);
+\fill[paper,opacity=.22](8,20)circle(1.05pt);
+\fill[paper](8,22)circle(1.27pt);
+\fill[paper,opacity=.22](8,24)circle(1.05pt);
+\fill[paper](8,26)circle(1.27pt);
+\fill[paper](9,1)circle(1.27pt);
+\fill[paper](9,3)circle(1.27pt);
+\fill[paper,opacity=.22](9,5)circle(1.05pt);
+\fill[paper,opacity=.22](9,7)circle(1.05pt);
+\fill[paper](9,9)circle(1.27pt);
+\fill[paper](9,11)circle(1.27pt);
+\fill[paper](9,13)circle(1.27pt);
+\fill[paper](9,15)circle(1.27pt);
+\fill[paper](9,17)circle(1.27pt);
+\fill[paper,opacity=.22](9,19)circle(1.05pt);
+\fill[paper,opacity=.22](9,21)circle(1.05pt);
+\fill[paper](9,23)circle(1.27pt);
+\fill[paper](9,25)circle(1.27pt);
+\fill[paper,opacity=.22](9,27)circle(1.05pt);
+\fill[paper,opacity=.22](10,0)circle(1.05pt);
+\fill[paper,opacity=.22](10,2)circle(1.05pt);
+\fill[paper,opacity=.22](10,4)circle(1.05pt);
+\fill[paper,opacity=.22](10,6)circle(1.05pt);
+\fill[paper](10,8)circle(1.27pt);
+\fill[paper](10,10)circle(1.27pt);
+\fill[paper,opacity=.22](10,12)circle(1.05pt);
+\fill[paper,opacity=.22](10,14)circle(1.05pt);
+\fill[paper](10,16)circle(1.27pt);
+\fill[paper](10,18)circle(1.27pt);
+\fill[paper,opacity=.22](10,20)circle(1.05pt);
+\fill[paper,opacity=.22](10,22)circle(1.05pt);
+\fill[paper,opacity=.22](10,24)circle(1.05pt);
+\fill[paper,opacity=.22](10,26)circle(1.05pt);
+\fill[paper,opacity=.22](11,1)circle(1.05pt);
+\fill[paper,opacity=.22](11,3)circle(1.05pt);
+\fill[paper,opacity=.22](11,5)circle(1.05pt);
+\fill[paper](11,7)circle(1.27pt);
+\fill[paper](11,9)circle(1.27pt);
+\fill[paper](11,11)circle(1.27pt);
+\fill[paper](11,13)circle(1.27pt);
+\fill[paper](11,15)circle(1.27pt);
+\fill[paper](11,17)circle(1.27pt);
+\fill[paper](11,19)circle(1.27pt);
+\fill[paper,opacity=.22](11,21)circle(1.05pt);
+\fill[paper,opacity=.22](11,23)circle(1.05pt);
+\fill[paper,opacity=.22](11,25)circle(1.05pt);
+\fill[paper,opacity=.22](11,27)circle(1.05pt);
+\fill[paper,opacity=.22](12,0)circle(1.05pt);
+\fill[orange!60!paper](12,2)circle(2.5pt);
+\fill[paper,opacity=.22](12,4)circle(1.05pt);
+\fill[paper,opacity=.22](12,6)circle(1.05pt);
+\fill[paper,opacity=.22](12,8)circle(1.05pt);
+\fill[paper,opacity=.22](12,10)circle(1.05pt);
+\fill[paper,opacity=.22](12,12)circle(1.05pt);
+\fill[paper,opacity=.22](12,14)circle(1.05pt);
+\fill[paper,opacity=.22](12,16)circle(1.05pt);
+\fill[paper,opacity=.22](12,18)circle(1.05pt);
+\fill[paper,opacity=.22](12,20)circle(1.05pt);
+\fill[paper,opacity=.22](12,22)circle(1.05pt);
+\fill[orange!60!paper](12,24)circle(2.5pt);
+\fill[paper,opacity=.22](12,26)circle(1.05pt);
+\fill[paper,opacity=.22](13,1)circle(1.05pt);
+\fill[paper,opacity=.22](13,3)circle(1.05pt);
+\fill[paper](13,5)circle(1.27pt);
+\fill[paper](13,7)circle(1.27pt);
+\fill[paper](13,9)circle(1.27pt);
+\fill[paper](13,11)circle(1.27pt);
+\fill[paper,opacity=.22](13,13)circle(1.05pt);
+\fill[paper](13,15)circle(1.27pt);
+\fill[paper](13,17)circle(1.27pt);
+\fill[paper](13,19)circle(1.27pt);
+\fill[paper](13,21)circle(1.27pt);
+\fill[paper,opacity=.22](13,23)circle(1.05pt);
+\fill[paper,opacity=.22](13,25)circle(1.05pt);
+\fill[paper](13,27)circle(1.27pt);
+\fill[paper,opacity=.22](14,0)circle(1.05pt);
+\fill[orange!60!paper](14,2)circle(2.5pt);
+\fill[paper,opacity=.22](14,4)circle(1.05pt);
+\fill[paper,opacity=.22](14,6)circle(1.05pt);
+\fill[paper,opacity=.22](14,8)circle(1.05pt);
+\fill[paper,opacity=.22](14,10)circle(1.05pt);
+\fill[paper,opacity=.22](14,12)circle(1.05pt);
+\fill[paper,opacity=.22](14,14)circle(1.05pt);
+\fill[paper,opacity=.22](14,16)circle(1.05pt);
+\fill[paper,opacity=.22](14,18)circle(1.05pt);
+\fill[paper,opacity=.22](14,20)circle(1.05pt);
+\fill[paper,opacity=.22](14,22)circle(1.05pt);
+\fill[orange!60!paper](14,24)circle(2.5pt);
+\fill[paper,opacity=.22](14,26)circle(1.05pt);
+\fill[paper,opacity=.22](15,1)circle(1.05pt);
+\fill[paper,opacity=.22](15,3)circle(1.05pt);
+\fill[paper,opacity=.22](15,5)circle(1.05pt);
+\fill[paper](15,7)circle(1.27pt);
+\fill[paper](15,9)circle(1.27pt);
+\fill[paper](15,11)circle(1.27pt);
+\fill[paper](15,13)circle(1.27pt);
+\fill[paper](15,15)circle(1.27pt);
+\fill[paper](15,17)circle(1.27pt);
+\fill[paper](15,19)circle(1.27pt);
+\fill[paper,opacity=.22](15,21)circle(1.05pt);
+\fill[paper,opacity=.22](15,23)circle(1.05pt);
+\fill[paper,opacity=.22](15,25)circle(1.05pt);
+\fill[paper,opacity=.22](15,27)circle(1.05pt);
+\fill[paper,opacity=.22](16,0)circle(1.05pt);
+\fill[paper,opacity=.22](16,2)circle(1.05pt);
+\fill[paper,opacity=.22](16,4)circle(1.05pt);
+\fill[paper,opacity=.22](16,6)circle(1.05pt);
+\fill[paper](16,8)circle(1.27pt);
+\fill[paper](16,10)circle(1.27pt);
+\fill[paper,opacity=.22](16,12)circle(1.05pt);
+\fill[paper,opacity=.22](16,14)circle(1.05pt);
+\fill[paper](16,16)circle(1.27pt);
+\fill[paper](16,18)circle(1.27pt);
+\fill[paper,opacity=.22](16,20)circle(1.05pt);
+\fill[paper,opacity=.22](16,22)circle(1.05pt);
+\fill[paper,opacity=.22](16,24)circle(1.05pt);
+\fill[paper,opacity=.22](16,26)circle(1.05pt);
+\fill[paper](17,1)circle(1.27pt);
+\fill[paper](17,3)circle(1.27pt);
+\fill[paper,opacity=.22](17,5)circle(1.05pt);
+\fill[paper,opacity=.22](17,7)circle(1.05pt);
+\fill[paper](17,9)circle(1.27pt);
+\fill[paper](17,11)circle(1.27pt);
+\fill[paper](17,13)circle(1.27pt);
+\fill[paper](17,15)circle(1.27pt);
+\fill[paper](17,17)circle(1.27pt);
+\fill[paper,opacity=.22](17,19)circle(1.05pt);
+\fill[paper,opacity=.22](17,21)circle(1.05pt);
+\fill[paper](17,23)circle(1.27pt);
+\fill[paper](17,25)circle(1.27pt);
+\fill[paper,opacity=.22](17,27)circle(1.05pt);
+\fill[paper](18,0)circle(1.27pt);
+\fill[paper,opacity=.22](18,2)circle(1.05pt);
+\fill[paper](18,4)circle(1.27pt);
+\fill[paper,opacity=.22](18,6)circle(1.05pt);
+\fill[paper,opacity=.22](18,8)circle(1.05pt);
+\fill[paper](18,10)circle(1.27pt);
+\fill[paper,opacity=.22](18,12)circle(1.05pt);
+\fill[paper,opacity=.22](18,14)circle(1.05pt);
+\fill[paper](18,16)circle(1.27pt);
+\fill[paper,opacity=.22](18,18)circle(1.05pt);
+\fill[paper,opacity=.22](18,20)circle(1.05pt);
+\fill[paper](18,22)circle(1.27pt);
+\fill[paper,opacity=.22](18,24)circle(1.05pt);
+\fill[paper](18,26)circle(1.27pt);
+\fill[paper](19,1)circle(1.27pt);
+\fill[paper](19,3)circle(1.27pt);
+\fill[paper](19,5)circle(1.27pt);
+\fill[paper,opacity=.22](19,7)circle(1.05pt);
+\fill[paper,opacity=.22](19,9)circle(1.05pt);
+\fill[paper](19,11)circle(1.27pt);
+\fill[paper](19,13)circle(1.27pt);
+\fill[paper](19,15)circle(1.27pt);
+\fill[paper,opacity=.22](19,17)circle(1.05pt);
+\fill[paper,opacity=.22](19,19)circle(1.05pt);
+\fill[paper](19,21)circle(1.27pt);
+\fill[paper](19,23)circle(1.27pt);
+\fill[paper](19,25)circle(1.27pt);
+\fill[paper](19,27)circle(1.27pt);
+\fill[paper](20,0)circle(1.27pt);
+\fill[paper,opacity=.22](20,2)circle(1.05pt);
+\fill[paper](20,4)circle(1.27pt);
+\fill[paper](20,6)circle(1.27pt);
+\fill[paper,opacity=.22](20,8)circle(1.05pt);
+\fill[paper,opacity=.22](20,10)circle(1.05pt);
+\fill[paper,opacity=.22](20,12)circle(1.05pt);
+\fill[paper,opacity=.22](20,14)circle(1.05pt);
+\fill[paper,opacity=.22](20,16)circle(1.05pt);
+\fill[paper,opacity=.22](20,18)circle(1.05pt);
+\fill[paper](20,20)circle(1.27pt);
+\fill[paper](20,22)circle(1.27pt);
+\fill[paper,opacity=.22](20,24)circle(1.05pt);
+\fill[paper](20,26)circle(1.27pt);
+\fill[paper](21,1)circle(1.27pt);
+\fill[paper](21,3)circle(1.27pt);
+\fill[paper](21,5)circle(1.27pt);
+\fill[paper](21,7)circle(1.27pt);
+\fill[paper,opacity=.22](21,9)circle(1.05pt);
+\fill[paper,opacity=.22](21,11)circle(1.05pt);
+\fill[paper](21,13)circle(1.27pt);
+\fill[paper,opacity=.22](21,15)circle(1.05pt);
+\fill[paper,opacity=.22](21,17)circle(1.05pt);
+\fill[paper](21,19)circle(1.27pt);
+\fill[paper](21,21)circle(1.27pt);
+\fill[paper](21,23)circle(1.27pt);
+\fill[paper](21,25)circle(1.27pt);
+\fill[paper](21,27)circle(1.27pt);
+\fill[paper](22,0)circle(1.27pt);
+\fill[paper,opacity=.22](22,2)circle(1.05pt);
+\fill[paper](22,4)circle(1.27pt);
+\fill[paper](22,6)circle(1.27pt);
+\fill[paper](22,8)circle(1.27pt);
+\fill[paper,opacity=.22](22,10)circle(1.05pt);
+\fill[paper,opacity=.22](22,12)circle(1.05pt);
+\fill[paper,opacity=.22](22,14)circle(1.05pt);
+\fill[paper,opacity=.22](22,16)circle(1.05pt);
+\fill[paper](22,18)circle(1.27pt);
+\fill[paper](22,20)circle(1.27pt);
+\fill[paper](22,22)circle(1.27pt);
+\fill[paper,opacity=.22](22,24)circle(1.05pt);
+\fill[paper](22,26)circle(1.27pt);
+\fill[paper](23,1)circle(1.27pt);
+\fill[paper](23,3)circle(1.27pt);
+\fill[paper](23,5)circle(1.27pt);
+\fill[paper](23,7)circle(1.27pt);
+\fill[paper](23,9)circle(1.27pt);
+\fill[paper,opacity=.22](23,11)circle(1.05pt);
+\fill[paper,opacity=.22](23,13)circle(1.05pt);
+\fill[paper,opacity=.22](23,15)circle(1.05pt);
+\fill[paper](23,17)circle(1.27pt);
+\fill[paper](23,19)circle(1.27pt);
+\fill[paper](23,21)circle(1.27pt);
+\fill[paper](23,23)circle(1.27pt);
+\fill[paper](23,25)circle(1.27pt);
+\fill[paper](23,27)circle(1.27pt);
+\fill[paper,opacity=.22](24,0)circle(1.05pt);
+\fill[paper,opacity=.22](24,2)circle(1.05pt);
+\fill[paper,opacity=.22](24,4)circle(1.05pt);
+\fill[paper,opacity=.22](24,6)circle(1.05pt);
+\fill[paper,opacity=.22](24,8)circle(1.05pt);
+\fill[paper,opacity=.22](24,10)circle(1.05pt);
+\fill[orange!60!paper](24,12)circle(2.5pt);
+\fill[orange!60!paper](24,14)circle(2.5pt);
+\fill[paper,opacity=.22](24,16)circle(1.05pt);
+\fill[paper,opacity=.22](24,18)circle(1.05pt);
+\fill[paper,opacity=.22](24,20)circle(1.05pt);
+\fill[paper,opacity=.22](24,22)circle(1.05pt);
+\fill[paper,opacity=.22](24,24)circle(1.05pt);
+\fill[paper,opacity=.22](24,26)circle(1.05pt);
+\fill[paper](25,1)circle(1.27pt);
+\fill[paper](25,3)circle(1.27pt);
+\fill[paper](25,5)circle(1.27pt);
+\fill[paper](25,7)circle(1.27pt);
+\fill[paper](25,9)circle(1.27pt);
+\fill[paper,opacity=.22](25,11)circle(1.05pt);
+\fill[paper,opacity=.22](25,13)circle(1.05pt);
+\fill[paper,opacity=.22](25,15)circle(1.05pt);
+\fill[paper](25,17)circle(1.27pt);
+\fill[paper](25,19)circle(1.27pt);
+\fill[paper](25,21)circle(1.27pt);
+\fill[paper](25,23)circle(1.27pt);
+\fill[paper](25,25)circle(1.27pt);
+\fill[paper](25,27)circle(1.27pt);
+\fill[paper](26,0)circle(1.27pt);
+\fill[paper,opacity=.22](26,2)circle(1.05pt);
+\fill[paper](26,4)circle(1.27pt);
+\fill[paper](26,6)circle(1.27pt);
+\fill[paper](26,8)circle(1.27pt);
+\fill[paper,opacity=.22](26,10)circle(1.05pt);
+\fill[paper,opacity=.22](26,12)circle(1.05pt);
+\fill[paper,opacity=.22](26,14)circle(1.05pt);
+\fill[paper,opacity=.22](26,16)circle(1.05pt);
+\fill[paper](26,18)circle(1.27pt);
+\fill[paper](26,20)circle(1.27pt);
+\fill[paper](26,22)circle(1.27pt);
+\fill[paper,opacity=.22](26,24)circle(1.05pt);
+\fill[paper](26,26)circle(1.27pt);
+\fill[paper](27,1)circle(1.27pt);
+\fill[paper](27,3)circle(1.27pt);
+\fill[paper](27,5)circle(1.27pt);
+\fill[paper](27,7)circle(1.27pt);
+\fill[paper,opacity=.22](27,9)circle(1.05pt);
+\fill[paper,opacity=.22](27,11)circle(1.05pt);
+\fill[paper](27,13)circle(1.27pt);
+\fill[paper,opacity=.22](27,15)circle(1.05pt);
+\fill[paper,opacity=.22](27,17)circle(1.05pt);
+\fill[paper](27,19)circle(1.27pt);
+\fill[paper](27,21)circle(1.27pt);
+\fill[paper](27,23)circle(1.27pt);
+\fill[paper](27,25)circle(1.27pt);
+\fill[paper](27,27)circle(1.27pt);
+\node[anchor=west,text width=8.05cm,inner sep=0pt,align=left] at (32,13.5)
+{{\sffamily\bfseries\large\color{sage}Prescribe eight points\par}
+\vspace{4pt}
+The eight orange sites already determine 28 different lines. A third site on any of these would violate the rule.\par
+\vspace{8pt}
+{\sffamily\bfseries\color{umber}185 sites excluded\par}
+These are shown faintly. The white dots are the remaining 199 candidates, all on the same color as the eight given sites.\par
+\vspace{8pt}
+{\sffamily\bfseries\color{sage}35 sites needed\par}
+A weighted sum of line and site capacities falls just short. This argument allows every remaining site to be chosen independently of its rotated images.};
+\end{tikzpicture}
+\end{center}
+\subsubsection{Reproducing the checks}\label{reproducing-the-checks}
+
+Use Python 3.10 or later with assertions enabled in this directory. The second command prints a sample. The other commands verify the library, the side-28 bound, the reflection obstruction and the digit tables.
+
+\begin{verbatim}
+python3 -B check.py
+python3 -B check.py 501 0 --points
+python3 -B price28.py
+python3 -B reflection.py
+python3 -B digits/verify.py
+\end{verbatim}
+
+For the analytic input see the references in the price proof above. The construction and the finite checks use no numerical optimization in the verification step.
+
+\end{document}

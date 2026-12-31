@@ -1,0 +1,151 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=16pt]{geometry}
+\usepackage{fontspec,tikz,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\IfFileExists{fonts/Serif700.ttf}{
+\setmainfont{Serif400.ttf}[Path=fonts/,BoldFont=Serif700.ttf,ItalicFont=Italic400.ttf]
+\setsansfont{PS400.ttf}[Path=fonts/,BoldFont=PS700.ttf]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}}
+\definecolor{ink}{HTML}{302F2B}
+\definecolor{sage}{HTML}{405F51}
+\definecolor{fog}{HTML}{EBEFE8}
+\definecolor{umber}{HTML}{974D37}
+\definecolor{paper}{HTML}{FCFAF5}
+\pagecolor{paper}
+\hypersetup{colorlinks=true,urlcolor=sage,pdftitle={One color, no three in line}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sage}Discrete geometry\enspace / \enspace Checkerboard no-three-in-line}
+\fancyhead[R]{\small\sffamily\color{umber}RESEARCH DRAFT}
+\fancyfoot[L]{\small\sffamily\color{sage}Research summary\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sage}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{ink}\fontsize{21}{26}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sage}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{umber}#1.}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\e}{\varepsilon}
+\newcommand{\DM}{D_e(M,N)}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\EE}{\widetilde{\mathbb E}}
+\newcommand{\subpage}[2]{\newpage\pdfbookmark[0]{#1}{#2}\hd{#1}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\bb}{\mathbb}
+\newcommand{\TT}{^{\mathsf T}}
+\newcommand{\calH}{\mathcal H}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\begin{document}\color{ink}
+\pdfbookmark[0]{One color, no three in line}{summary}
+\hd{One color, no three in line}
+{\sffamily\color{sage}What can we guarantee on a rectangle?}
+
+Select $k$ sites of one checkerboard color in $M$ columns and $N$ rows,
+$M\le N$. Every straight line may contain at most two of them.
+
+\boxit{\textbf{All rectangles.}\enspace With $s=M+N$,
+\[
+   k\le\min\left\{2M,\left\lfloor\frac{9-\sqrt{33}}4s\right\rfloor\right\}.
+\]
+The two bounds meet near the aspect ratio $N/M=1.4574$. A placement
+within a bounded number of points of $0.813859\ldots\,s$ can miss
+only a bounded number of column slots.}
+
+\sub{Why the shape matters}
+On one color the values $(x+y)/2$ and $(x-y)/2$ run in integer steps.
+At most two sites can have a given value. Packing these values as tightly
+as possible bounds the sum of squared distances from the centroid below.
+Pushing points to the outer columns and rows bounds it above. Comparing
+the two gives
+\[
+            k^2+3sk\le 3s^2+3(N-M)^2+4.
+\]
+Using $k\le2M$ and checking the integer boundary gives the formula.
+
+\sub{A fixed side sum of 80}
+\begin{center}
+\begin{tikzpicture}[x=6.9mm,y=1.81mm,font=\small\sffamily]
+\fill[fog] (31.5,39.5) rectangle (35.5,68);
+\foreach \v in {40,44,48,52,56,60,64}{
+  \draw[ink!20,thin] (20,\v)--(40,\v);
+  \node[left,ink] at (20,\v) {\v};
+}
+\foreach \x in {20,24,28,32,36,40}
+  \node[below,ink] at (\x,39) {\x};
+\draw[sage,very thick] (20,40)--(32,64)--(35,64)--(36,63)--(40,63);
+\foreach \x in {20,...,31} \fill[sage] (\x,2*\x) circle(1.7pt);
+\foreach \x in {32,...,35} \fill[sage] (\x,64) circle(1.7pt);
+\foreach \x in {36,...,40} \fill[sage] (\x,63) circle(1.7pt);
+\node[anchor=west,umber] at (20,67) {Upper bound on the count};
+\node[anchor=east,ink] at (40,33.5) {Short side $M$};
+\end{tikzpicture}
+\end{center}
+The perimeter formula alone allows 65. An odd count leaves at least
+one column slot empty, and the moment inequality then rules out 65.
+The largest remaining bound is 64, at widths 32 to 35.
+
+{\small\color{sage}See \emph{A perimeter bound for checkerboards}, Sections 1--4,
+and \texttt{rectangle/perimeter.py}. The limiting coefficient is sharp for
+any fixed finite list of directions including the four basic ones.}
+\subpage{The first unresolved square}{square}
+{\sffamily\color{sage}Can 43 points fit on one color of a $28\times28$ board?}
+
+The proposed lower bound for every $n\ge6$ is $\lfloor\alpha n\rfloor-1$,
+where $\alpha=1.57682339687\ldots$ is the middle root of
+$401x^3-1744x^2+2240x-768$. We have placements meeting the target
+through 27 and at 29. At 28 the known range is 42 to 43.
+
+\begin{center}
+\begin{tikzpicture}[x=2.58mm,y=2.58mm,font=\small\sffamily]
+\foreach \x in {0,34}{
+ \begin{scope}[shift={(\x,0)}]
+ \fill[fog] (-.5,-.5) rectangle (27.5,27.5);
+ \draw[ink!40] (-.5,-.5) rectangle (27.5,27.5);
+ \end{scope}
+}
+\begin{scope}[shift={(34,0)}]
+\draw[sage,thin,dashed] (-.5,13.5)--(13.5,-.5)--(27.5,13.5)--(13.5,27.5)--cycle;
+\fill[sage!19!paper] (0.5,13.5)--(13.5,0.5)--(26.5,13.5)--(13.5,26.5)--cycle;
+\draw[sage,thin] (0.5,13.5)--(13.5,0.5)--(26.5,13.5)--(13.5,26.5)--cycle;
+\end{scope}
+\foreach \x in {0,...,27}{
+ \pgfmathtruncatemacro{\v}{mod(\x,2)}
+ \foreach \j in {0,...,13}{
+   \fill[ink!32] (\x,2*\j+\v) circle (.74pt);
+   \fill[ink!42] (34+\x,2*\j+\v) circle (.74pt);
+ }
+}
+\foreach \x/\y in {0/6,0/10,1/5,1/19,2/12,2/24,3/7,3/23,4/4,4/16,5/3,5/7,6/22,6/26,8/8,8/14,9/23,9/27,10/18,10/26,11/1,11/3,12/4,15/27,17/1,17/25,18/0,18/6,20/2,20/14,22/2,22/8,23/17,23/25,24/10,24/20,25/5,25/13,26/22,26/24,27/11,27/17} \fill[sage] (\x,\y) circle (2.65pt);
+\foreach \x/\y in {0/0,27/27,0/26,1/27,26/0,27/1}
+ \fill[umber] (34+\x,\y) circle (2.65pt);
+\node[sage] at (13.5,30) {A verified set of 42};
+\node[ink] at (47.5,30) {Requirements for 43};
+\end{tikzpicture}
+\end{center}
+\boxit{\textbf{Central diamonds}\enspace The shaded diamond covers sites within
+Manhattan distance 13 of the center and must contain 9 to 11 points.
+The dashed boundary at distance 14 must enclose 13 to 15 points
+including those on the boundary.\par\smallskip
+\textbf{\color{umber}Six outer sites}\enspace At most two of the highlighted
+sites on the right can be used. The two actual corner sites cannot
+both be used. Reflection gives the same rules on the other color.}
+
+All 19 diagonals $|x+y-27|\le9$ or $|x-y|\le9$ are occupied and at
+least 18 have two points. Among the ten shortest diagonals at most two
+hold pairs. Here coordinates start at zero and $x+y$ is even.
+
+\sub{Why adding one point is hard}
+We checked 968 legal placements of size 42 per color. Every legal
+move that replaces at most eight points of a listed placement leads
+to another one on the list. None admits a direct insertion.
+If a legal 43 shared at least 34 sites with a listed 42, deleting
+one new point would give a 42 differing in at most eight sites.
+It would then admit the deleted point, a contradiction. So any
+successful placement needs at least ten new sites relative to
+\emph{each} listed example.
+
+{\small\color{sage}The left board is the Alswek123 example in
+\texttt{boards/28even.json}. The right diagram depicts restrictions on any solution. Proofs and checks are in \texttt{geometry},
+\texttt{unsplit28} and \texttt{paths}. This is a research draft.
+The all-direction lower bound remains open.}
+\end{document}

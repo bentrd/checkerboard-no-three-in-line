@@ -1,0 +1,330 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=16pt]{geometry}
+\usepackage{fontspec,tikz,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\IfFileExists{fonts/Serif700.ttf}{
+\setmainfont{Serif400.ttf}[Path=fonts/,BoldFont=Serif700.ttf,ItalicFont=Italic400.ttf]
+\setsansfont{PS400.ttf}[Path=fonts/,BoldFont=PS700.ttf]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}}
+\definecolor{ink}{HTML}{302F2B}
+\definecolor{sage}{HTML}{405F51}
+\definecolor{fog}{HTML}{EBEFE8}
+\definecolor{umber}{HTML}{974D37}
+\definecolor{paper}{HTML}{FCFAF5}
+\pagecolor{paper}
+\hypersetup{colorlinks=true,urlcolor=sage,pdftitle={Independent rounding for line counts}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sage}Discrete geometry\enspace / \enspace Checkerboard no-three-in-line}
+\fancyhead[R]{\small\sffamily\color{umber}RESEARCH DRAFT}
+\fancyfoot[L]{\small\sffamily\color{sage}Line counts\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sage}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{ink}\fontsize{21}{26}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sage}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{umber}#1.}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\e}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}\colorlet{slate}{sage}\colorlet{sea}{sage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\link}[2]{\href{#1}{#2}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\pres}{\mathcal P}
+\begin{document}\color{ink}
+\pdfbookmark[0]{Independent rounding for line counts}{p0}
+\hd{Independent rounding for line counts}
+
+Fix either color of the checkerboard on $\{0,\ldots,n-1\}^2$. A placement is legal if no three of its sites lie on a straight line. The \emph{profile} of a placement records its counts separately on each row and each column, in order.
+
+\boxit{\textbf{Theorem 1.} Subject to the inputs on the last page, put
+\[
+ c=\frac{1374400022148920151847}{1197091999296000000000}
+   =1.1481156193151\ldots .
+\]
+For every sufficiently large $n$ and each integer $m$ with $|m-cn|\le\sqrt n$, legal placements of size $m$ on the prescribed color realize at least
+\[
+                             2^{\,0.9376n}
+\]
+distinct profiles. One can require at least $0.92025n$ occupied rows and $0.92025n$ occupied columns in every placement counted.}
+
+\sub{Which counts can we prescribe?}
+
+We use the site masses of the angular sweep in [2,3]. For a line of total mass $t$, draw one of $\lfloor t\rfloor,\lceil t\rceil$ with mean $t$. Make these draws independently, even on intersecting lines.
+
+\textbf{Theorem 2.} Take all rows, and in addition any fixed finite list of other directions, for example the columns and both diagonal directions. In each additional direction omit a suitably chosen $o(n)$ lines before drawing the counts. With probability tending to one, some legal placement realizes \emph{all} the drawn counts. More precisely, there is a distribution of legal placements with the original site marginals exactly, such that
+\begin{itemize}
+\item the counts on the specified lines always belong to the indicated rounding sets,
+\item their joint law has total variation distance at most $\exp(-n^{1/6})$ from independent rounding.
+\end{itemize}
+Here and throughout, the directions are fixed primitive integer directions. We consider the lines through board sites, including short ones.
+
+\sub{Why leave out lines?}
+If both families were complete, the row counts and the column counts would have to add up to the same number. We leave room to correct errors by reserving a sparse set of columns. A separate reserve serves each additional direction.
+
+Both results retain the earlier sweep's leading coefficient. They do not prove the conjectured lower bound $\lfloor1.5768233968\ldots n\rfloor-1$. No effective threshold for $n$ is available.
+
+{\small\color{slate}Research draft for independent review. Developed with OpenAI Codex. The results depend on the probability and angular estimates in the companion papers.}
+\newpage
+\pdfbookmark[0]{1   A rounding lemma}{p34}
+\hd{1\quad A rounding lemma}
+
+Let $V$ be a subset of the $n\times n$ grid. Each $i\in V$ has a mass $0<x_i\le C/n$. The sites are grouped into a fixed number of ordered blocks. For each $v\in V$, sum over unordered pairs of distinct sites $i,j\ne v$ in its own or earlier blocks, collinear with $v$. Suppose
+\[
+ t_L:=\sum_{i\in V\cap L}x_i\le 2-\epsilon\quad\text{for every line }L,\qquad
+ R_v(x):=\sum_{\{i,j\}}x_i x_j\le (1-\epsilon)\log n .          \tag{1}
+\]
+Here $C,\epsilon>0$ are fixed. The same block is included in full, regardless of the eventual order within it.
+
+\sub{Reserving sites}
+
+In each of $d$ fixed directions designate some lines of positive mass. Denote the collection by $\pres$ and number the directions $1,\ldots,d$. A line $L\in\pres$ in direction $j$ needs a set $B_L$ of sites on it with three properties.
+\begin{enumerate}
+\item They belong to the last block meeting $V\cap L$.
+\item Their mass is at least $\beta>0$, fixed independently of $n$.
+\item None lies on a designated line of index greater than $j$.
+\end{enumerate}
+The $B_L$ are disjoint. They may meet designated lines of smaller index.
+
+\boxit{\textbf{Lemma.} For all sufficiently large $n$, there exists a law on legal placements in $V$ with marginals $x_i$, rounding the designated counts to neighboring integers. Its count law differs from independent rounding of the $t_L$ in total variation by at most $\exp(-n^{1/5})$.}
+
+\sub{Probability input}
+
+We use the quota criterion of [1], Sections 1--13. In that result the masses are at most $C'/n$. Some lines have integer total mass one or two and require that many sites almost surely. They need disjoint final batches of fixed positive mass, each ordered after every other supported site of its line. Other sites are singleton groups. The other lines have a fixed margin below two. If the pair sum with strictly ordered predecessor groups is at most $(1-\epsilon')\log n$ for fixed $\epsilon'>0$, the law can realize every site marginal exactly.
+
+In applying this criterion the constants may depend on $C,\epsilon,\beta,d$ and the fixed directions. All bounds below are uniform for these parameters. A line of mass zero is automatically empty.
+\newpage
+\pdfbookmark[0]{2   Randomly changing the masses}{p62}
+\hd{2\quad Randomly changing the masses}
+
+For $L\in\pres$ let $K_L$ be the independent rounded counts. Use preliminary masses
+\[
+ w_i=x_i\prod_{\substack{L\in\pres\\i\in L}}\frac{K_L}{t_L}.
+                                                               \tag{2}
+\]
+Every factor is bounded by $2/\beta$, and $\E w_i=x_i$. Distinct sites on a line of direction outside the $d$ directions use disjoint factors. Write $R_v^*$ for (1) with all $d$ directions omitted. Thus
+\[
+                    \E R_v^*(w)=R_v^*(x).
+\]
+
+\sub{Uniform estimates}
+With $\eta=n^{-1/10}$, the following inequalities hold simultaneously except on an event of probability at most $\exp(-n^{1/4})$ for large $n$.
+\begin{align}
+ \left|\sum_{i\in V\cap L}w_i-K_L\right|&\le\eta &&(L\in\pres),\nonumber\\
+ \left|\sum_{i\in V\cap L}w_i-t_L\right|&\le\eta &&(L\notin\pres),\tag{3}\\
+ R_v^*(w)&\le R_v^*(x)+\eta &&(v\in V).\nonumber
+\end{align}
+For the line sums, condition on $K_L$ if present. The summands are then independent since every other designated line meets $L$ at most once. Their conditional expectations add to the given center. There are at most $n$ terms of size $O(1/n)$, so Hoeffding's inequality suffices.
+
+\sub{Effect of one count on a pivot}
+
+Fix $v$ and write $h_{vi}$ for the larger absolute entry of the primitive integer step from $v$ toward $i$. There are at most $2n/h_{vi}$ choices of the other endpoint of a pair containing $i$. Changing $K_L$ affects $R_v^*$ by at most
+\[
+                         b_L=\frac{A}{n}\sum_{i\in V\cap L}\frac1{h_{vi}}
+                         \qquad(v\notin L),
+\]
+with $A$ fixed, and by zero for $v\in L$ because that direction was omitted. The directions from $v\notin L$ to the sites on $L$ are distinct. There are $O(h)$ directions of height $h$. Summing through $\sqrt n$ and bounding the rest by $1/\sqrt n$ gives $b_L=O(n^{-1/2})$.
+
+Each site lies on at most $d$ designated lines, so summing $b_L$ over $L$ costs $O(\log n)$ by the same height count with at most $2n/h$ sites per direction. Hence $\sum b_L^2=O(n^{-1/2}\log n)$. The bounded differences inequality gives a failure probability at most $\exp(-\Omega(n^{3/10}/\log n))$. Union bounds prove (3), since only polynomially many lines and pivots need checking.
+\newpage
+\pdfbookmark[0]{3   Preserving exact expectations}{p95}
+\hd{3\quad Preserving exact expectations}
+
+Simply conditioning on (3) might change the marginal probabilities. We first make a small correction to the law of the counts. Let $G$ require (3) and the additional tests below. Set $p=\PP(G^c)$. Use the product law conditioned on $G$, which differs from the original law by $p$ in total variation.
+
+Each count has changed mean by at most $p$, since its range has length at most one. For each nondeterministic count we will correct its mean by flipping that coordinate alone on a suitable part of the conditioned law.
+
+\sub{Enough probability to flip}
+
+Let the upper rounding value have probability $a$ before conditioning. If the mean must be increased by $u>0$, the conditional probability of the lower value is $1-a+u\ge u$. Flip that value up with probability $u/(1-a+u)$ when it occurs. To decrease the mean, flip down with the corresponding probability. These are the desired conditional flip probabilities.
+
+Even for rare outcomes these probabilities are small. In the increase case
+\[
+ u=\frac{\PP(G^c,\text{upper})-ap}{1-p}\le\frac{(1-a)p}{1-p}.
+\]
+Thus $u/(1-a+u)\le p$ regardless of $a$. The decrease case follows by interchanging the two values. Use \emph{disjoint} subintervals of one uniform random number for the different coordinates, of lengths equal to those conditional flip probabilities. This is possible since $|\pres|=O(n)$ and $p\le\exp(-n^{1/4})$. Flip only if the coordinate is currently at the required value. Each mean is restored, and at most one flip occurs.
+
+\sub{Stability under one flip}
+
+In (3) every other line sum changes by $O(1/n)$ and the pair sum by $O(n^{-1/2})$. On the flipped line itself the error is multiplied by the ratio of the two counts if the old count was nonzero. When the old count was zero, we need control of the sum \emph{without} the factor $K_L/t_L$.
+
+We therefore require the following tests in $G$, also replacing $V\cap L$ by $B_L$ and $t_L$ by the mass of $B_L$ in the second version.
+\[
+ \left|\sum_{i\in V\cap L}x_i
+  \prod_{\substack{L'\in\pres,\ i\in L'\\ L'\ne L}}
+       \frac{K_{L'}}{t_{L'}} - t_L\right|\le\eta\qquad (L\in\pres).
+\]
+The same independent-summand estimate applies. After correction all errors in (3) are $O(\eta)$. Call the new law $\nu$. Its total variation distance to the product law is at most $(1+|\pres|)p\le\exp(-n^{1/5})$.
+\newpage
+\pdfbookmark[0]{4   Correcting the line sums}{p124}
+\hd{4\quad Correcting the line sums}
+
+Under $\nu$, recalculate the preliminary masses by (2). For $i\in V$ define
+\[
+             \mu_i=\E_{\nu}(w_i/x_i), \qquad y_i=w_i/\mu_i .
+\]
+The product in (2) is bounded by a fixed constant. Its expectation under the independent law is one, so $\mu_i=1+O(\exp(-n^{1/5}))$ and is positive. We now have $\E_\nu y_i=x_i$ exactly. The line and risk estimates in (3) still hold with error $O(\eta)$. For the risk this uses $R_v^*(w)=O(\log n)$.
+
+\sub{A triangular correction}
+
+Process designated lines by \emph{decreasing} direction index. For each line $L$ use only the sites of $B=B_L$ to correct the sum. This never changes sums already corrected. We perform each correction simultaneously across all outcomes of $\nu$, so that it preserves expected site masses.
+
+Write $\Delta=K_L-\sum_{i\in V\cap L}y_i$ with the current masses and $W=\sum_{i\in B} w_i$ using (2). We maintain that $y_i=0$ if $w_i=0$, so $K_L=0$ implies $\Delta=W=0$. Otherwise $W\ge \beta/4$ for large $n$. Indeed the additional tests on page 4 give mass at least $\beta-\eta$ before restoring the factor $K_L/t_L\ge1/2$. A flip on a different line can decrease this lower bound by only $O(1/n)$.
+
+For $i\in B$ update by
+\[
+ y_i\longleftarrow y_i+\frac{w_i}{W}\Delta
+                  +\sum_{j\in B}\frac{w_i w_j}{W}(r_i-r_j),             \tag{4}
+\]
+interpreting zero denominators as zero terms. Here $r_i$ are deterministic numbers still to be chosen. The update adds $\Delta$ in total, stays zero at sites with $w_i=0$, and so respects lines whose counts are zero.
+
+\sub{Balancing the expectations}
+
+The first adjustment alone could bias individual marginals. Define, with the same zero convention,
+\[
+ a_{ij}=\E_\nu(w_i w_j/W),\qquad b_i=-\E_\nu(w_i\Delta/W).
+\]
+Since $\E_\nu K_L=t_L$ and all earlier adjustments preserve expectations, $\E_\nu\Delta=0$, giving $\sum_{i\in B} b_i=0$. We require
+\[
+                    \sum_{j\in B} a_{ij}(r_i-r_j)=b_i\qquad(i\in B). \tag{5}
+\]
+This linear system is a weighted graph Laplacian. We next show it has a solution with the small size needed for nonnegativity.
+\newpage
+\pdfbookmark[0]{5   Bounds for the corrections}{p158}
+\hd{5\quad Bounds for the corrections}
+
+For $i\ne j$ in $B$, the two products in (2) share just their factor on $L$. Under independent rounding,
+\[
+              \E \frac{w_i w_j}{x_i x_j}
+                         =\E\big[(K_L/t_L)^2\big]\ge 1,
+\]
+with the square inside the expectation. The product is uniformly bounded, hence its expectation under $\nu$ is at least $1/2$ for large $n$. Because $W$ is bounded above by a constant and $w_i w_j=0$ if $W=0$, we have
+\[
+                        a_{ij}\ge c_0 x_i x_j
+\]
+for a fixed $c_0>0$. Thus the graph is complete with positive edge weights. The quadratic form $\sum_{i<j}a_{ij}(r_i-r_j)^2$ has just constants in its kernel. The zero sum of $b$ proves solvability of (5). Normalize by $\sum_{i\in B}x_i r_i=0$.
+
+\sub{Inductive estimate}
+
+Assume $|\Delta|=O(\eta)$ for the current direction, as holds initially by (3). Then $|b_i|=O(\eta x_i)$ because $W$ is bounded below whenever positive. At a maximizer $i$ of $r$,
+\[
+ b_i\ge c_0 x_i\sum_{j\in B}x_j(r_i-r_j)\ge c_0\beta x_i r_i .
+\]
+Apply the same argument to $-r$. We conclude that every $|r_i|=O(\eta)$. By (4) the change at each site is $O(\eta w_i)$ and the expectation of the change is zero by (5). The constants are independent of the line within a direction.
+
+The parallel lines of one direction have disjoint corrections. Consequently the sum on any other line changes by at most $O(\eta)$ over the entire direction, since $w_i=O(1/n)$. This proves the induction over the fixed $d$ directions. The final masses are $(1+O(\eta))w_i$, hence nonnegative, with all designated sums exact and fixed slack below two on every undesignated line.
+
+\sub{Applying the quota criterion}
+
+By (3), the final pair sum outside the $d$ directions is at most $(1+O(\eta))(R_v^*(x)+O(\eta))$. Restoring those directions costs $O(d)$, leaving fixed relative slack in (1). Discard zero sites. In each block put singleton sites first and then take the nonempty $B_L$ as batches in decreasing direction index, using only positive sites. Each retained batch has mass at least $\beta/8$ and follows every other supported site on its line. This uses all three reserve properties.
+
+For each count outcome apply [1] to these masses and groups. Mixing the resulting laws with $\nu$ gives the exact marginals and the claimed count law. This proves the lemma. \hfill$\square$
+\newpage
+\pdfbookmark[0]{6   Subdividing the angular sweep}{p188}
+\hd{6\quad Subdividing the angular sweep}
+
+For the application, embed $(x,y)$ at $p=((x+1/2)/n,(y+1/2)/n)$. Use the site masses of [2] without rescaling. With $M=3840$, take positive sites on the prescribed color in the open tiles of the $M\times M$ square mesh. Sites on this mesh's edges have mass zero. The mass in an open tile is a constant divided by $n$. The support has finitely many tiles of positive height.
+
+\sub{The geometric input}
+
+On ordinary tiles use the original clock $T$ of [3]. It is continuous and affine on each of finitely many triangles, none flat by the check on the last page. The postponed groups of [2] come last, in their prescribed order. By [2], all line sums have fixed slack below two. At each ordinary pivot $p$ use the old density up to clock $T(p)$, omitting postponed tiles. At a postponed pivot use the new density through its entire group. The resulting density $f$ in the mass convention $f/n$ satisfies, with fixed slack,
+\[
+  \frac{3}{2\pi^2}J_p(f)<1,\qquad
+  J_p(f)=\int_0^\pi\left(\int_{\mathbb R}
+      f\big(p+r(\cos\theta,\sin\theta)\big)\,dr\right)^2d\theta.      \tag{6}
+\]
+Indeed [2] includes its scale $\gamma$ outside the density in the angular score. We include it in $f$. Changing the slope variable to angle cancels the chord factor after squaring. For the ordinary pivots the old estimate applies by monotonicity.
+
+\sub{Getting entire blocks into (1)}
+
+Subdivide each tile into congruent axis-parallel squares of side $a$, with a common, sufficiently fine, fixed subdivision. Assign internal boundaries consistently by half-open intervals. Use one block per positive subsquare, ordered on ordinary tiles by clock at its center, breaking ties arbitrarily. Refine the postponed groups into blocks in any order within a group.
+
+For an ordinary pivot $p$, its possible additional predecessors lie where $|T-T(p)|\le A a$, with $A$ fixed by the Lipschitz bound. These strips have combined area $O(a)$ uniformly by the finitely many nonconstant affine pieces. For a region $E$,
+\[
+                           J_p(\mathbf{1}_E)\le4\,\operatorname{area}(E).
+\]
+Indeed a subset of a ray of length $l$ has radial first moment at least $l^2/2$. Apply $(l_++l_-)^2\le2l_+^2+2l_-^2$ to the opposite rays and integrate in angle. By the triangle inequality for the $L^2$ norm, the increase in $\sqrt{J_p}$ is $O(\sqrt a)$. Choose $a$ small enough to preserve uniform slack. At postponed pivots no enlargement is needed.
+\newpage
+\pdfbookmark[0]{7   Choosing the reserved sites}{p213}
+\hd{7\quad Choosing the reserved sites}
+
+The angular transfer of [2, Section 2] gives (1) for the blocks just chosen. Specifically, (6) multiplied by $\log n$, plus $O(1)$, bounds the pair sum including the pivot's whole block. The enlarged densities are bounded and piecewise constant on a uniformly bounded number of polygonal regions. The possible parallel coincidence of a chord with a region edge affects only finitely many directions per pivot, costing $O(1)$ separately. Equivalently one can use the transfer proof of [1, Section 14].
+
+\sub{Finding a long final segment}
+
+Use rows as direction one and designate every row of positive mass. For each row meeting the support, the last block meeting it gives a segment of length $a$ except possibly endpoints. It contains at least a constant times $n$ supported sites. This remains true on an internal subdivision boundary by our assignment rule.
+
+For each further direction remove lines passing within distance $\rho$ of a subdivision vertex, for a small fixed $\rho>0$. This removes $O(\rho n)+O(1)$ lines per direction because the number of vertices is fixed and consecutive parallel grid levels have spacing a constant times $1/n$. The implicit constants can depend on the subdivision.
+
+In every remaining line of positive mass, the last block meeting the line supplies a segment of length bounded below by a positive constant. Indeed opposite edges are distance $a$ apart. A chord between adjacent edges of length less than $\rho$ would put the line within $\rho$ of their common vertex. The segment contains $\Omega(n)$ supported sites because every one or every second primitive step stays on the prescribed color. Lines of mass zero already meet their count requirement.
+
+\sub{Reserving a fraction of the other directions}
+
+Independently in each additional direction leave each eligible positive line undesignated with probability $\rho$. For a candidate line $L$ in direction $j$, the sites of its last segment remain available for $B_L$ if they avoid every designated line of index larger than $j$. For any one site this has probability at least $\rho^{d-j}$. For distinct sites of the same line these events are independent, since no crossing line is repeated.
+
+Thus with probability tending to one every designated line has $\Omega(n)$ available sites in that segment and each direction loses at most $O(\rho n)+O(1)$ lines altogether, by concentration and a union bound. Fix such a choice and take all available sites for each batch. Each site has mass at least a fixed positive constant divided by $n$, furnishing a fixed $\beta$ for the lemma.
+
+For each fixed $\rho$ the lemma applies for sufficiently large $n$. Let $\rho$ decrease to zero sufficiently slowly, by successive thresholds for $\rho=1/2,1/3,\ldots$. This gives the asserted $o(n)$ exceptions in each additional direction, with the total variation bound of Theorem 2. \hfill$\square$
+\newpage
+\pdfbookmark[0]{8   Counting profiles at a given size}{p234}
+\hd{8\quad Counting profiles at a given size}
+
+Take rows and columns in Theorem 2. At a row in open tile strip $i$, numbered $0\le i<M$, the total $t_L$ is $z_i+O(1/n)$ with $z_i$ the integrated mass coefficient in that strip, including the factor $1/2$ for the color. This follows by counting sites in each interval. At most $O(1)$ rows fall on the old mesh edges and have zero mass. By symmetry the columns have the same limits.
+
+The data on the last page give
+\begin{align*}
+ \frac1M\sum_i z_i &= c,\qquad
+ \frac1M\sum_i\min(z_i,1)>0.9202579,\\
+ \operatorname{dist}(z_i,\mathbb Z)&>0.0012,\qquad
+ \frac1M\sum_i H_2(\{z_i\})>0.46882 ,
+\end{align*}
+where $H_2(p)=-p\log_2 p-(1-p)\log_2(1-p)$ and $\{z\}$ denotes fractional part. Each strip contains $n/M+O(1)$ rows. Thus the original row totals sum to $cn+O(1)$, and each positive row has rounding probabilities uniformly separated from zero. The same holds for columns before omissions.
+
+\sub{Independent rounding}
+
+Write $P$ for the product law on all row counts and the specified column counts. Their joint entropy exceeds $0.93763 n$ for large $n$. Indeed the limiting entropy per $n$ exceeds $2(0.46882)$, since $o(n)$ omitted counts cost at most $o(n)$ bits.
+
+For a vector $k$ drawn from $P$, the quantity $-\log_2 P(k)$ is a sum of independent bounded terms with mean equal to the entropy. The probability of a value below $0.93761 n$ is exponentially small. The expected number of occupied rows is $\sum_L\min(1,t_L)$ over rows, and likewise for the specified columns. Both expectations exceed $0.920255 n$ for large $n$. By the same concentration bound each count of occupied lines is at least $0.92025n$ except with exponentially small probability.
+
+\sub{Total size}
+
+For every integer $m$ in Theorem 1 the probability that the row counts add to $m$ is $\Omega(n^{-1/2})$. To see this, choose one open horizontal strip and one parity of row index. Its $N=\Theta(n)$ rows have identical mass, since their available column indices and heights coincide. Their sum is a fixed integer plus a binomial variable with parameter bounded away from zero and one.
+
+The other rows have independent total of variance at most $n$, hence probability at least $3/4$ of being within $2\sqrt n$ of their expectation. The binomial variable must then hit an integer within $O(\sqrt N)$ of its mean. Stirling's formula bounds every such probability below by a fixed positive multiple of $N^{-1/2}$.
+\newpage
+\pdfbookmark[0]{9   Realizing the profiles}{p260}
+\hd{9\quad Realizing the profiles}
+
+Theorem 2 implies that the $P$-probability of an infeasible count vector is at most $\exp(-n^{1/6})$, since the actual count law gives this event probability zero. Remove such vectors and the exponentially rare exceptions on page 9 from the event that the rows sum to $m$. Its remaining probability is still $\Omega(n^{-1/2})$. Each remaining vector has probability at most $2^{-0.93761n}$. Thus there are at least
+\[
+                        \Omega(n^{-1/2})\,2^{0.93761 n}
+                         \ \ge\ 2^{0.9376 n}
+\]
+distinct feasible vectors for large $n$. Different vectors necessarily give different full profiles. The row counts determine the size and both families meet the occupation bounds. This proves Theorem 1. \hfill$\square$
+
+\sub{Where the occupied rows occur}
+
+The limits $z_i$ exceed one precisely for
+\[
+                        0\le i<1272\quad\text{or}\quad3576\le i<3840 .
+\]
+Thus every positive row in these outer strips receives one or two points, and the intervening rows receive zero or one. The analogous conclusions hold on the specified columns. In a typical independently rounded vector, about $0.227858n$ rows have two points.
+
+\sub{Arithmetic and sources}
+
+For the integer heights $h_{ij}$ on the fine mesh, including the boosts in [2],
+\[
+           z_i=\frac{\gamma}{2M\cdot10^5}\sum_j h_{ij},
+           \qquad \gamma=\frac{73478515264}{51957118025}.
+\]
+The script \texttt{profiles.py} checks the numerical assertions, triangle nonflatness and height symmetry. For entropy it reduces $1/p=2^k q$ with $1\le q<2$, and bounds $\log q$ below by ten terms of $2\operatorname{arctanh}((q-1)/(q+1))$. An upper bound for $\log 2$ uses the geometric tail. This script checks neither the probability criterion nor the angular enclosures.
+
+\small
+[1] \emph{Prescribed line counts in an ordered sweep}, companion draft, Sections 1--14. We use its exact-marginal criterion as a mathematical input.
+
+[2] \emph{An ordered sweep on one checkerboard color}, companion draft, Sections 1--4, including \texttt{proof.dat} and its enclosure for the postponed groups.
+
+[3] Alswek123, \link{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/cd104994c78e1ee00438546f65556e89fe9f1cdb/followup/mono/angle160}{\emph{A monochromatic all-direction sweep with coefficient 1.148101801}}, revision \texttt{cd104994}, \texttt{angle160/m160.dat} and the original angular bound. The present note uses the same geometric inputs as [2] without a new replay.
+\end{document}

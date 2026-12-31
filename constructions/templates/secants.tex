@@ -1,0 +1,393 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=16pt]{geometry}
+\usepackage{fontspec,tikz,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\IfFileExists{fonts/Serif700.ttf}{
+\setmainfont{Serif400.ttf}[Path=fonts/,BoldFont=Serif700.ttf,ItalicFont=Italic400.ttf]
+\setsansfont{PS400.ttf}[Path=fonts/,BoldFont=PS700.ttf]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}}
+\definecolor{ink}{HTML}{302F2B}
+\definecolor{sage}{HTML}{405F51}
+\definecolor{fog}{HTML}{EBEFE8}
+\definecolor{umber}{HTML}{974D37}
+\definecolor{paper}{HTML}{FCFAF5}
+\pagecolor{paper}
+\hypersetup{colorlinks=true,urlcolor=sage,pdftitle={Short secants and large extensions}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sage}Discrete geometry\enspace / \enspace Checkerboard no-three-in-line}
+\fancyhead[R]{\small\sffamily\color{umber}RESEARCH DRAFT}
+\fancyfoot[L]{\small\sffamily\color{sage}Short secants\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sage}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{ink}\fontsize{21}{26}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sage}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{umber}#1.}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\e}{\varepsilon}
+\newcommand{\DM}{D_e(M,N)}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+\linespread{1.15}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\subpage}[2]{\newpage\pdfbookmark[0]{#1}{#2}\hd{#1}}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\begin{document}\color{ink}
+\pdfbookmark[0]{Short secants and large extensions}{p1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\height}{\operatorname{ht}}
+\newcommand{\dd}{\operatorname{deg}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\om}{\omega}
+\hd{Short secants and large extensions}
+
+Write $G_n=\{0,\ldots,n-1\}^2$. A set is in general position if no three distinct members lie on one line. The board may be the full grid or one prescribed color $(x+y)\bmod 2$.
+
+\boxit{\textbf{Theorem 1.} Every inclusion-maximal set in general position on any of these boards has at least $n^{3/4-o(1)}$ members. More generally, fix $\delta>0$ and use any board of at least $\delta n^2$ sites in $G_n$. The same lower bound holds.}
+
+\sub{Keeping all the prescribed points}
+
+Let $A$ be in general position on one color. Fix $\e>0$ and assume $|A|\le n^{3/4-\e}$. All conclusions below are uniform in $A$, for sufficiently large $n$. An extension means a set in general position on the same color containing all of $A$.
+
+\boxit{\textbf{Theorem 2.} There is an extension of size at least $n-o(n)$. Under the ordered sweep and numerical inputs specified on the last page there is an extension of size at least $\lceil1.148121 n\rceil$. With the counting estimates there are at least
+\[
+            n^{0.108639 n}\quad\text{extensions of size exactly }
+            \lceil1.148121 n\rceil
+\]
+and at least $n^{0.402769 n}$ extensions of size exactly $n$.}
+
+\sub{Method}
+
+The key quantity is the total number of lattice positions on secants determined by $A$, counted with multiplicity. We control this number by descending through congruence classes. A randomly sampled interpolation determinant bounds the branching at each step. Conics and cubics require separate treatment, since large subsets on these curves can prevent interpolation.
+
+Theorem 1 and the first assertion of Theorem 2 do not use the ordered sweep, numerical profiles or a computer search. The extension threshold improves the $o(n^{2/3})$ range of \emph{Keeping prescribed points}. No effective starting side is given.
+
+\subpage{1\quad Counting short directions}{p2}
+For distinct points $a,b\in G_n$ write $b-a=qv$ with $q>0$ an integer and $v$ a primitive integer vector. Set $h(a,b)=\|v\|_\infty$. This is the ordinary primitive height, even for points on one color.
+
+For a set $S$ of size $m$ in general position put
+\[
+ E_H(S)=\#\{\{a,b\}\subset S:h(a,b)\le H\},\qquad
+ W(S)=\sum_{\{a,b\}\subset S}\frac1{h(a,b)} .
+\]
+Unless stated otherwise, $m\le n^{3/4}$. Our estimate is uniform over these sets and $1\le H\le n$.
+
+\boxit{\textbf{Short-direction estimate.} For each fixed $\eta>0$ put
+$u=\max(H,n^{1/4+\eta})$. Then
+\[
+                 E_H(S)\le n^{o(1)}m^{3/2}\sqrt{u}.             \tag{1}
+\]
+The term $o(1)$ may depend on $\eta$. We prove (1) on the following pages.}
+
+\sub{Consequences of (1)}
+
+There are at most $4j$ unoriented directions of exact height $j$. At any fixed point of $S$ the directions to all other members are distinct. Thus the contribution to $W(S)$ up to height
+$T=m^{1/4}n^{1/16}\le n^{1/4}$ is $O(mT)$, assuming $m\ge1$.
+
+Above $T$ sum dyadically, bounding each range $(H/2,H]$ by $2E_H/H$. The function $\sqrt{\max(H,n^{1/4+\eta})}/H$ decreases. Hence the remaining contribution is at most
+\[
+ n^{o(1)}m^{3/2}n^{1/8+\eta/2}/T.
+\]
+At the last bin one may replace $H>n$ by $n$ in (1). As $\eta$ was arbitrary,
+\[
+              \boxed{\quad W(S)\le m^{5/4}n^{1/16+o(1)}.\quad}       \tag{2}
+\]
+Each secant contains at most $n/h(a,b)$ sites of $G_n$ other than its two defining points. For $m\le n^{3/4-\e}$ the union of these sites and $S$ has size at most $m+nW(S)=o(n^2)$. This proves Theorem 1.
+
+\subpage{2\quad Conics and cubics}{p3}
+Throughout the proof one may translate an integer residue class by minus its least nonnegative coordinate residues and divide it by its modulus to place it back in $G_n$. This does not change any primitive height.
+
+\lead{Curve estimate} For an irreducible plane curve $F=0$ over $\mathbb C$ of degree two or three, the number of short pairs in $S$ with at least one endpoint on the curve is at most
+\[
+                         n^{o(1)} m H.                           \tag{3}
+\]
+If there are at most nine points on the curve, this is immediate. Otherwise take $F$ to have integer coefficients of absolute value $n^{O(1)}$. Indeed any other polynomial of degree at most $\dd F$ through those points is proportional to $F$ by B\'ezout. Integer maximal minors of the evaluation matrix give such an equation.
+
+\lead{One endpoint off the curve} Fix $a$ outside the curve. For $b=a+qv$ on it, $q$ divides $F(a)\ne0$. There are $n^{o(1)}$ choices by the divisor bound. For fixed $q$ there are $O(H)$ possible $b$, since their first coordinates take at most $2H+1$ values and each column has at most two members.
+
+\lead{Both endpoints on a conic} For fixed $a$ on the conic write
+\[
+            F(a+tv)=tL(v)+t^2Q(v),\qquad L(v)=c v_1+d v_2.
+\]
+If $b=a+qv$ is another point, $Q(v)\ne0$ since otherwise the entire line belongs to the curve. Thus $Q(v)\mid L(v)$. Modulo $|Q(v)|$, the vector $(d,-c)$ is a multiple of $v$. Complete the primitive vector $v$ to an integer basis of determinant one and use $\det(v,(d,-c))=-L(v)$. Hence
+\[
+                          Q(v)\mid Q(d,-c).
+\]
+The right side is a nonzero integer of polynomial size, since the conic is smooth at $a$ and cannot contain its tangent. For each of its signed divisors $b_0$, the equation $Q(v)=b_0$ has $O(H)$ solutions in $[-H,H]^2$. If there is a square term solve in that coordinate, and for a pure product fix either coordinate. This proves (3) for conics.
+
+\lead{Cubics} There are $O(1)$ singular points by B\'ezout, costing $O(m)$ pairs. The next page treats every smooth anchor on the cubic.
+
+\subpage{3\quad A sieve for cubic directions}{p4}
+
+Translate a smooth point $a$ of the cubic to zero. Apart from the vertical direction write a line as $(x,tx)$. The cubic restricted to it is
+\[
+             x\big(L(t)+xQ(t)+x^2R(t)\big)
+\]
+where the displayed coefficients have degrees at most $1,2,3$ and $L,R$ are nonzero. The quadratic in $x$ is irreducible over $\mathbb C(t)$. Indeed substituting $y=tx$ is an isomorphism after inverting $x$ in the two polynomial rings. The original irreducible cubic remains irreducible there, and $L\ne0$ removes any further factor of $x$. Apply Gauss's lemma.
+Thus $\Delta=Q^2-4LR$ is a nonsquare polynomial of degree at most four, with integer coefficients of polynomial size in $n$.
+
+A further rational point on the line requires $\Delta(t)$ to be a rational square. This also holds if the quadratic drops in degree. Write $\Delta=cP^2D$ with $P,D$ integral, $c$ a nonzero integer, and $D$ squarefree of positive degree. These quantities have polynomial height by the elementary root bound for a polynomial of bounded degree and Gauss's lemma. Exclude primes dividing twice $c$, the leading coefficient or discriminant of $D$, or the content of $P$. There are $O(\log n)$ excluded primes. For every other prime $p$, the possible slopes reduce to at most
+\[
+                           p/2+O(\sqrt p)
+\]
+points of the projective line modulo $p$. This follows from the quadratic character sum bound of Weil applied to $cD$, allowing also the roots of $P,D$ and the point at infinity. A rational square integral at $p$ reduces to a square or zero.
+
+\lead{Larger sieve} Choose an absolute constant $C$ in the preceding upper bound. Suppose there are $N$ such primitive directions of height at most $H$. Distinct representatives have nonzero determinant of absolute value at most $2H^2$. Count ordered pairs with equal projective reduction at good primes $p\le X$. By Cauchy's inequality,
+\[
+ N^2\!\!\sum_{p\le X}^{*}\frac{\log p}{p/2+C\sqrt p}
+ -N\!\!\sum_{p\le X}^{*}\log p
+             \le N(N-1)\log(2H^2).
+\]
+The first sum is $2\log X+O(\log\log n)$ for $X\le n^2$, by Mertens' estimate. Omitting $O(\log n)$ primes costs this much by splitting at $(\log n)^2$. Take $X=Hn^\xi$ with any fixed $0<\xi<1$. The second sum is $O(X)$, giving $N\ll_\xi Hn^\xi$. There is at most one partner per direction. Since at most one partner lies in each direction and $\xi$ is arbitrary, this completes (3).
+
+\subpage{4\quad Curves of higher degree}{p5}
+We need the following uniform elementary version of the determinant method. If $F$ is irreducible over $\mathbb C$ of degree $4\le e\le n^{1/4}$, then the number of points of $S$ on $F=0$ is
+\[
+                         O_\eta(e^2 n^{1/4+\eta}).                \tag{4}
+\]
+If $F$ is not proportional to its conjugate, B\'ezout gives at most $e^2$ real points. Otherwise use a real equation, scaling both coordinates by $1/n$ into the unit square.
+
+\lead{Monomials} Choose a sufficiently large constant $l$ depending only on $\eta$. Among monomials of degree at most $l$ omit the multiples of the leading monomial of $F$ in graded lexicographic order. No nonzero combination of the remainder is divisible by $F$. Let $r$ be their number and $b$ their total degree. We can arrange
+\[
+ \frac{b}{\binom r2}<\lambda,\qquad
+ \lambda=\begin{cases}1/4+\eta/2 & e\le l,\\ \eta/2 & e>l.\end{cases}
+\]
+For fixed $4\le e\le8$ the ratio tends to $1/e$ since $r=el+O_e(1)$ and $b=el^2/2+O_e(l)$. For $9\le e\le l$ use $r\ge 9l-O(1)$ and $b\le lr$. For $e>l$ use all $\binom{l+2}2$ monomials.
+
+\lead{Graph arcs} Remove the boundary, the points where $F_y=0$ and all zeros of the numerators of the derivatives of $y(x)$ up to order $r$, skipping numerators divisible by $F$, whose derivatives are identically zero along the curve. Implicit differentiation gives denominators that are powers of $F_y$ and numerator degrees $O_l(e)$. The product $B$ of the excluded factors has degree $O_l(e)$ and is not divisible by $F$. B\'ezout bounds the removed points by $O_l(e^2)$.
+
+There are $O_l(e^2)$ connected components left. To see this, choose one point in each of any finite collection of components. Truncate to $|B|\ge\delta$ inside the closed square, taking $\delta>0$ small enough to preserve these points. Every component of the compact truncation meets $B=\pm\delta$ at its minimum $x$, since otherwise the implicit function theorem extends it to smaller $x$. Choose $\delta$ avoiding constant restrictions of $B$ to the curve. B\'ezout bounds these intersections by $O_l(e^2)$. Separate original components remain separated after truncating, giving the claim. Each original component is a graph on an interval, since the $x$ coordinate has nonzero derivative along this smooth arc.
+
+\subpage{5\quad Interpolation on an arc}{p6}
+On the graph interval split into dyadic pieces by distance to the nearer endpoint. The end portions within $1/n$ of an endpoint contain only $O(1)$ sites of $S$ by the column bound. There are $O(\log n)$ other pieces. Where the endpoint distance is between $\delta$ and $2\delta$, the derivatives satisfy
+\[
+                  |y^{(j)}(x)|\ll_l\delta^{-j}
+                     \quad(1\le j<r).
+\]
+In fact the derivative has constant sign and is monotone, by the cuts on the preceding page. In the direction of nondecreasing absolute value, use a $j$th finite difference with step $\delta/(2j)$. Its absolute value is at most $2^j$ since the ordinate is bounded by one. The iterated integral formula for the difference bounds it below by $(\delta/(2j))^j |y^{(j)}(x)|$. The same derivative bounds with changed constants hold for each selected monomial along the graph, by the product rule.
+
+\lead{Short intervals} Split each piece into $O(n^\lambda)$ intervals of length at most $\delta n^{-\lambda}$. For any $r$ distinct scaled grid points in one interval the determinant of their monomial evaluations has absolute value at most
+\[
+                        O_l(n^{-\lambda\binom r2}).
+\]
+Indeed divide out the Vandermonde product of the abscissae, leaving a determinant of divided differences of orders $0,\ldots,r-1$. Each entry of order $j$ is bounded by the supremum of the $j$th derivative divided by $j!$. The powers of $\delta$ cancel. Distinct abscissae are automatic on one graph.
+
+Multiplication by $n^b$ gives an integer. It vanishes for sufficiently large $n$, by the strict inequality on the preceding page. There are only finitely many monomial choices for the fixed $l$. Thus some nonzero combination of the monomials vanishes at all the points of the interval, also when there are fewer than $r$ points. B\'ezout now bounds their number by $el$.
+
+\lead{Total} The bound is $O_l(e^3 n^\lambda\log n)$. For $e\le l$ absorb a factor $e$ in the constant. For $e>l$ use $e\le n^{1/4}$. This proves (4).
+
+\smallskip
+The proof needed general position only for the end portions. All constants in (4) are uniform in the equation of the curve.
+
+\subpage{6\quad A balanced interpolation matrix}{p7}
+
+Let $S$ now have size $s\le n^{3/4}$. Suppose
+\[
+ s\ge K u,\qquad
+ |S\cap F|\le \sqrt{s u}
+ \quad\text{for every irreducible conic or cubic }F.                \tag{5}
+\]
+Choose $c>0$ sufficiently small depending only on $\eta$, then $K$ sufficiently large. Use
+\[
+ d=\lfloor c\sqrt{s/u}\rfloor\ge 2,\qquad r=\binom{d+2}2 .
+\]
+Thus $r\asymp_\eta s/u$ and $d\le n^{1/4}\le u$. Form the $s$ by $r$ matrix $X$ of all monomials through degree $d$ evaluated at the integer points.
+
+\lead{Rank claim} The columns are independent and every nonempty proper subset $T$ of the rows has
+\[
+                         \rank X_T>\frac{r}{s}|T|.                 \tag{6}
+\]
+For $|T|\le 2d+1$ the rows are independent. To separate any one point, pair up the others and take the product of the lines through the pairs, using a line missing the distinguished point for any singleton. Thus for larger $T$ its rank $k$ is at least $2d+1$.
+
+Suppose $k<r$. A nonzero polynomial of degree at most $d$ vanishes on $T$. Factor it over $\mathbb C$. An irreducible component of degree $e$ is called heavy here if it contains more than $de$ points of $T$. By B\'ezout every degree-at-most-$d$ polynomial vanishing on $T$ contains every heavy component. If their total degree, counted without multiplicity, is $a$, dimension counting gives
+\[
+            k\ge r-\binom{d-a+2}2\ge ad/2.
+\]
+The remaining components account for at most $d^2$ points. No line is heavy. By (4) and (5) we have
+\[
+ |T|\le d^2+a\sqrt{su}+C_\eta a d u
+       \le k u(1+4/c+2C_\eta).
+\]
+Here $d\ge(c/2)\sqrt{s/u}$ and $\sum e^2\le ad$ on heavy components. Since $r/s\le 3c^2/u$, a small enough $c$ proves (6) and rules out $k<r$ for $T=S$.
+
+\subpage{7\quad Sampling nonsingular minors}{p8}
+
+We give the sampling details to track the cost of pairs that do not occur independently. Under (5), take a random set $R$ of $r$ rows such that every possible $X_R$ in its support is nonsingular and all rows have inclusion probability $r/s$.
+
+\lead{Existence} On $\sum_i z_i=0$ minimize
+\[
+      \log\sum_{|B|=r}\det(X_B)^2\exp\!\left(\sum_{i\in B}z_i\right).
+\]
+To see that a minimum exists, sort the $z_i$ in decreasing order and greedily take independent rows. The number of rows taken through position $j$ equals the rank of the first $j$ rows. Thus the weight sum of this basis exceeds $r\sum_i z_i/s=0$ by at least $(\max z_i-\min z_i)/s$, by (6) and summation by parts. Its nonzero integer determinant has absolute value at least one. Thus the objective tends to infinity as the norm tends to infinity in this hyperplane. At a minimum take probabilities proportional to the summands. The partial derivatives, which are the inclusion probabilities, are equal and sum to $r$.
+
+\lead{Pair control} Scale row $i$ by $\exp(z_i/2)$ and make the columns orthonormal by an invertible change on the right, obtaining $U$. The latter change multiplies every maximal minor by the same nonzero determinant. By Cauchy--Binet the probabilities are $\det(U_B)^2$. Write $P=UU^{\mathsf T}$.
+
+For any index set $I$, one has $\PP(I\subset R)=\det(P_{I,I})$. Indeed compare coefficients of $\prod_{i\in I}t_i$ in
+\[
+ \E\prod_{i\in R}(1+t_i)
+ =\det\big(I_r+U^{\mathsf T}\operatorname{diag}(t_i)U\big)
+ =\det\big(I_s+\operatorname{diag}(t_i)P\big).
+\]
+In particular, for distinct indices $i,j$,
+\[
+ \PP(i,j\in R)=(r/s)^2-P_{ij}^2,\qquad \sum_{i,j}P_{ij}^2=r.          \tag{7}
+\]
+Appending a distinct third index multiplies this joint probability by at most $r/s$, by the Gram determinant formula. This inequality includes the case of zero joint probability.
+
+\subpage{8\quad Divisibility of the determinant}{p9}
+
+For $b\ge0$ let $e(b)$ be the smallest total degree sum of $b$ distinct monomials in two variables. Then $e(0)=e(1)=0$, the sequence is convex, and $e(b)\gg b^{3/2}$ for $b\ge2$ by counting the monomials through each degree.
+
+For any fixed sample $R$ with nonzero determinant and any prime $p$, let $\calC_{p^j}$ denote the partition of $S$ into pairs of coordinate residues modulo $p^j$. We claim
+\[
+ v_p(\det X_R)\ \ge\
+          \sum_{j\ge1}\ \sum_{C\in\calC_{p^j}} e(|C\cap R|).         \tag{8}
+\]
+Here $v_p$ is the exponent of $p$. In fact (8) applies to any square evaluation matrix of integer polynomials on these points.
+
+\lead{One level} Expand the determinant by blocks of rows with equal residue modulo $p$. Each term is a signed product of square minors, one per block. In a block with $b$ rows write the points as $a+py$ with $a$ constant. Each column is a sum of integer multiples of columns
+\[
+                    p^{\alpha_1+\alpha_2}y_1^{\alpha_1}y_2^{\alpha_2}.
+\]
+In the determinant expansion of that minor only distinct monomials can survive. They contribute a power of $p$ of exponent at least $e(b)$, leaving an integer polynomial determinant on the normalized points $y$. Repeat inside the block. The next residue classes of $y$ are precisely the refinements modulo $p^2$ of the original points. The powers of $p$ add when the block determinants are multiplied. Every summand has the claimed divisibility by induction until all blocks are singletons. This proves (8).
+
+\lead{Upper bound} Since $|\det X_R|\le r!n^{rd}$ and $d=O(\sqrt r)$, taking expectations gives
+\[
+ \sum_{p,j}\log p\sum_{C\in\calC_{p^j}}\E e(|C\cap R|)
+                       \ll r^{3/2}\log n.                         \tag{9}
+\]
+Only classes with at least two members matter. In particular every prime power contributing to the sum is less than $n$.
+
+\subpage{9\quad A bound on the residue classes}{p10}
+
+Under (5), for $C\in\calC_{p^j}$ put $f_C=|C|/s$. We claim
+\[
+ \sum_{p,j}\ \sum_{\substack{C\in\calC_{p^j}\\ |C|\ge2}}
+ f_C^2\min\big(f_C^{-1/2},\sqrt{s/u}\big)\ \ll_\eta\ \log n .       \tag{10}
+\]
+In this sum different prime powers are counted separately even when they produce the same subset of points.
+
+\lead{Large mean} Put $Z=|C\cap R|$ and $\mu=\E Z=r f_C$. For $\mu\ge2$, convexity, using linear interpolation between integer arguments, implies
+$\E e(Z)\gg\mu^{3/2}$.
+
+\lead{Small mean} For $\mu<2$ let $(Z)_a=Z(Z-1)\cdots(Z-a+1)$. The triple estimate on page 8 gives
+\[
+ \E(Z)_3\le\mu\,\E(Z)_2.
+\]
+Thus at most half the expectation of $(Z)_2$ can come from $Z\ge6$, since $(Z)_3\ge4(Z)_2$ there. For $Z\le5$ one has $e(Z)\ge (Z)_2/20$. From (7),
+\[
+ \E e(Z)\ \ge\ \frac{1}{40}\E(Z)_2
+ \ \ge\ \frac1{40}
+       \left(\frac{\mu^2}{2}-\sum_{\substack{i,j\in C\\i\ne j}} P_{ij}^2\right).
+\]
+The last step uses $|C|\ge2$.
+
+\lead{Summing the deficits} A fixed ordered pair $i\ne j$ belongs to the same class exactly for prime powers dividing the coordinate gcd of its difference. The sum of $\log p$ over those powers is the logarithm of that gcd, at most $\log n$. Hence the total subtracted term, with the weights of (9), is at most $r\log n$. It follows that
+\[
+ \sum_{p,j,C:\,|C|\ge2}
+       \min(\mu^{3/2},\mu^2)\log p\ll r^{3/2}\log n .
+\]
+Divide by $r^{3/2}$ and use $\log p\ge\log2$ and $r\asymp_\eta s/u$ to obtain (10).
+
+\subpage{10\quad Descending through residue classes}{p11}
+
+Call a pair short when its primitive height is at most $H$. For a set $S$ of size $s$ put
+\[
+                        w(s)=s^{3/2}\sqrt{\min(s,u)}.
+\]
+We describe a random procedure that returns one short pair or fails. Keep the original labels whenever coordinates are changed.
+
+\lead{Terminal pairs} While the current remainder has $t\ge Ku$ points and some irreducible conic or cubic contains more than $\sqrt{tu}$ of them, remove all points on such a curve. Fix all choices of curves deterministically at each node. This takes at most $2\sqrt{s/u}$ steps, since each step reduces $\sqrt t$ by at least $\sqrt u/2$.
+
+Declare terminal all short pairs meeting a removed point. Also declare terminal the short pairs left if fewer than $Ku$ points remain, and all pairs at actual maximum-coordinate distance at most $H$. By (3) the removals account for at most $n^{o(1)}sH\sqrt{s/u}$ pairs when $s\ge Ku$. The small remainder costs $O_K(\min(s^2,u^2))$ and close pairs cost $O(\min(s^2,sH))$ by counting columns. In all cases there are at most
+\[
+                             A_n w(s)
+\]
+terminal pairs, with $A_n=n^{o(1)}$ uniform over all nodes. Give each terminal pair probability $1/(2A_n w(s))$ of being returned immediately.
+
+\lead{Transitions} If the final remainder has $t\ge Ku$ points, take as possible children all its residue classes of size $b\ge2$ modulo any prime power. Each child is translated by its residue and divided by its modulus. Give this transition probability
+\[
+                          \frac{w(b)}{L w(s)},\qquad L=C_\eta\log n .
+\]
+Indeed $w(s)\ge w(t)$ and, writing $f=b/t$,
+\[
+                 \frac{w(b)}{w(t)}
+                   =f^2\min\big(f^{-1/2},\sqrt{t/u}\big).
+\]
+The remainder satisfies (5) with $t$ in place of $s$, so (10) makes the sum at most $1/2$ for a sufficiently large $C_\eta$. Use any unused probability for failure. Repeat on the chosen child. Each transition at least halves the integer diameter, so this procedure always stops.
+
+\subpage{11\quad Charging all orders of the prime factors}{p12}
+
+Fix a particular short pair of the original set of $m$ points. Let $q$ be its coordinate gcd. Write $q$ as the product of $k$ distinct prime-power blocks, one full power for each distinct prime divisor. Choose any permutation of these blocks.
+
+As long as the pair is not terminal, it survives the removals and lies in one common residue class for the next block. Descend to that class. This divides its current gcd by precisely that block. By the time the blocks run out the gcd is one, so the pair is at distance at most $H$ and is terminal. The argument includes $q=1$.
+
+\lead{A single prefix} Follow this prescribed path until first terminal, then return the pair. For a terminal prefix of length $j$ this event has probability
+\[
+                        \frac{1}{2A_n w(m)L^j}
+\]
+by telescoping. Distinct terminal prefixes describe disjoint events. Even if two prime powers give the same class, the random choices are separately labeled.
+
+\lead{Summing the prefixes} Each prefix of length $j$ accounts for $(k-j)!$ complete permutations. If $\mathcal P$ denotes the set of terminal prefixes, then
+\[
+ \sum_{P\in\mathcal P} L^{-|P|}
+     \ \ge\ L^{-k}\!\sum_{P\in\mathcal P}(k-|P|)!
+     \ =\ \frac{k!}{L^k}.
+\]
+Here $L\ge k$. Since $k!\le q\le n$, one has $k=O(\log n/\log\log n)$. The last fraction is at least $n^{-o(1)}$, uniformly in $k$. Indeed its negative logarithm for $k\ge1$ is at most $k\log(eL/k)=o(\log n)$.
+
+Thus every short pair is returned with probability at least $n^{-o(1)}/w(m)$. The probabilities over all such pairs sum to at most one, proving
+\[
+                     E_H(S)\le n^{o(1)} w(m).
+\]
+This gives (1) and completes the geometric proof. The summation over permutations pays for the separate factor $\log n$ at every transition. For example, with $q=12$ the orders are $(3,4)$ and $(4,3)$. If the pair is terminal after the first step via modulus $3$ but needs both steps via modulus $4$, we count the prefixes $(3)$ and $(4,3)$, each with its own probability.
+
+\subpage{12\quad An elementary extension}{p13}
+
+Let $A$ be the prescribed set, $m=|A|\le n^{3/4-\e}$. It follows from (2) that $W(A)=o(n)$. We give the random conic argument separately so that the first extension result needs no sweep.
+
+Take a prime $p\ge n/2$ with $p=(1+o(1))n/2$ by the prime number theorem. For $u=x+y$, $v=x-y$ choose independent uniform shifts $a,b$ modulo $p$ and an independent uniform nonzero $k$. Use every site of the required color satisfying
+\[
+                         (u+a)(v+b)=k\pmod p .
+\]
+A field line meets the conic in at most two points. A primitive lattice line reduces to a field line for odd $p$. Two sites on one color with equal residues must differ by $(\pm p,\pm p)$, since $n\le2p$. Their line fixes a factor, forcing every selected site on it to have the same residues. At most two such lifts exist on one color. This proves general position.
+
+\lead{First moment} Each site occurs with probability $(p-1)/p^2$, so the expected size is $n+o(n)$. Delete the sites of $A$ and all sites on its secants. The expected loss is $O(m/n+W(A))=o(n)$.
+
+\lead{Mixed triples} Two distinct residues have joint probability $O(p^{-2})$. Given selection of the first, its shifted factors are independent uniform nonzero residues. Equality of the two products is a nontrivial affine equation in these factors. For each anchor the number of unordered pairs of other sites collinear with it is
+\[
+          O\left(\sum_{j=1}^n j(n/j)^2\right)=O(n^2\log n).
+\]
+Pairs with coincident residues have probability $O(1/n)$, and for each anchor only $O(n)$ such pairs lie on the two relevant diagonal lines. Deleting one endpoint of every remaining conflicting pair costs $O(m\log n)=o(n)$ in expectation. Now add all of $A$. Some outcome gives the desired extension of size at least $n-o(n)$.
+
+This use of the shifted hyperbola follows the finite construction in \emph{Keeping prescribed points}, Section 3.
+
+\subpage{13\quad Extensions at prescribed sizes}{p14}
+
+For clarity we specify the additional inputs used for the numerical conclusions of Theorem 2. They are the reordered square profile, its counting estimate, and the orbit sweep and counting lemma with the trivial group. These use the original angular enclosure of Alswek and the ordered-sweep framework of Prellberg.
+
+Write $C=1.1481213209187595\ldots$ and use the continuous function $P$ of \emph{Counting by thinning the early part of the sweep}. For any fixed $0<z<C$, take $z'>z$ sufficiently close to $z$ with $z'<C$. Use the density of mass coefficient $z'$ in that argument. The sweep produces a set $B$ of size $(z'+o(1))n$ with high probability. Its site probabilities are $O(1/n)$ and its joint probabilities at distinct sites are $O(1/n^2)$, by the one-factor and two-factor estimates in Section 4 of the orbit sweep.
+
+The deletions on the previous page cost $O(W(A)+m\log n)=o(n)$ in expectation, so with high probability they cost $o(n)$ by Markov's inequality. We may impose this event together with the high-probability events of the counting lemma. This argument works for each fixed positive tolerance in that lemma before letting the tolerance decrease. Consequently the same lower bound on the base-$n$ logarithm of the number of usable outputs $B$ holds, namely
+\[
+               \left(z'-\frac{\gamma^3\mathcal I(\rho_{z'})}{4\pi^2}
+                   -o(1)\right)n .
+\]
+Here $\mathcal I$ is the integral of the cubed chord masses in the counting estimate and $\gamma=73478515264/51957118025$.
+
+After adding $A$, trim only nonprescribed sites to reach $\lceil zn\rceil$. For each final set, the original $B$ can be specified by its intersection with $A$ and at most $(z'-z+o(1))n$ further sites outside the final set. By the binomial bound this costs a factor at most $2^m n^{(z'-z+o(1))n}$. Continuity and the strict bound $\gamma^3\mathcal I(\rho_z)/(4\pi^2)<P(z)^3$ give at least
+\[
+                       n^{(z-P(z)^3)n}
+\]
+extensions. The stated values follow at $z=1$ and $z=1.148121$.
+
+\small
+\textbf{References.} The geometric part uses B\'ezout's theorem, the divisor bound, Mertens' estimate for primes and the Weil bound for quadratic character sums. The last two numerical conclusions use the following local drafts and their inputs.
+\par\raggedright
+\texttt{postpone/reordered/README.md} and \texttt{count.md} in that folder\\
+\texttt{symmetry/sweep.md} and \texttt{symmetry/count.md}\\
+\texttt{templates/extend.pdf} for the earlier extension argument
+\end{document}

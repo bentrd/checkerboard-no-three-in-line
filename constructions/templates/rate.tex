@@ -1,0 +1,142 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=16pt]{geometry}
+\usepackage{fontspec,tikz,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\IfFileExists{fonts/Serif700.ttf}{
+\setmainfont{Serif400.ttf}[Path=fonts/,BoldFont=Serif700.ttf,ItalicFont=Italic400.ttf]
+\setsansfont{PS400.ttf}[Path=fonts/,BoldFont=PS700.ttf]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}}
+\definecolor{ink}{HTML}{302F2B}
+\definecolor{sage}{HTML}{405F51}
+\definecolor{fog}{HTML}{EBEFE8}
+\definecolor{umber}{HTML}{974D37}
+\definecolor{paper}{HTML}{FCFAF5}
+\pagecolor{paper}
+\hypersetup{colorlinks=true,urlcolor=sage,pdftitle={Quantifying the short secant bound}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sage}Discrete geometry\enspace / \enspace Checkerboard no-three-in-line}
+\fancyhead[R]{\small\sffamily\color{umber}RESEARCH DRAFT}
+\fancyfoot[L]{\small\sffamily\color{sage}Quantitative secants\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sage}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{ink}\fontsize{21}{26}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sage}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{umber}#1.}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\e}{\varepsilon}
+\newcommand{\DM}{D_e(M,N)}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+\linespread{1.15}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\subpage}[2]{\newpage\pdfbookmark[0]{#1}{#2}\hd{#1}}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\begin{document}\color{ink}
+\pdfbookmark[0]{Quantifying the short secant bound}{p1}
+\hd{Quantifying the short secant bound}
+This supplement uses the proofs in \emph{Short secants and large extensions} (\texttt{secants.pdf}) and \emph{Short directions on a curve} (\texttt{projection.pdf}). We give the dependence of the error term on $n$, allowing the cutoff between the two treatments of curves to grow.
+
+For large $n$ put $R=\log\log n$ and $B=(\log n)/R$. Let $S$ be a set of $m\ge1$ points of $\{0,\ldots,n-1\}^2$ with no three collinear. The primitive height $h(a,b)$ of a pair is the maximum absolute coordinate of its difference divided by the coordinate gcd. Write $E_H$ for the number of unordered pairs with $h(a,b)\le H$, and $W$ for the sum of $1/h(a,b)$ over all unordered pairs.
+
+\boxit{\textbf{Claim.} Uniformly in $m$ and $1\le H\le n$, with absolute implicit constants,
+\[
+   E_H\le \exp(O(B))\,m^{3/2}\sqrt{\max(H,m^{1/3})},
+   \qquad W\le\exp(O(B))\,m^{4/3}.
+\]}
+
+\sub{Consequences}
+On any board of at least $\delta n^2$ sites with $\delta>0$ fixed, maximal sets have size at least $n^{3/4}\exp(-C B)$ for a sufficiently large absolute $C$ and $n$ sufficiently large depending on $\delta$. Indeed the secants cover at most $O(nW)$ sites. For $m\le n^{3/4}\exp(-C B)$ this is $o(n^2)$.
+
+On one checkerboard color the same size condition on the prescribed set suffices for all conclusions of Theorem 2 of \texttt{secants.pdf}, with the same external inputs for the sweep and counting statements. The proof uses only $W=o(n)$ and $m\log n=o(n)$.
+
+\sub{Parameters}
+Use throughout the descent
+\[
+           u=\exp(B)\max(H,m^{1/3}),\qquad l=\lceil 16 R\rceil,
+\]
+keeping the initial $m$ fixed. The next two pages justify uniform estimates for the curves in the balance and rank arguments.
+
+\subpage{1\quad Curves of degree up to the cutoff}{p2}
+For a node of size $s$ and an irreducible complex curve $F$ of degree $2\le e\le l$, at most $\exp(O(B))\,s H$ pairs of height at most $H$ meet $F$. We may assume more than $e^2$ points lie on it. Taking minors as on page 1 of \texttt{projection.pdf} gives an integer equation of height $n^{O(e^3)}$, using $O(e^2)$ columns with entries at most $n^e$.
+
+\lead{Projection} For a fixed anchor $a$ outside $F$ put $j_0=0$. For a smooth anchor on $F$ with $e\ge3$ put $j_0=1$. The argument of the projection lemma works in both cases with
+\[
+  P(x,t)=F(a+(x,tx))/x^{j_0},\quad d=\deg_x P=e-j_0\ge2.
+\]
+Indeed $P(0,t)$ is nonzero as a polynomial, so the irreducibility argument is unchanged. The translated equation and the nonzero derivative numerators at smooth partners have size at most $n^{O(e^3)}$ after clearing denominators. Singular and vertical partners cost $O(e^2)$ per anchor.
+
+Take $L=\lceil8R\rceil$, $r=d(L+1)$ and $Y=\exp(B)H^{2/d}$. Each remaining partner has at most $O(e^3\log n)$ bad primes in $(Y,2Y]$, negligible by the prime number theorem. The determinant in a good class vanishes since
+\[
+ \frac{2L}{r-1}\le\frac2d,\qquad
+ \frac{2(d-1)}{r-1}\le\frac1{4R},\qquad
+ \log(r!)=o(B).
+\]
+Thus $r!H^{rL} n^{r(d-1)}<Y^{\binom r2}$. There are at most $2ep$ good classes at $p$ and each has at most $2e(L+d)$ points by B\'ezout. Averaging gives $O(e^2(L+d)Y)\le\exp(O(B))H$ partners.
+
+\lead{Remaining anchors} Singular anchors cost $O(e^2s)$ pairs. For anchors on a conic use the conic argument on page 3 of \texttt{projection.pdf}. Its nonzero integer has size $n^{O(1)}$, hence at most $\exp(O(B))$ divisors. Indeed primes up to $\sqrt{\log n}$ have $O(\log n)$ choices of exponent each, costing $\exp(o(B))$ in total. The larger primes have total exponent $O(B)$, costing at most $2^{O(B)}$. This proves the asserted bound.
+
+\subpage{2\quad Curves above the cutoff}{p3}
+The interpolation degree at a remainder of size $s\ge K u$ will be $d=\lfloor c\sqrt{s/u}\rfloor$ with $c=1/100$ and $K=10^6$. In particular $d\le m^{1/3}$. For an irreducible curve of degree $l< e\le d$ we claim at most $e^2 u$ points. Follow Sections 4--5 of \texttt{secants.pdf}, using all $r=\binom{l+2}2$ monomials through degree $l$. Their total degree $b$ satisfies
+\[
+              \frac b{\binom r2}\le\frac{2l}{r-1}\le \frac1{4R}.
+\]
+
+\lead{Arcs} As there, a curve with more than $e^2$ real points has a real equation. The implicit derivative of order $j\ge1$ has denominator $F_y^{2j-1}$ and numerator of degree $O(je)$. This follows by applying $\partial_x-(F_x/F_y)\partial_y$ at each step. The product of cut polynomials through order $r$, omitting factors divisible by $F$, thus has degree $O(r^2 e)$. The truncation and B\'ezout arguments give $O(r^2 e^2)$ exceptional points and as many graph arcs.
+
+On a dyadic piece at endpoint distance between $\delta$ and $2\delta$, the finite difference argument gives $\delta^j|y^{(j)}|\le(4j)^j$ for $1\le j<r$ in scaled coordinates. For any chosen monomial $f$ along the graph the product rule gives
+\[
+                \delta^j|f^{(j)}|\le (4rl)^j,\qquad 0\le j<r,
+\]
+since the sum of multinomial coefficients for its at most $l$ factors is at most $l^j$ for $j>0$.
+
+\lead{Intervals} Use $O(\exp(B/2))$ intervals of length at most $\delta\exp(-B/2)$. The resulting integer determinant after rescaling is bounded in absolute value by
+\[
+         n^b\,r!\,(4rl)^{\binom r2}\exp\left(-\tfrac B2\binom r2\right)<1
+\]
+for large $n$. Thus each interval has at most $el$ points. Including the exceptional points and end portions, the total is
+\[
+ O(r^2 e^3 l\exp(B/2)\log n)\le e^2 u
+\]
+since $e\le m^{1/3}$ and $r^2l\log n=\exp(o(B))$.
+
+\subpage{3\quad Weighting the transitions}{p4}
+Peel curves of degrees $2$ through $l$ as on page 4 of \texttt{projection.pdf}. With $w(s)=s^{3/2}\sqrt{\min(s,u)}$, page 2 here gives at most $A_n w(s)$ terminal pairs at each node, for $A_n=\exp(O(B))$. Give each such pair probability $1/(2A_n w(s))$. Page 3 here gives the higher-degree constant $1$ in the rank argument in Section 6 of \texttt{secants.pdf}. Thus our absolute $c,K$ suffice, since $3c^2(1+4/c+2)<1$.
+
+Retain the factor $\log p$ in the last display of Section 9 there. All constants are now absolute. The transition from a node of size $s$ to a residue class of size $b$ modulo $p^j$ in its final remainder may therefore be given probability
+\[
+               \frac{w(b)}{w(s)}\,a_p,\qquad
+               a_p=\frac{\log p}{C_0\log n},
+\]
+with total at most $1/2$ for a sufficiently large absolute $C_0\ge1$.
+
+\lead{Summing the prefixes} Fix one short pair with coordinate gcd $q$ and $k$ distinct primes dividing $q$. As in Section 11 there, follow each ordering of the full prime powers until the pair becomes terminal. A terminal prefix $P$ has probability $(2A_n w(m))^{-1}\prod_{p\in P}a_p$ of being followed and the pair immediately returned. For any $j$ missing primes,
+\[
+                      j!\prod_{\rm missing}a_p\le1
+\]
+by the arithmetic-geometric mean inequality, since $\sum_{p\mid q}a_p\le1$. Thus the sum of products over disjoint terminal prefixes is at least $k!\prod_{p\mid q}a_p$.
+
+In increasing order $p_i\ge i+1$, so $\log p_i\ge(i/k)\log(k+1)$ by concavity. For $k>0$ we obtain
+\[
+ k!\prod_{p\mid q}a_p
+ \ge\left(\frac{k\log(k+1)}{\exp(2) C_0\log n}\right)^k
+ \ge\exp(-O(B)).
+\]
+For $k\le\sqrt{\log n}$ the loss in the exponent is $o(B)$. Otherwise $\log(k+1)\ge R/2$ and $k\log(2\exp(2)C_0 B/k)\le 2\exp(1)C_0 B$. The empty product is one. Summing return probabilities gives $E_H\le\exp(O(B)) w(m)$. The dyadic sum on page 4 of \texttt{projection.pdf} completes the proof.
+
+\subpage{4\quad Rectangles}{p5}
+The error in \emph{Maximal sets on rectangles} (\texttt{wide.pdf}) can also be quantified. Use that note's notation $M\le N$, $a=N/M$, $h=\max(b,|c|/a)$ for primitive $(b,c)$ with $b>0$. Write $B_X=(\log X)/\log\log X$ for large $X$. Its estimates (1)--(2) hold with $N^{o(1)}$ replaced by $\exp(O(B_N))$. In particular
+\[
+             W_a\le\exp(O(B_N))\big(ma+m^{4/3}\sqrt a
+                                         +m N^{1/6}\sqrt a\big).
+\]
+
+\lead{Fixed cutoff} Use
+\[
+              u=\exp(B_N)\max(U,m^{1/3},N^{1/6}).
+\]
+Remove groups on curves of degrees $2$ through $6$ only. For degrees $e>l=\lceil 16\log\log N\rceil$ up to $m^{1/3}$ apply page 3 with $n=N$. For $7\le e\le l$ take the degree-$l$ monomials of Section 4 of \texttt{secants.pdf}, namely those of degrees up to $l$ left after omitting multiples of the leading monomial. The ratio of total degree to the number of pairs tends to $1/e$ for $e=7,\ldots,12$. For $e\ge13$ the monomial count $r$ is at least $13l-O(1)$, giving ratio at most $2/13+o(1)$. Thus the ratio stays below $1/6$ by a fixed margin. Use the same proof as page 3 with intervals of length $\delta N^{-1/6}$. The determinant vanishes and the total is $O(r^2 e^3 l N^{1/6}\log N)\le e^2 u$.
+
+\lead{Root and transitions} Apply page 2 with $H=\min(N,aU)$ separately to each removed group at the root. Summing over the disjoint groups gives total internal cost $\exp(O(B_N))maU$. For cross pairs at any node use the exterior divisor argument in \texttt{wide.pdf}, with cost $\exp(O(B_N))U$ per anchor per group since degrees are bounded. Retain the weight $\log p$ also in (4) of that note. Its extra divisibility constant is absolute for cutoff $6$. Include the factor $\log p$ in both transitions and direct returns. Page 4 now gives the asserted error in the pair estimate and its dyadic sum.
+
+\lead{Consequences} The maximality, extension and sampling bounds of \texttt{wide.pdf} therefore hold with $M^{-\e}$ replaced throughout by $\exp(-C B_M)$ for sufficiently large absolute $C$. Indeed $B_N\le2B_M$ for $N\le M^2$, and the larger rectangles use the trivial pair bound as there.
+\end{document}

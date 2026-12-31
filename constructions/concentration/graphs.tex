@@ -1,0 +1,533 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=16pt]{geometry}
+\usepackage{fontspec,tikz,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\IfFileExists{fonts/Serif700.ttf}{
+\setmainfont{Serif400.ttf}[Path=fonts/,BoldFont=Serif700.ttf,ItalicFont=Italic400.ttf]
+\setsansfont{PS400.ttf}[Path=fonts/,BoldFont=PS700.ttf]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}}
+\definecolor{ink}{HTML}{302F2B}
+\definecolor{sage}{HTML}{405F51}
+\definecolor{fog}{HTML}{EBEFE8}
+\definecolor{umber}{HTML}{974D37}
+\definecolor{paper}{HTML}{FCFAF5}
+\pagecolor{paper}
+\hypersetup{colorlinks=true,urlcolor=sage,pdftitle={Polynomial graphs and missing lines}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sage}Discrete geometry\enspace / \enspace Checkerboard no-three-in-line}
+\fancyhead[R]{\small\sffamily\color{umber}RESEARCH DRAFT}
+\fancyfoot[L]{\small\sffamily\color{sage}Polynomial graphs\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sage}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{ink}\fontsize{21}{26}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sage}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{umber}#1.}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\e}{\varepsilon}
+\newcommand{\DM}{D_e(M,N)}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\EE}{\widetilde{\mathbb E}}
+\newcommand{\subpage}[2]{\newpage\pdfbookmark[0]{#1}{#2}\hd{#1}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\bb}{\mathbb}
+\newcommand{\TT}{^{\mathsf T}}
+\newcommand{\calH}{\mathcal H}
+\begin{document}\color{ink}
+\pdfbookmark[0]{Polynomial graphs and missing lines}{start}
+\hd{Polynomial graphs and missing lines}
+{\sffamily\color{sage}A restriction on one-color constructions of any fixed degree}
+
+Select $k$ sites of one checkerboard color in $\{0,\ldots,n-1\}^2$
+with no three collinear. Write $\alpha=1.57682339687\ldots$ for
+the middle root of $401x^3-1744x^2+2240x-768$.
+
+\boxit{\textbf{Theorem 1.} Fix $d\ge2$ and let $n$ and a prime $p$
+tend to infinity at any relative rates. If the selected points
+reduce modulo $p$ to the graph
+\[
+                        y=f(x),\qquad \deg f=d,
+\]
+then
+\[
+                  k\le\big(\alpha(1-1/(2d))+o(1)\big)n .
+\]
+For an arbitrary invertible affine image of such a graph we obtain
+$k\le(\alpha-2/(5d)+o(1))n$. The coefficients, prime and affine
+map may all depend on the board.}
+
+These bounds allow repeated residue pairs and $o(n)$ additional
+sites off the graph. They rule out attaining $\lfloor\alpha n\rfloor-1$
+along even a subsequence by any one such graph of bounded degree.
+The theorem on modular cubics [1] is stronger at degree three.
+Here we treat all degrees using a different argument.
+
+\sub{Which projections matter?}
+On the board nearly attaining $\alpha n$, every one of the four
+projections $x,y,x+y,x-y$ must keep almost all its expensive levels.
+We show that two of these projections on a polynomial graph each
+leave at least a $1/d$ fraction of the available price unused.
+A general criterion also applies to curves without a polynomial
+parametrization. Pages 6--13 treat rectangles and certain unions.
+
+{\small\color{sage}Research draft developed with OpenAI Codex. The argument
+uses earlier work on checkerboard prices, exponential sums and
+exceptional polynomials. Independent review is welcome. No priority claim.}
+
+\subpage{Missing projection values}{values}
+Let $C$ be an absolutely irreducible nonlinear affine plane curve of
+bounded degree over $\mathbb F_p$. Let $t$ be a nonconstant linear
+projection of degree $m\ge2$ on $C$. We say the projection has
+a \emph{rational component of pairs} if
+\[
+                P,Q\in C,\qquad P\ne Q,\qquad t(P)=t(Q)
+\]
+has a geometrically irreducible curve component defined over
+$\mathbb F_p$. We may delete the boundedly many bad values of $t$
+where the fiber is not $m$ distinct smooth affine points. For large
+$p$ the map is separable since its degree is bounded.
+
+\boxit{With this component, in any progression $I$ of at most $p$
+consecutive residues with step one or two, at least
+\[
+                     |I|/m-O(\sqrt p\log p)
+\]
+values are missed by $t(C(\mathbb F_p))$.}
+
+To see this, write $R(u)$ for the number of rational points in
+the fiber. Counting on $C$ and on the indicated component gives
+\[
+ \sum_{u\in I} R(u)=|I|+O(\sqrt p\log p),\qquad
+ \sum_{u\in I} R(u)(R(u)-1)\ge |I|-O(\sqrt p\log p).
+\]
+Here we apply the one-coordinate estimate in [1, pp.~3--4].
+The curves have bounded degree by B\'ezout, the coordinate $t$ is
+nonconstant on both and has bounded pole degree. Singularities and
+deleted values cost $O(1)$. The estimate uses Hasse--Weil, the
+additive character bound of Bombieri and completion of intervals.
+For $0\le R\le m$ we have
+\[
+           \mathbf1_{\{R=0\}}\ge 1-R+R(R-1)/m,
+\]
+which proves the claim. Equivalently a line with more than one
+rational point uses up part of the supply for other lines.
+
+If no such component exists, distinct rational pairs are confined
+to the intersections of distinct conjugate components. Hence only
+$O(1)$ good levels can contain even two rational points. This case
+requires a separate argument.
+\subpage{From missing values to lost capacity}{prices}
+For $t=x,y,x+y,x-y$ take weights $w_t$ equal respectively to
+$A,A,H,H$. In the notation of [2, Sections 4--6], take
+\[
+             A=2J/T,\qquad H=2I/T,\qquad 2A+2H=\alpha .
+\]
+In particular $1/5<A<H$. To check, [2] gives
+$.79<T<.81$, $.79554<\ell<.79555$, $.72490<g<.72492$,
+$.06350<h<.06351$ and
+\[
+ J=(\ell^3-(\ell-g)^3)/6-(\ell-g)^2g/2+h^3/12
+       \in(.082,.083).
+\]
+Here $A$ denotes our weight, distinct from the parameter called
+$A$ in [2].
+
+\boxit{\textbf{Theorem 2.} Suppose the selected points reduce to $C$.
+For any subset $S$ of the four projections with rational components
+of pairs and projection degrees $m_t\ge 2$,
+\[
+               k/n\le\alpha-\sum_{t\in S}w_t/m_t+o(1).
+\]}
+
+When $p/n\to\infty$ the box estimate of [1, p.~3] gives $k=o(n)$.
+By passing to subsequences we may therefore assume $p=O(n)$.
+The four-direction prices of [2], divided by $T$, charge at least
+one to each site and give total available price $w_t n+O(1)$ in
+each family. This counts both slots on each line. Each price is
+a nonnegative fixed Lipschitz function of a centered level scaled
+by $n$. The integer labels run in steps of one on the axes and of
+two on the diagonals because the color is fixed.
+
+In any consecutive block of these labels split the block into
+periods of length $p$ and a remainder. The previous page shows at
+least a $1/m_t$ fraction of the block missing, up to additive
+$O((1+n/p)\sqrt p\log p)=o(n)$. This also holds with the price
+weights. Indeed split into a fixed number of equal subintervals,
+use the minimum price on each and then let the number tend to
+infinity. The missing lines are empty. Subtraction of both unused
+slots on them gives Theorem 2.\hfill$\square$
+\subpage{At most one exceptional polynomial}{poly}
+A polynomial over $\mathbb F_p$ is exceptional if it permutes
+infinitely many finite extensions. By [3, Theorem 8.4.4], for a
+polynomial $g$ of degree at least two it is equivalent to having
+no absolutely irreducible factor defined over $\mathbb F_p$ in
+$g(X)-g(Y)$ other than the diagonal, up to scaling.
+
+\boxit{\textbf{Lemma.} For $2\le d=\deg f<p$, at most one
+$a\in\mathbb F_p$ has $f(X)+aX$ exceptional.}
+
+We recall the needed part of the classification [3, Corollary
+8.4.9 and Theorem 8.4.11]. An exceptional polynomial of degree
+$d<p$ has an innermost nonlinear factor which, up to invertible
+affine changes, is a monomial of prime degree $r\nmid p-1$ or
+a Dickson polynomial of prime degree $r\nmid p^2-1$ with nonzero
+parameter. Thus $r\ge3$, and for $r=3$ only the monomial occurs.
+Absorb the outer affine factor into the remaining composition
+and use scaling. The whole polynomial is of the form
+\[
+               U\big(D_r(X+b,c)\big)
+\]
+where $c=0$ includes the monomials. The Dickson polynomials are
+characterized by $D_i(z+c/z,c)=z^i+(c/z)^i$ for $i\ge1$.
+This shows the scaling rule
+$D_r(aX,c)=a^r D_r(X,c/a^2)$ for $a\ne0$, and also
+\[
+          D_i(D_r(X,c),c^r)=D_{ir}(X,c).
+\]
+
+Suppose two different linear perturbations are exceptional.
+Their degree $d$ is odd. Divide both by their common leading
+coefficient. The coefficient of $X^{d-1}$ is $db$, so the shifts
+are equal. In the shifted variable $Y=X+b$ the coefficient of
+$Y^{d-2}$ is $-dc$, by $D_r(Y,c)=Y^r-rcY^{r-2}+\cdots$ and
+$r\ge3$. When $d>3$ this determines the same $c$ for both.
+When $d=3$ both have $c=0$.
+
+\subpage{Returning to the board}{finish}
+Complete the lemma by expanding each outer polynomial $U$ in the
+basis $1,D_i(Z,c^r)$, $i\ge1$. It is a basis because these
+polynomials are monic of successive degrees. By composition, each
+normalized perturbation lies in the span of $1$ and the
+$D_{ir}(Y,c)$ with $i\ge1$. The primes $r$ may differ, but neither
+expansion has a $D_1(Y,c)$ term in the common basis. Their difference
+is a nonconstant linear polynomial, a contradiction.\hfill$\square$
+
+\sub{Proof of Theorem 1}
+Parametrize the graph by $(X,f(X))$. Its three nonlinear
+projections, up to sign, are $f(X)$ and $f(X)\pm X$. At least two
+are nonexceptional by the lemma. Each therefore has the component
+needed by Theorem 2, using the isomorphism of the affine graph with
+the parameter line. Their weights sum to at least
+$A+H=\alpha/2$ because just one of these projections is axial.
+
+Under any invertible affine map the four projections remain
+pairwise nonproportional in their linear parts. At most one is
+linear in $X$, and the others, after invertible affine changes of
+output, are $f(X)+aX$ with distinct $a$. Thus at least two still
+give the components needed by Theorem 2. Their weights sum to at
+least $2A>2/5$. This proves both estimates.\hfill$\square$
+
+\sub{Scope and sources}
+The argument concerns a single polynomial graph over a growing prime.
+A union of graphs could fill gaps in each projection. For general
+curves the component hypothesis of Theorem 2 must be checked.
+
+{\small\raggedright
+[1] Companion note, \emph{Why one modular cubic falls short},
+pp.~3--4. This includes the external incidence bound used only for
+$p/n\to\infty$.\par
+[2] Companion note, \emph{Dyadic obstructions on the checkerboard}
+(\texttt{geometry/dyadic.pdf}), Sections 4--6, following the prices
+of Prellberg and Alswek123.\par
+[3] M. E. Zieve, \href{https://sites.lsa.umich.edu/zieve/wp-content/uploads/sites/822/2026/03/epfacts.pdf}{Exceptional polynomials}, \emph{Handbook of Finite Fields},
+CRC Press, 2013, Section 8.4, pp.~229--230, including the classification
+attributed there to Klyachko and M\"uller.\par}
+\subpage{Rectangular boards}{rectangle}
+The same projection argument also forces a strict loss from the
+perimeter bound, without the square-board price functions.
+Write $s=M+N$ for a board with $M$ columns and $N$ rows.
+
+\boxit{\textbf{Theorem 3.} On any sequence of rectangles with
+$s,p\to\infty$, if the sites reduce to an invertible affine image
+of a polynomial graph of fixed degree $d\ge2$, then
+\[
+             \frac{k}{s}\le
+            \frac{12}{9+\sqrt{33+72/(d-1)}}+o(1).
+\]
+The coefficient is strictly below $\lambda=(9-\sqrt{33})/4$.
+An additional $o(s)$ sites off the curve are allowed.}
+
+Pass to a subsequence where $M/s\to a$, $N/s\to b$, $k/s\to h$.
+Take $h>0$, so $p=O(s)$ along a further subsequence by [1].
+Choose two nonlinear nonexceptional projections as on page 5.
+We can keep that choice constant by passing to a further subsequence.
+
+Divide all coordinates by $s$. Take a weak limit of the measures
+giving each selected site mass $1/s$, on the compact unit square.
+Place mass in the four projection coordinates
+$x,y,u=(x+y)/2,v=(x-y)/2$. For the chosen pair of projections
+every interval of length $\ell$ has limiting mass at most
+$2\ell(1-1/d)$, by the page 2 estimate over successive periods.
+Indeed each coordinate has at most $s\ell+O(1)$ available integer
+labels before the missing-value test. The step in the unhalved
+diagonal labels is two on one color. The total error divided by $s$
+is $O((1+s/p)\sqrt p\log p/s)=o(1)$. Apply the interval bound to
+open intervals and then approximate from outside.
+
+\sub{Densities of the four projections}
+Write $z=d/(d-1)$. The chosen two projections thus have densities
+bounded by $2/z$ and the others by two, by the interval criterion for
+domination by Lebesgue measure. Let $z_i$ be $z$ on the two chosen
+coordinates and one elsewhere. In particular $h z_x\le 2a$ and
+$h z_y\le 2b$.
+
+\subpage{Second moments with missing levels}{moments}
+Use centered second moments $V$ of the limiting measure of mass
+$h$, taken about its own mean. The identity
+$V(x)+V(y)=2V(u)+2V(v)$ holds. Fill the nearest interval to bound
+a diagonal moment below. Fill the two outer strips of the axis,
+measuring about its midpoint, to bound an axial moment above. As
+in the companion \emph{A perimeter bound for checkerboards},
+Section 1, this gives
+\[
+ V(u)\ge h^3 z_u^2/48,\qquad
+ V(x)\le ha^2/4-ah^2z_x/8+h^3 z_x^2/48
+\]
+and similarly for $v,y$. Multiply the comparison by $24/h$.
+Putting $w=1/h$ and $D=|a-b|$, this yields
+\[
+ h^2+3h+h^2 E\le 3+3D^2,
+\quad E=\sum_{i=u,v}(z_i^2-1)
+   +\sum_{(i,c)=(x,a),(y,b)}(z_i-1)(3cw-(z_i+1)/2).
+\]
+The axial terms are nonnegative since $2cw\ge z_i$. Write
+\[
+  E_* = E+3\big((w-1)^2-w^2 D^2\big).
+\]
+Since $D\le1-h$, the correction is nonnegative. Substitution gives
+\[
+                  6w^2-9w+2\ge E_*\ge0.
+\]
+Thus $w\ge1/\lambda>6/5$ since $w\ge1$. We will prove the stronger
+lower estimate $E_*\ge 3(z-1)$, yielding
+\[
+            w\ge\frac{9+\sqrt{33+72(z-1)}}{12}
+\]
+and the theorem after taking reciprocals. The point of the correction
+is to retain the cost of the aspect ratio when an axis is chosen.
+If both diagonals are chosen the estimate follows immediately from
+$E=2(z^2-1)$.
+
+\subpage{When an axis has missing levels}{axial}
+\sub{One axis and one diagonal}
+Let $c$ be the length of the chosen axis in the limiting rectangle
+and write $q=cw$. Its range is $z/2\le q\le w-1/2$ since the other
+axis has length at least $h/2$. Here $wD=|w-2q|$, so
+\[
+ \frac{E_*}{z-1}
+    =3q+\frac{z+1}2+
+          \frac{3\big((w-1)^2-(w-2q)^2\big)}{z-1}.
+\]
+This is concave in $q$, so check the two endpoints. At $q=z/2$
+the value is $6w-z-5/2\ge4w-3/2>3$ since $z\le2w-1$.
+At $q=w-1/2$ it is $3w-1+z/2>3$.
+
+\sub{Both axes}
+Now $w\ge z$, $D\le1-zh$ and $E=(z-1)(3w-z-1)$. Thus
+\[
+ 6w^2-9w+2\ge E_*\ge(z-1)(9w-4z-4).
+\]
+In particular $6w^2-9zw+4z^2-2\ge0$. If $z\ge7/5$ then
+$9w-4z-4\ge5z-4\ge3$. For $1\le z\le7/5$ evaluate this quadratic
+in $w$ at $w_0=(4z+7)/9\ge z$. The result is
+\[
+                   (32z^2-77z+44)/27 <0.
+\]
+Indeed the numerator is convex and negative at both endpoints.
+The quadratic in $w$ is increasing for $w\ge z$, so $w>w_0$.
+This gives $9w-4z-4>3$ and completes the proof.\hfill$\square$
+
+\subpage{Unions with separate branch values}{unions}
+A collection of graphs can fill some of the gaps left by individual
+graphs. Here is a sufficient condition for a positive fraction of
+the gaps to survive. Fix a positive integer $r$ and absolutely
+irreducible nonlinear curves $C_i$, $1\le i\le r$, of bounded degree.
+They may vary with the prime.
+
+\boxit{\textbf{Theorem 4.} Suppose for a given projection $t$ each
+$C_i$ has a rational component of pairs, and its projection has degree
+$m_i$. Suppose the finite geometric branch values of these maps are
+pairwise disjoint across the curves. Then the conclusion on page 2
+holds for the union with $m=\prod_i m_i$. In particular, Theorem 2
+applies with $m_t$ replaced by this product for each such projection.}
+
+Branching refers to the maps from smooth projective models to the
+projective line. The point at infinity may be a branch value for
+every curve. Remove the exceptional values on page 2 for all curves.
+
+\sub{Tuple counts}
+For a good residue $u$, let $R_i(u)$ be the rational fiber size
+and for $0\le j\le m_i$ let $b_{ij}$ be the number of geometric
+components defined over $\mathbb F_p$ in the cover of ordered
+$j$-tuples of distinct points of this fiber. Take $b_{i0}=1$.
+For any progression $I$ as on page 2,
+\[
+ \sum_{u\in I}^{*}(R_i(u))_j=b_{ij}|I|+O(\sqrt p\log p)
+\]
+where the star restricts to good values and $(R)_j$ is a falling
+factorial. Indeed the cover is finite étale there. Distinct geometric
+components are disjoint, so rational tuples occur only on components
+stable under Frobenius. Each such component contributes by the same
+estimate as on page 2. All degrees and genera are bounded because
+the number and degrees of the curves are bounded. The case $j=0$
+just counts good values.
+
+We next show that these main terms multiply for tuples chosen on
+different curves over the same base value.
+\subpage{Independence of the tuple covers}{product}
+Work over the algebraic closure of the constant field. Take the
+Galois closures of the projection fields. Their degrees are bounded
+by $m_i!$ and all ramification is tame for sufficiently large $p$.
+The branch sets do not increase on passing to Galois closure, since
+a compositum of unramified local extensions remains unramified.
+
+The intersection of each closure with the compositum of the preceding
+ones is therefore ramified at most at infinity. There is no nontrivial
+such tame cover. Indeed in degree $a>1$ the Riemann--Hurwitz formula
+would give $2g-2\le-2a+(a-1)<-2$. Thus these Galois extensions are
+linearly disjoint as a family. Each geometric component of a tuple
+cover has function field inside its corresponding closure. Hence the
+fiber product of any chosen components is geometrically irreducible
+over the good locus. It is defined over $\mathbb F_p$ exactly when
+all chosen components are, by the separate projections.
+
+Consequently the sum over good $u\in I$ of
+$\prod_i (R_i(u))_{j_i}$ is
+\[
+           |I|\prod_i b_{i j_i}+O(\sqrt p\log p).
+\]
+Use inclusion-exclusion on each factor. The number of values missed
+by the union equals
+\[
+ |I|\prod_i \delta_i+O(\sqrt p\log p),\qquad
+ \delta_i=\sum_{j=0}^{m_i}(-1)^j b_{ij}/j!.
+\]
+Indeed $\sum_j(-1)^j (R)_j/j!$ over $0\le j\le m_i$ is the indicator
+of $R=0$ for $0\le R\le m_i$. The bounded number of deleted values
+is absorbed in the error. Using the full field as the progression
+for each curve separately and applying page 2 gives
+$\delta_i\ge1/m_i-O(p^{-1/2}\log p)$. This proves Theorem 4.
+The estimate for $p/n\to\infty$ used in Theorem 2 applies to the
+union simply by summation.\hfill$\square$
+\subpage{Two families of unions}{examples}
+\sub{Several vertical translates}
+Fix $r$ and $d\ge2$. For any polynomial $f$ of degree $d$, consider
+a union of the $r$ graphs $y=f(x)+b_i$. Outside $O_{d,r}(p^{r-1})$
+ordered shifts in $\mathbb F_p^r$, the bounds on squares and
+rectangles respectively are
+\[
+ \frac{k}{n}\le\alpha\left(1-\frac{1}{2d^r}\right)+o(1)
+ ,\qquad
+ \frac{k}{s}\le\frac{12}{9+\sqrt{33+72/(d^r-1)}}+o(1)
+ .
+\]
+Indeed use the two nonexceptional directions of page 5. The branch
+values for $f(X)+aX+b_i$ are translates by $b_i$ of a set of
+bounded size. An overlap in either direction imposes one of
+boundedly many differences $b_i-b_j$, $i\ne j$. Outside these choices
+apply Theorem 4. In the proof on pages 6--8 we can now take
+$z=d^r/(d^r-1)$ by the resulting fraction of missing labels.
+
+\sub{Several generic cubics}
+For all but $O_r(p^{10r-1})$ ordered lists of $r$ plane cubics in
+the space of $10r$ coefficients, on squares we obtain
+\[
+                        k/n\le\alpha(1-3^{-r})+o(1).
+\]
+Require the generic conditions of [1, Theorem 4] on each curve
+and disjoint finite branch values across curves in each of the four
+directions. These are simultaneous polynomial nonvanishings.
+For the latter conditions use pairwise resultants of the projection
+discriminants in [1, p.~11]. To see nonvanishing take independent
+plane translations of the example there. Translation preserves the
+individual conditions and moves the finite branch sets by the
+projected translation. Avoiding coincidence excludes only boundedly
+many lines per translation. The polynomial zero bound gives the
+claimed exception count.
+
+All four projections have geometric group $S_3$ on each curve.
+Hence every ordered pair cover is geometrically irreducible, and
+Theorem 4 gives a missed fraction at least $3^{-r}$ in every
+family up to a vanishing error. All four weights sum to $\alpha$.
+This conclusion concerns generic lists. Specially coordinated
+lists require separate tests.
+\subpage{Translations with no genericity condition}{translations}
+For some curves we can allow \emph{every} choice of the translation
+vectors. As before $r$ is fixed, the prime tends to infinity and all
+degrees are bounded. Translations are in $\mathbb F_p^2$.
+
+\boxit{\textbf{Theorem 5.} Suppose an absolutely irreducible nonlinear
+curve has projection $t$ of degree $m\ge2$ with geometric group
+$S_m$. A union of $r$ translates of this curve misses at least
+\[
+                        3^{-r}|I|-O(\sqrt p\log p)
+\]
+values in any progression $I$ as on page 2.}
+
+\sub{A finite-set observation}
+Let $B$ be a nonempty set of bounded size in the algebraic closure
+of $\mathbb F_p$ and $U$ a nonempty subset of $\mathbb F_p$ of
+bounded size. Some element of $B+U$ has a unique representation.
+Indeed restrict $B$ to one nonempty coset of the additive subgroup
+$\mathbb F_p$ and translate that part into $\mathbb F_p$. No other
+coset can interfere. For the resulting set and $U$ together choose
+a nonzero scalar taking all their elements into $(-p/4,p/4)$ modulo
+$p$. To do so take the vectors of all $p$ simultaneous multiples,
+using representatives in $[0,p)$. Split each coordinate into five
+equal intervals. Two vectors lie in the same box for large $p$,
+and the difference of the multipliers works. In these new coordinates
+the sum of the two largest elements is unique, even modulo $p$.
+
+\sub{Sign covers}
+Use the geometric Galois closure of the projection over the rational
+function field of the base line. It has a unique quadratic subfield,
+given by the sign of permutations. The finite branch set $B$ of
+this subfield is nonempty by the tame argument on page 10, and is
+bounded. The translates have sign branch sets $B+u$, with $u$ the
+corresponding shifts of $t$. Repeated shifts can be discarded since
+they have identical projection images. For distinct shifts some
+finite value belongs to just one of these branch sets.
+\subpage{Independence for translated copies}{transproof}
+The Galois closures for the distinct shifts are linearly disjoint.
+Induct on their number, setting aside a shift with a unique branch
+value as above. The other closures have product group by induction.
+Every quadratic subfield of their compositum arises from a product
+of sign characters, since a homomorphism to a group of order two
+restricts to a sign or the trivial character on each factor.
+All these quadratic fields are unramified at the chosen value.
+
+If the set-aside closure met that compositum nontrivially, the
+intersection would give a nontrivial quotient of $S_m$. Every such
+quotient retains the sign character. Indeed every proper normal
+subgroup lies in $A_m$, by simplicity of $A_m$ for $m\ge5$ and
+triviality of the center of $S_m$ for $m\ge3$ (the smaller degrees
+follow directly from the normal subgroups of $S_2,S_3,S_4$).
+The intersection would therefore contain the set-aside quadratic
+field, impossible by ramification. This proves the induction.
+
+Apply the product calculation on page 10. For $S_m$ every ordered
+tuple cover is geometrically irreducible, giving missed fraction
+$\sum_{j=0}^m(-1)^j/j!\ge1/3$. The fractions multiply across the
+distinct shifts, proving Theorem 5.\hfill$\square$
+
+\sub{Applications on one color}
+For any absolutely irreducible cubic at least two of the four basic
+projections have group $S_2$ or $S_3$, by [1, pp.~6--7]. Hence for
+\emph{any} union of $r$ translates of one such cubic,
+\[
+ \frac{k}{n}\le\alpha-\frac{2}{5\cdot3^r}+o(1),\qquad
+ \frac{k}{s}\le\frac{12}{9+\sqrt{33+72/(3^r-1)}}+o(1)
+\]
+on squares and rectangles respectively. Use pages 3 and 6--8 with
+the two missed fractions $3^{-r}$. If all four projections work the
+square coefficient improves to $\alpha(1-3^{-r})$.
+
+The two bounds also apply to any $r$ translates of $y=x^d$ for fixed
+$d\ge2$. The maps $x^d\pm x$ have simple critical points with
+distinct critical values since each value is a nonzero constant
+times its critical point. Finite inertia thus gives transpositions.
+They and their conjugates generate the group since the quotient is
+ramified at most at infinity. A transitive group generated by
+transpositions is symmetric, by connectivity of the graph of swaps.
+\end{document}

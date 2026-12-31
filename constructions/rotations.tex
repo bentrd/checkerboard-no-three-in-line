@@ -1,0 +1,114 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=22mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{blue}{HTML}{143147}
+\definecolor{sea}{HTML}{006656}
+\definecolor{fog}{HTML}{E8F4F0}
+\definecolor{slate}{HTML}{486174}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={Rotations in the checkerboard problem}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}Discrete geometry\enspace / \enspace Checkerboard no-three-in-line}
+\fancyhead[R]{\small\sffamily\color{sea}RESEARCH DRAFT}
+\fancyfoot[L]{\small\sffamily\color{slate}Rotational obstructions\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{blue}\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\D}{D_{\rm mono}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\link}[2]{\href{#1}{#2}}
+\newcommand{\e}{\varepsilon}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\begin{document}
+\hd{When half-turn symmetry must fail}
+
+Let $D(n)$ be the largest size of a set of grid points of one checkerboard color on an $n$ by $n$ board, with no three collinear. Let $\alpha=1.5768233968\ldots$ be the middle root of $401z^3-1744z^2+2240z-768$. The conjectural target here is $k(n)=\lfloor n\alpha\rfloor-1$. A point is \emph{unmatched} if its image under the half-turn is absent.
+
+\boxit{\textbf{Proposition, conditional on the cited price estimates.} There is a set of side lengths of natural density
+\[
+                        \mu=0.002385012766267\ldots
+\]
+on which any legal set of exactly $k(n)$ points has at least three unmatched points. This same relative density holds in every fixed arithmetic progression of positive step. The set specified by the test has this density. The actual obstruction can be more frequent.}
+
+\sub{A preliminary observation}
+A half-turn invariant legal set of size at least two consists of opposite pairs, since the center would be a third point on any such line. Suppose such a core can accept a new noncentral point $p$. It can also accept $p$ and its opposite together. A forbidden triple using only the opposite and two old points would reflect to a forbidden triple with $p$. A triple using both new points and an old point would put $p$ on the line through an old opposite pair.
+
+In particular, when $\lfloor\alpha n\rfloor$ is even, it suffices to rule out a symmetric set of that size. The odd target cannot contain the center and otherwise consist entirely of pairs. If it contains a center with an unmatched point, no opposite pair is possible, already giving the required conclusion for $n\ge6$. Without the center the number of unmatched points is odd. Exactly one would give the forbidden completion.
+
+\sub{An infinite subsequence using a weaker input}
+For this conclusion alone, take any continued-fraction convergent $p/q$ to $\alpha$ from below. At $n=2q$ we have $0<n\alpha-2p<4/n$. For $n>12000^2$, the \link{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/cd104994c78e1ee00438546f65556e89fe9f1cdb/followup/checkerboard/wide/signed.md}{strict integer estimate} $D(n)<n\alpha-1/(3000\sqrt n)$ already excludes $2p$. Thus the preceding observation applies for infinitely many $n$, independently of the two-residue refinement.
+
+\sub{Numerical examples}
+The table gives upper bounds for the indicated symmetries only. A quarter-turn preserves a color only at odd side length.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Side & Target & Half-turn upper & Quarter-turn upper\\
+\midrule
+1,139 & 1,795 & 1,794 & 1,792\\
+1,536 & 2,421 & 2,420 & ---\\
+2,623 & 4,135 & --- & 4,132\\
+\bottomrule
+\end{tabular}
+\end{center}
+A dash means no estimate is given here. These are restrictions on constructions. The existence of unrestricted sets of the target sizes remains open here.
+
+\newpage
+\hd{1\quad Dividing the price calculation by an orbit}
+Use the constants and local inequalities of the \link{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/cd104994c78e1ee00438546f65556e89fe9f1cdb/followup/checkerboard/wide/parity-cut.md}{two-residue argument} [1]. Let $m=2$ for a half-turn and $m=4$ for a quarter-turn. Suppose a legal set with $K\ge 2$ is invariant under that rotation. Write $D=n\alpha-K$. Then $m$ divides $K$.
+
+In the notation of [1], each occupied point and each unused slot on a row, column or diagonal is a move with a cost and a residue pair. The cost is at least the subadditive function $\Phi$ of its residue. The full capacity bills for the basic, derivative and additional prices are $B,B_*,B_C$. The total cost and total residue pair are
+\[
+          B-TK,\qquad (\tau K-B_*,B_C-2hK).
+\]
+Prices agree on any orbit because they depend only on family type (axial or diagonal) and absolute centered position. Every occupied orbit has size $m$. Every noncentral line orbit has size $m$, with the same number of vacancies on each line. A central line has either zero or two vacant slots since its points occur in opposite pairs. Its orbit has size $m/2$. Consequently all moves split into groups of $m$ with identical cost and residue. This works also when a central diagonal misses the color entirely, using the line families of [1].
+
+Take one move from each group, sum the local inequalities and use subadditivity. For the actual real representatives of the residues this gives
+\[
+    m\Phi\left(\frac{\tau K-B_*}{m},\frac{B_C-2hK}{m}\right)\le B-TK .
+\]
+Grouping before reducing modulo the lattice is essential.
+
+\sub{Removing the finite bills}
+The vertical period is $h=2a$. Since $4hn/m-2hK/m$ is a multiple of $h$, the estimate $|B_C-4hn|\le 8/n$ costs at most $8a/n$ after multiplying back by $m$. Set $G(x)=\Phi(x,0)$ and let $E=B_*-n(\sigma\alpha-\delta\gamma)$. The horizontal displacement needed to reach $(-4hn\delta-\tau D)/m$ is $E/m$, since $\sigma=\tau+\delta$ and $\gamma=\alpha-4h$.
+
+The slope bounds in [1] charge at most $\max(jE,-bE)$ for this change after multiplication. Equation (5) of the \link{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/cd104994c78e1ee00438546f65556e89fe9f1cdb/followup/checkerboard/wide/periodic.md}{one-residue calculation} [2] gives $B+\max(jE,-bE)\le n\alpha T+4/(3n)$. Thus for $n\ge4$,
+\[
+ \boxed{\quad mG\left(\frac{-4hn\delta-\tau D}{m}\right)
+              \le TD+\frac{4/3+8a}{n}.\quad}                         \tag{1}
+\]
+\newpage
+\hd{2\quad Frequency of the obstruction}
+Let $G$ have period $2\delta$. For $0\le t\le\delta$, [1] gives
+\[
+ G(t)=jt-t^2/2,\qquad
+ G(t+\delta)=jt-(t^2+a^2)/2+(a^2-t^2)_+ .
+\]
+Define $H(y)$ by $T H(y)=G(2\delta y-\tau H(y))$. The difference of the two sides increases at rate at least $T-b\tau>0.66$ in the unknown. Thus $H$ is well defined, continuous and 1-periodic. Its maximum is $j^2/(2T)<0.004$. By the substitution $y=(r+\tau G(r)/T)/(2\delta)$ over a period, the integral of the term proportional to $G G'$ vanishes. Hence
+\[
+ \int_0^1 H(y)\,dy=
+ \frac{j\delta^2-\delta^3/3-a^2\delta/2+2a^3/3}{2\delta T}=\mu .
+\]
+
+Take $K=m\lfloor\alpha n/m\rfloor$. With $u=\{\alpha n/m\}$ and $y=\{-2hn/m\}$, inequality (1) requires
+\[
+                  G(2\delta y-\tau u)\le Tu+(4/3+8a)/(mn).
+\]
+The failing region tends to $0\le u<H(y)$. The boundary has area zero, and the difference in the cutoffs is uniformly $O(1/n)$. Since $1,\alpha,h$ are rationally independent, the pair $(u,y)$ is equidistributed on the unit square even along any fixed arithmetic progression. The failing test therefore has density $\mu$. There $u<0.004$ implies $K=\lfloor n\alpha\rfloor$. A larger symmetric set could be reduced to $K$ by removing complete orbits. This proves the claimed half-turn result and the corresponding exclusion of $K$ under quarter turns on odd boards. \hfill$\square$
+
+\sub{Inputs and verification}
+Use the positive root $t$ of $t^3+12t^2+24t-18=0$ and the formulas of the \link{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/cd104994c78e1ee00438546f65556e89fe9f1cdb/followup/checkerboard/wide/signed.md}{signed price argument} [3]. In particular $p=(411-252t-34t^2)/1203$, $h=(342-438t-40t^2)/1203$, $\alpha=2-2p$. Independence follows from the irreducible cubic and the independent linear and quadratic coefficients. The script \texttt{check\_rotation.py} uses rational intervals for the constants, the displayed density and the four finite comparisons in the table.
+
+{\small [1]--[3] are linked research drafts by Alswek123 in \texttt{followup/checkerboard/wide}, revision \texttt{cd104994}. The argument takes their local inequality, subadditivity and midpoint estimates as inputs. It does not require the correctness of any finite search.}
+
+{\small\color{slate}Research draft for independent review. Developed with OpenAI Codex. No claim of priority.}
+\end{document}

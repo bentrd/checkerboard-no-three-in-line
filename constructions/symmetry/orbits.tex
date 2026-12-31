@@ -1,0 +1,440 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=16pt]{geometry}
+\usepackage{fontspec,tikz,amsmath,amssymb,booktabs,xcolor,fancyhdr,titlesec,needspace,longtable,array,calc,hyperref}
+\IfFileExists{fonts/Serif700.ttf}{
+\setmainfont{Serif400.ttf}[Path=fonts/,BoldFont=Serif700.ttf,ItalicFont=Italic400.ttf]
+\setsansfont{PS400.ttf}[Path=fonts/,BoldFont=PS700.ttf]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}}
+\definecolor{ink}{HTML}{302F2B}
+\definecolor{sage}{HTML}{405F51}
+\definecolor{fog}{HTML}{EBEFE8}
+\definecolor{umber}{HTML}{974D37}
+\definecolor{paper}{HTML}{FCFAF5}
+\pagecolor{paper}
+\hypersetup{colorlinks=true,urlcolor=sage,pdftitle={Selecting whole orbits}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sage}Discrete geometry\enspace / \enspace Checkerboard no-three-in-line}
+\fancyhead[R]{\small\sffamily\color{umber}RESEARCH DRAFT}
+\fancyfoot[L]{\small\sffamily\color{sage}Symmetric placements\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sage}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{ink}\fontsize{21}{26}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sage}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{umber}#1.}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\e}{\varepsilon}
+\newcommand{\DM}{D_e(M,N)}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\subpage}[2]{\newpage\pdfbookmark[0]{#1}{#2}\hd{#1}}
+\pdfstringdefDisableCommands{\def\quad{ }}
+
+
+\setcounter{secnumdepth}{-1}
+\renewcommand\arraystretch{1.15}
+\titleformat{\section}{\sffamily\color{ink}\bfseries\fontsize{20}{24}\selectfont}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\color{sage}\bfseries\large}{}{0pt}{}
+\titlespacing{\section}{0pt}{0pt}{8pt}
+\titlespacing{\subsection}{0pt}{9pt}{2pt}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}}
+\widowpenalty=10000 \clubpenalty=10000
+\allowdisplaybreaks[1]
+\begin{document}\color{ink}
+\pdfbookmark[0]{Summary}{summary}
+{\sffamily\color{sage}\bfseries SYMMETRY AND COUNTING \hfill 29 DECEMBER 2026\par}
+\vspace{7pt}
+{\sffamily\bfseries\color{ink}\fontsize{25}{29}\selectfont
+How many points can we place\\in mirror pairs?\par}
+\vspace{5pt}
+Select lattice sites of one checkerboard color with no three on any straight line. We ask how many sites we can select if every point has to bring its reflected images with it.
+
+\begin{center}
+\begin{tikzpicture}[x=0.156cm,y=0.156cm]
+\fill[ink](-28,-28) rectangle(28,28);
+\foreach \x in {-27,...,27}{
+\draw[paper,opacity=.085,line width=.27pt] (\x,-27.5)--(\x,27.5) (-27.5,\x)--(27.5,\x);}
+\draw[paper,opacity=.35,line width=.5pt] (-27.5,-27.5)--(27.5,27.5) (-27.5,27.5)--(27.5,-27.5) (0,-27.5)--(0,27.5) (-27.5,0)--(27.5,0);
+\foreach \a/\b in {7/3,14/2,18/4,21/13,22/20,23/17,25/1,26/6,27/9}{
+\foreach \i in {-1,1}{\foreach \j in {-1,1}{
+\fill[paper](\i*\a,\j*\b) circle(1.82pt);
+\fill[paper](\i*\b,\j*\a) circle(1.82pt);}}}
+\foreach \i in {-1,1}{\foreach \j in {-1,1}{
+\fill[orange!52!paper](\i*24,\j*24) circle(2.3pt);}}
+\node[anchor=north west,text width=6.7cm,inner sep=0pt,align=left] at (33,27)
+{{\sffamily\bfseries\large\color{sage}A unique maximum under all eight symmetries\par}
+\vspace{6pt}
+On a $55\times55$ board, exactly one fully symmetric placement reaches 76. The other color stops at 72. These are maxima within the symmetry restriction.\par
+\vspace{6pt}
+The 72 pale points form nine groups of eight. Each group consists of the images of one point under rotations and reflections. The four highlighted points form a smaller group on the diagonals.\par
+\vspace{6pt}
+{\small\color{sage}The finite enumeration and coordinates are in the accompanying archive. The construction below works asymptotically and may omit all reflection axes.}};
+\end{tikzpicture}
+\end{center}
+\textbf{\color{sage}How to reconstruct the 76 points.} Use coordinates from $-27$ to $27$ centered at zero. For each of these pairs, swap coordinates and change signs independently, keeping one copy of each resulting point.
+\[
+ \begin{array}{ccccc}
+ (7,3)&(14,2)&(18,4)&(21,13)&(22,20)\\
+ (23,17)&(24,24)&(25,1)&(26,6)&(27,9)
+ \end{array}
+\]
+
+\boxit{\textbf{\color{sage}Rectangles.} For sufficiently large $M$ and $N\ge2.16M$, on either color there are at least $M^{0.1026M}$ sets of exactly $\lfloor\alpha M\rfloor-1$ sites in mirror pairs with at most one unmatched point. At even widths we reflect across the central column of the first $M-1$ columns.}
+
+\textbf{\color{sage}Squares.} With reflection across one diagonal, the construction gives at least $1.148115n$ sites on either color for sufficiently large $n$, conditional on the cited angular computation. The proposed $\lfloor\alpha n\rfloor-1$ guarantee for unrestricted squares remains open. Here $\alpha=1.57682339687\ldots$ is the middle root of $401x^3-1744x^2+2240x-768$.
+
+{\small\color{sage}Research draft for independent review. The orbit proof, the counting argument and the rectangular applications are given in that order.}
+\newpage
+\Needspace{14\baselineskip}\section{Selecting whole symmetry orbits}\label{selecting-whole-symmetry-orbits}
+
+Research draft for checking, 29 December 2026. Developed with OpenAI Codex. The compensated sweep method comes from Prellberg {[}1{]}. We give a version in which an entire orbit shares a single trial.
+
+\Needspace{6\baselineskip}\subsection{1. Statement}\label{statement}
+
+Use one color \(x+y\equiv e\pmod2\) of the square of integer sites from \(0\) to \(n-1\) on each axis. Let \(G\) be any subgroup of its color-preserving square symmetries. Fix \(C>0\) and \(0<\sigma<1/4\). Give every supported site \(v\) a weight \(0<x_v\le C/n\), constant within each orbit, and totally order the orbits. Take zero off the support. Suppose \[
+ \sum_{i\in L}x_i\le 2-\sigma,\qquad
+ \sum_{\{i,j\}\text{ earlier than }v,\ i,j,v\text{ collinear}}
+             x_i x_j\le (1-\sigma)\log n .                         \tag{1}
+\] The first test is on every physical line. The second uses every unordered pair of distinct physical sites whose orbits both strictly precede the orbit of the supported site \(v\).
+
+\textbf{\color{umber}Orbit theorem.} For sufficiently large \(n\) there is a \(G\)-invariant set on the support of size at least \(\sum x_v-o(n)\) with at most two points on any straight line. We can avoid all four axes of reflection. The estimate is uniform for fixed \(C,\sigma\).
+
+One may instead prescribe any invariant family of tested lines containing the four principal directions (horizontal, vertical and both diagonals). Use only those lines in the second test. Then every tested line has at most two selected sites and every other line at most three.
+
+\textbf{\color{umber}Consequences for either color.}
+
+\begin{itemize}
+\tightlist
+\item
+  With reflection in the main diagonal we obtain \((1.1481156193151\ldots-o(1))n\), conditional on the angular certificate in {[}2,3{]}. It applies also to even sides.
+\item
+  With every color-preserving symmetry at once the all-direction bound is \((\pi/\sqrt{12}-o(1))n\). For odd sides this gives full eightfold orbits. For even sides it gives fourfold orbits under the two diagonal reflections and their product.
+\item
+  Under the relaxation, the same full symmetry gives \((\alpha-o(1))n\) sites with no four collinear and no three on any prescribed family having \(n^{o(1)}\) lines through each site. This uses the bounded fractional density of {[}4{]}. Here \(\alpha=1.57682339687\ldots\) is the middle root of \(401x^3-1744x^2+2240x-768\).
+\end{itemize}
+
+These statements are asymptotic. None gives the proposed \(\lfloor\alpha n\rfloor-1\) in all directions. For example, reflection is already too restrictive at side 28 {[}5{]}.
+
+\Needspace{6\baselineskip}\subsection{2. Passing from sites to orbits}\label{passing-from-sites-to-orbits}
+
+Work in centered coordinates, doubling if necessary for integer coordinates. The height \(h\) of a direction is the larger absolute entry of its primitive step. There are \(O(h)\) directions of height \(h\) and \(O(n/h)\) sites per line of that height. When using an exponent below, fix \[
+ \eta=\sigma/1000,\qquad \delta=\eta/1000,\qquad
+ \beta=n^{-\eta},\quad b=n^{-\eta/4},\quad e_0=n^{-\eta/100}.
+\] Delete the center, all four reflection axes and all sites whose ray from the center has height below \(n^{1-\delta}\). This costs \(O(n^{1-\delta})\) mass, by summing \(O(h)n/h\) up to the cutoff and multiplying by \(C/n\). Every remaining orbit has size \(|G|\). A circle contains each orbit, so no orbit itself contains a triple.
+
+It suffices to track physical lines determined by two board sites. In the relaxed version also test all lines of height at most \(J=(\log n)^4\). This adds \(O(\log\log n)\) to the second test since each direction costs \(O(1/h^2)\). We can use \(1-\sigma/2\) in place of \(1-\sigma\) from now on.
+
+Call every line through the center, and every nonprincipal line containing two sites of one remaining orbit, exceptional. On each exceptional line forbid any two distinct orbits from being selected together. Call such pairs incompatible. In particular any pair of orbits having representatives on the same radial line is incompatible.
+
+\textbf{Few incompatible neighbors.} Each orbit has at most \(n^{2\delta}\) such neighbors for large \(n\). Indeed the radial line through each representative has \(O(n^\delta)\) sites. Two distinct representatives on a nonprincipal, nonradial line must be related by a quarter-turn \(R\), since a reflection gives a principal chord and a half-turn a radial line. The direction of \(Rz-z\) has height at least half the radial height of \(z\), by applying the integral adjugate of \(R-I\), whose determinant has absolute value two. Each such line thus contains \(O(n^\delta)\) sites. Through a given site \(v\) there are only \(n^{o(1)}\) such lines. The equation \[
+                 \det(z-v,Rz-v)=0
+\] is a circle equation with quadratic part \(\pm\|z\|^2\) and integral linear coefficients of order \(n\). Completing the square gives an integer sum of two squares of size \(O(n^2)\), with \(n^{o(1)}\) representations by the divisor bound. A zero radius gives at most one solution. This proves the estimate.
+
+Identify each tested nonexceptional line with its images under \(G\). Its orbit is a constraint \(L\) on the site orbits it meets. At a fixed physical representative of \(L\), each incident orbit supplies the same number \(z_L\) of sites. This is one except on principal lines invariant under reflection in their perpendicular central axis by an element of \(G\), when it is two. Indeed two representatives there must be related by reflection, since a quarter-turn gives a principal chord only for a point on a reflection axis. Set \(k_L=2/z_L\). With \(x_i\) now denoting the common per-site weight on orbit \(i\) we have \[
+           A_L=\sum_{i\in L}x_i\le k_L-\sigma/2,\qquad A_L=O(1/h(L)).
+\] Two different constraints share at most \(|G|\) orbits, by intersecting the physical lines. Two different site orbits share at most \(|G|\) constraints, by fixing one representative and joining to all representatives of the other.
+
+We give the sweep proof in detail. A complication of the quotient is that two different lines can carry the same earlier witness. Section 6 bounds this effect directly.
+
+\Needspace{6\baselineskip}\subsection{3. Trials and stopping tests}\label{trials-and-stopping-tests}
+
+Indices now denote site orbits. Visit each once in the given order, assigning success indicator \(Y_i\) with conditional probability \(p_i=x_i W_i\). Each pending multiplier starts at one. Update it by \[
+ W_v\ \longleftarrow\ W_v\,\frac{1-a_{vi}Y_i}{1-a_{vi}p_i}.             \tag{2}
+\] Call lines up to a fixed height \(H_0>20C+10\) short. Take \(a_{vi}\) to be the maximum of zero and these coefficients.
+
+\begin{itemize}
+\tightlist
+\item
+  Use one for an incompatible pair.
+\item
+  On each shared short constraint with \(m<k_L\) previous successes use \(\ell=1/(k_L-m)\).
+\item
+  On each shared long constraint use \(\ell=1\) when one place remains, zero otherwise.
+\end{itemize}
+
+Ignore saturated constraints, whose remaining multipliers already vanish. Thus every prefix respects the tested constraints and incompatibilities. Lines outside the tests are treated in Section 8.
+
+On each line constraint \(L\) track the factor \(F_L\) obtained by (2) using only its coefficient \(\ell\) on trials in \(L\), starting at one. Let \(S_L\) accumulate \(p_i/F_L\) there, using the pre-trial value. Until saturation \[
+ F_L=\frac{k_L-m}{k_L-S_L}\quad\text{on short lines},\qquad
+ 1-S_L\le1/F_L\le1\quad\text{on long lines}.
+\] These follow by induction. On long lines the reciprocal remains one until only one place remains, then decreases on failures by \(p_i/F_L\). Use \(U_v=W_v/F_L\) for pending \(v\in L\) and track \[
+              M_L=S_L+\sum_{v\in L\text{ pending}}x_v U_v .
+\] On a trial \(i\in L\) move \(x_i U_i\) into \(S_L\) first. At a filling success freeze the other omitted factors at their pre-trial values. Freeze the statistic after saturation.
+
+Write \(D_{vi}=1\) for an incompatible pair, a pair on a short constraint, or a pair on a shared long constraint with an earlier selected witness \(j\) different from \(i,v\) compatible with \(i\). Use zero otherwise. For \(p_i>0\) this dominates \(a_{vi}\) since an earlier incompatible selection kills \(i\). A pair \(v,w\) is called radial if some representatives are collinear with the center. Write \(B(v,w)\) for all orbits meeting any physical line joining representatives of \(v,w\), including those on exceptional or untested lines.
+
+Stop after any step violating \[
+\begin{aligned}
+ M_L&\le A_L+e_0,\\
+ I_v=\sum_{i<v}p_i D_{vi}&\le(1-10\eta)\log n,\\
+ Q_{vw}=\sum_{\substack{i<v,w\\i\notin B(v,w)}}p_iD_{vi}D_{wi}
+       &\le b\qquad (v\ne w,\ \text{nonradial}).
+\end{aligned}                                                        \tag{3}
+\] Use only processed indices. On stopping freeze all multipliers and skip future slots with \(p_i=Y_i=0\). The estimates below always include the stopping trial. As usual all constants can depend on \(C,\sigma\).
+
+Inductively \(W_v\le n^{1-2\eta}\) and \(p_i\le\beta\). Indeed a positive multiplier has logarithm at most \((1+2\beta)I_v\) allowing overshoot \(\beta\), and \(x_i\le C/n\). As long as the line is live, \(1/2\le F_L\le K\) with \(K\) fixed by the slack and the bound on \(S_L\) before the step. On any physical line the total trial probability summed over incident orbits satisfies \[
+                         \sum_{i\in L}p_i\le K'(1/h(L)+e_0).         \tag{4}
+\] For tested nonexceptional lines this follows by summing \(F_L\,\Delta S_L\), with \(S_L\le A_L+e_0+2\beta\) at the final step by its own increment, even if \(M_L\) fails. For exceptional lines the \(O(n^\delta)\) sites and probability bound suffice. Here and below a physical line that is neither tested nor exceptional needs a separate convention. We track it as an \textbf{auxiliary constraint} through the whole sweep with coefficient zero and \(F_L=1\), without stopping at two selections. Include its \(M_L\) in (3). This proves (4) there as well. In auxiliary constraints the \(U_v\) are simply \(W_v\).
+
+\Needspace{6\baselineskip}\subsection{4. Products for distinct trials}\label{products-for-distinct-trials}
+
+For \(k\) distinct orbits with no radial pair take one factor at each from \(Y_i/x_i\) and \(p_i/x_i\). Write \(d(i,j)\) for the minimum height of any joining line over representatives. The expectation of their product is at most \[
+ \exp\left(K''\left[k^2(b+e_0+\beta)+
+                  \sum_{i<j}\frac1{d(i,j)}\right]\right).             \tag{5}
+\] In particular this is bounded for fixed \(k\). It is at most \(1+o(1)\) for \(k=O(\log n)\) when all \(d(i,j)>J=(\log n)^4\). For products of selection indicators alone the fixed-\(k\) estimate also holds for lists containing radial pairs, since such a product is zero.
+
+Run each factor as \(W_i\) up to its trial and then substitute the specified factor. On cancellation set untried factors to zero. At each substitution the factor has conditional mean equal to its current value and other changing factors increase by at most \(\exp(2k\beta)\) together. At a different trial \(i\), if only one factor changes the joint update has mean one when the product was positive. With \(s\ge2\) factors affected, bound all numerators by one for an increase of at most \(\exp(4p_i\binom{s}{2})\). Each affected pair pays at most \(O(b+\beta)\) off its joining lines by (3), including overshoot. On those lines it pays \(O(1/d+e_0)\) by (4). All charges are predictable. Divide by the exponential of their cumulative sum to give a nonnegative supermartingale, proving (5).
+
+\Needspace{6\baselineskip}\subsection{5. Triggers along one line}\label{triggers-along-one-line}
+
+For a fixed physical site \(v\) outside a physical line \(L\) and for distinct physical sites \(v,w\) use \[
+ \sum_{i\in L}\frac1{h_{vi}}\le n^{o(1)},\qquad
+ \sum_{i\notin L_{vw}}\frac1{h_{vi}h_{wi}}\le n^{o(1)} ,              \tag{6}
+\] where \(h_{vi}\) is the primitive height of the joining line. These are the divisor estimates of {[}6{]}. For the first, the gcd of the coordinates of \(i-v\) divides a fixed nonzero determinant of size \(O(n^2)\) formed with the primitive direction of \(L\). For fixed gcd the points of height at most \(T\) are in a single residue class of the integer line parameter modulo that gcd, and number \(O(1+T/h(L))\). Sum dyadically over heights and use the divisor bound. For the second, put the two heights in dyadic ranges starting at \(A\le B\) after an interchange. Each of \(O(A^2)\) lines through \(v\) contributes at most \(n^{o(1)}O(B/A)\) choices by the first count applied from \(w\). Multiply by \(1/(AB)\) and sum.
+
+With failure probability \(O(n^{-D})\) for any fixed \(D\), the following holds simultaneously for each physical line \(L\) and each orbit \(v\). Among the orbits meeting \(L\), at most \(n^{\eta/8}\) have a trigger with \(v\) \textbf{via a different line orbit}, or via incompatibility. Here a trigger may use any successful witness by the end of the stopped process, ignoring the order, but distinct from the two orbits.
+
+To see this, fix the representative on \(L\) for each incident orbit and allow every image of \(v\). A representative of \(v\) on \(L\) gives only the same line, unless the incident orbit has another representative on \(L\), which still gives the same line. For exceptional \(L\) its entire size suffices. For each representative off \(L\), short lines meet \(L\) at most once each. Incompatible neighbors cost at most \(n^{2\delta}\). Each other trigger needs a selected witness on the joining line, of total possible weight \(O(1/h)\) on that line. One witness orbit works for at most eight indices for the fixed representative, by intersecting the rays to its images with \(L\). A violation thus supplies \(\Omega_k(n^{k\eta/8})\) ordered lists with \(k\) different witnesses for some fixed representative. Their expected number is \(n^{o(1)}\) for fixed \(k\), by (5) for selections and the first estimate in (6). Take \(k\) sufficiently large. This argument also applies to the trial that first violates a monitor.
+
+\Needspace{6\baselineskip}\subsection{6. Two affected orbits}\label{two-affected-orbits}
+
+We show that \(Q_{vw}\) fails with probability \(O(n^{-D})\) for each fixed \(D\). Take \(v,w\) nonradial as required by the test. Incompatibilities involving the trial itself cost \(O(n^{2\delta}\beta)\). For short constraints through \(v\), Section 5 applied from \(w\) bounds the number of simultaneous triggers by \(O(n^{\eta/8})\) outside \(B(v,w)\). The same applies interchanging \(v,w\). It suffices to bound the sum of terms \[
+                        p_i Y_j Y_l,                                  \tag{7}
+\] where \(i\) is outside \(B(v,w)\), \(j,l\) are earlier compatible witnesses for \(i\) on the respective lines, and possibly \(j=l\) as orbits. For the latter use just one factor \(Y_j\). We may take the two witnesses nonradial to one another when distinct. Otherwise the product vanishes.
+
+\textbf{Coincident witnesses.} For fixed representatives \(v,w\) the simultaneous conditions \[
+             v,i,j\ \text{collinear},\qquad w,i,g j\ \text{collinear}
+\] with fixed \(g\in G\) describe at most \(O(n^{1.9})\) possible physical pairs \(i,j\) under the restrictions in (7). We always arrange the same physical representative of \(i\) by transforming the second line. If either joining height is at most \(n^{0.9}\), there are \(O(n^{1.9})\) possible \(i\) by the direction count. For each, the two lines on which \(j\) must lie are distinct. Coincidence would put \(i\) on the joining line of \(v,g^{-1}w\), contrary to \(i\notin B(v,w)\).
+
+Otherwise write \(j=(1-r)v+r i\) and \(gj=(1-s)w+s i\). Both rational parameters differ from zero and one and have numerator and denominator \(O(n^{0.1})\) in lowest terms, by counting primitive steps. For fixed \(r,s\) the system \[
+           (r g-s I)i=(1-s)w-(1-r)g v
+\] has at most \(O(n)\) integer solutions in the board. Indeed rank zero requires \(g=I\) or \(-I\). Consistency would make the representatives identical or radially aligned, respectively. The parameter choices cost \(O(n^{0.4})\). This proves the claimed bound.
+
+\textbf{Summing moments.} Expand a fixed \(k\)th moment of (7), with the sum taken before exponentiation. In each ordered term retain a factor at the first occurrence of an orbit, except that an orbit radially related to any previously encountered orbit is treated as old too. Order factors within a term with the trial first. Bound old trial factors by \(\beta\), old witness factors by one. The retained factors are covered by (5), costing an overall constant times the product of their \(x\) weights. This removal and charging is pointwise before applying the expectation estimate. For fixed \(k\), the set of old or radially related indices at any stage has size \(O_k(n^{2\delta})\) by Section 2.
+
+We give the deterministic cost of adding a term for any fixed past list.
+
+\begin{itemize}
+\tightlist
+\item
+  An old trial costs \(O_k(n^{2\delta}\beta)\) summed over its choices. For either witness the sum of new weights is bounded by the mass of its line, and there are at most \(O_k(1)\) old choices on that line. Indeed it is nonradial and meets each of the boundedly many radial lines of the old list in at most one point. There are boundedly many choices of images throughout.
+\item
+  For a new trial and distinct witnesses, a witness is old only from the past list, since both are compatible with \(i\) and cannot be radially related to each other. In physical coordinates the charge on the \(v\) side is at most a constant times \[
+          1/h_{vi}+\sum_{a\text{ old}}{\bf1}_{i\in L_{va}}.
+  \] Here exclude \(a=v\) as a physical point since it cannot be its own witness. The same holds for \(w\). Multiply, sum over \(i\notin B(v,w)\) and use (6) on the first three products. In a cross term an old line containing both representatives contributes nothing off \(B(v,w)\). For the last product two old lines meet at most once off \(B(v,w)\). This costs \(O_k(n^{-1+4\delta+o(1)})\) including the trial weight.
+\item
+  For a coincident witness, a new one costs \(O(n^{1.9}/n^2)\) including the new trial. An old one allows \(O(1)\) trials for each choice of images by intersecting the two lines, again off \(B(v,w)\). This costs \(O_k(n^{-1+2\delta})\).
+\end{itemize}
+
+All costs are \(O_k(n^{-\eta/2})\). Repeated summation and Markov's inequality at \(b/2\) prove the claim for sufficiently large fixed \(k\).
+
+\Needspace{6\baselineskip}\subsection{7. The cost at a single orbit}\label{the-cost-at-a-single-orbit}
+
+In \(I_v\) the incompatible indices cost \(o(1)\) and the short lines cost \(O(1)\) by (4). Put \(H=(\log n)^{12}\). For tested lines through \(v\) of height between \(H_0\) and \(H\) bound the cost by \[
+       \sum_L K'(1/h(L)+e_0)\sum_{j\in L,\ j<v}Y_j .
+\] Each successful trial contributes a bounded increment, since two site orbits share at most eight line orbits. The sum of conditional means is \(O(\log\log n)\) pathwise by (4) and the sum of squared bounds over directions. For any fixed \(\lambda>0\) the exponential of \(\lambda\) times a bounded nonnegative increment \(t\) is at most \(1+C_\lambda t\). Iterating conditional expectations after subtracting the predictable costs in the exponent bounds the tail at \(\eta\log n\) by \(\exp(-\lambda\eta\log n+O_\lambda(\log\log n))\). This gives arbitrary inverse powers by choosing \(\lambda\).
+
+For heights above \(H\) fix a physical representative of \(v\). Bound the remaining cost by summing \[
+                               p_i Y_j                                  \tag{8}
+\] over physical pairs on a tested line with that representative, in chronologically ordered distinct orbits \(j<i<v\), with \(i,j\) compatible. Each line orbit giving a trigger is represented because the supporting line can be transformed to pass through the fixed representative. Indices with a previous incompatible selection have zero trial probability. Replacing the factors in (8) by their weights gives a sum at most \((1-\sigma/2)\log n\) by (1).
+
+\textbf{Internal separation.} Discard from this high-line sum the terms in which \(d(i,j)\le J\). Their random total is at most \(b\) with failure probability \(O(n^{-D})\) for any fixed \(D\). To count possible pairs fix images, \(g\in G\), and a direction \(a\) of height at most \(J\) parallel to \(i-gj\). Below joining height \(n^{0.9}\) from \(v\) there are \(O(n^{1.9})\) possible \(i\), and for each at most one \(j\) by intersecting the high and low lines. Above that height write \(j=(1-r)v+r i\) as before. Then \[
+                 \det((I-rg)i-(1-r)gv,a)=0.
+\] For each \(r\) this is a proper affine equation or is inconsistent. Indeed degeneracy of its linear part requires \(r=-1\) since \(r=1\) is excluded and \(g\) is orthogonal. For a reflection the direction \(a\) must then be its fixed axis, and consistency forces \(v\) on that axis. For \(g=-I\) it forces \(v\) on a radial line of height at most \(J\). Both are impossible. Thus there are \(O(n^{1.9}J^2)\) physical pairs overall. Use the fixed-moment argument of Section 6. Two new factors cost \(O(n^{-0.1}J^2)\), an old trial costs \(O_k(n^{2\delta}\beta)\) including witness choices, and an old witness permits \(O(J^2)\) trials per witness by intersecting the high and low lines. These estimates give the stated tail.
+
+\textbf{Separation between terms.} Choose \(k=\lceil K_1\log n\rceil\) terms successively, excluding later endpoints on all lines of height at most \(J\) through any image of an earlier endpoint. Also exclude the radial lines of all those images. This excludes repeated orbits. There are \(O(kJ^2)\) forbidden physical lines. Each contains at most two successes by the preliminary enlargement of the tested family and the radial exclusion. A forbidden successful witness contributes \(O(1/H+e_0)\) by (4) on its line through the pivot. For a forbidden line containing an image of the pivot, trials on its low line through that image may still take part via another line orbit. Section 5 bounds these other triggers by \(n^{\eta/8}\), and the low line itself cannot be the high line. For a radial line the entire number of indices is \(O(n^\delta)\). The same Section 5 bound applies when no image of the pivot lies on the forbidden line. For each trial the number of successful witnesses per tested line is at most two. Therefore the cost discarded at each step is \[
+               O\big(kJ^2(1/H+e_0+\beta n^{\eta/8})\big)=o(1).
+\]
+
+If the \(I_v\) test fails outside the previous tail events, the sum of product weights over ordered separated \(k\)-tuples is at least \(((1-20\eta)\log n)^k\), by sequential summation. The deterministic list of all such tuples has expectation for this sum at most \[
+          (1+o(1))\big((1-\sigma/2)\log n\big)^k
+\] by (5). Indeed no two endpoints are radial and all joining heights exceed \(J\). Apply Markov's inequality with \(K_1\) sufficiently large. This proves an arbitrarily high inverse polynomial bound.
+
+\Needspace{6\baselineskip}\subsection{8. Line concentration and completion of the proof}\label{line-concentration-and-completion-of-the-proof}
+
+Fix a tested or auxiliary nonexceptional \(L\). Off \(L\), an omitted factor follows (2). On \(L\) when \(\ell<1\) its update ratio for \(a=a_{vi}\ge\ell\) has conditional expectation \[
+       \frac{1-\ell p_i}{1-a p_i}
+           \left(1-\frac{p_i(a-\ell)}{1-\ell}\right)\le1 .
+\] For \(\ell=1\) the omitted factor does not change, by the freezing convention. Thus \(M_L\) is a supermartingale, with no error from moving a slot into \(S_L\).
+
+Let \(T_i\) be the sum of \(x_v U_v\) over the remaining indices \(v\) of this line whose coefficient in (2) differs from its line coefficient (taken as zero off \(L\)). Count only nonzero trial probabilities and live statistics, and omit the trial itself. A change requires another trigger, by a different line orbit or an incompatibility. By Section 5, except on its negligible failure event, at most \(n^{\eta/8}\) terms contribute. Each has \(x_v U_v\le 2\beta\), using \(W_v\le n^{1-2\eta}\) and \(F_L\ge1/2\). Apply the following argument with an auxiliary predictable stop just before the first \(T_i>2\beta n^{\eta/8}=:T_*\). This does not condition expectations on future success.
+
+The conditional centered increment of \(M_L\) is bounded in absolute value by \(O(T_i)\) and has conditional variance \(O(p_iT_i^2)\), since on a success the changed ratios are bounded, on a failure they differ from one by \(O(p_i)\), and the only positive \(\ell<1\) is \(1/2\). We next show that \(\sum_i p_i T_i=O(\log n)\) with high probability. A bound on each \(I_v\) alone would leave the variation in \(U_v\) uncontrolled.
+
+For each component \(m_v=x_vU_v\) on \(L\), start an account at \(m_v(0)=x_v\) and freeze it just before its own transfer or after the last applicable update on saturation or stopping. Before drawing \(Y_i\), put \(d_v=p_i\) for the indices counted in \(T_i\) and zero otherwise. Increase \(c_v\), initially zero, by \(d_v\). Then \(c_v\le I_v\le B=2\log n\) and \(\sum_v d_v m_v^{\rm pre}=p_iT_i\). Use the auxiliary statistic \[
+       Z=\sum_v (B-c_v)m_v+\sum_{\text{steps so far}}\sum_v d_v m_v^{\rm pre}.
+\] The second term exactly cancels the predictable decrement of the first due to charges. Indeed \(\Delta Z=\sum_v(B-c_v^{\rm pre}-d_v)\Delta m_v\). Thus \(Z\) is a nonnegative supermartingale. It starts at \(BA_L\le 2B\) and dominates the cumulative \(\sum p_iT_i\). Its centered increments are bounded by \(O(B T_*)\) with conditional variances \(O(B^2 p_i T_i^2)\). Stop this auxiliary analysis after the first time \(\sum p_i T_i>4B\), including overshoot at most \(T_*\). The total conditional variance is \(O(B^3 T_*)\).
+
+By Freedman's inequality the chance of this last crossing before the other stops is at most \(\exp(-\Omega(1/(B T_*)))\). On the process with both auxiliary stops the centered increments of \(M_L\) have total conditional variance \(O(BT_*)\). The probability of exceeding \(A_L+e_0\) is at most \(\exp(-\Omega(e_0^2/(B T_*)))\). These tails beat every inverse power. This proves the needed high-probability bound, without assuming that any pending weight is monotone. In both applications one may sum the centered increments as a martingale because the predictable drift is nonpositive.
+
+A union bound over polynomially many monitors now gives stopping probability \(O(n^{-6})\). Each \(W_v\) follows a martingale until its trial or cancellation. On cancellation before its trial the frozen value is at most \(n^{1-2\eta}\). Consequently \[
+             \mathbb E Y_v\ge x_v(1-n^{1-2\eta}\Pr(\text{stop})).
+\] Multiply by orbit sizes and sum. In the all-direction case this proves the theorem.
+
+In the relaxed case each possible quadruple on an untested nonexceptional line involves four distinct orbits. By (5) its probability is \(O(n^{-4})\). There are \(O(nh)\) lines per direction of height \(h\), \(O(h)\) directions of that height and \(O((n/h)^4)\) quadruples on each line. Thus the expected number of quadruples beyond height \(J\) is \(O(\sum_{h>J} n/h^2)=o(n)\). Delete one whole orbit per surviving quadruple, at cost at most eight times that number. This preserves invariance and proves the assertion by expectation.
+
+\Needspace{6\baselineskip}\subsection{9. Inputs for the three bounds}\label{inputs-for-the-three-bounds}
+
+\textbf{Reflection.} In {[}2,3{]} the unmodified tile heights and the piecewise affine clock are invariant under transposition. The changed tiles are postponed in transposed pairs with equal new heights. Within clock ties or one postponed group take the orbits consecutively. At the first member of an orbit all preceding orbits have already appeared, so (1) follows from the earlier-pair bound there. The site bound, total mass and fixed line slack are unchanged. The coefficient is \[
+                    \frac{1374400022148920151847}
+                         {1197091999296000000000}.
+\] Only the geometric and arithmetic inputs are used. The probability argument is given above.
+
+\textbf{Full symmetry.} Fix \(0<c<\pi/\sqrt{12}\) and use constant weight \(2c/n\) on the prescribed color. Line masses are at most \(2c\). Visit orbits in increasing maximum distance from the center. For any pivot \(p\) the earlier sites belong to a centered square of side at most one in the unit board, with \(p\) on the boundary. The squared chord integral in the four charts of {[}2,3{]} is at most two for this square at unit density. Indeed a direction other than a tangent has at most one ray entering the square. In polar coordinates about \(p\) the squared Euclidean chord integral over unoriented angles is twice its area. In the chart \((1,t)\) the factor \(1+t^2\) in squared length cancels the factor \(1/(1+t^2)\) from the angular differential, and likewise in the other three charts. By the primitive direction sum of {[}2,3{]} the second test is bounded by \[
+             \frac{3(2c)^2}{2\pi^2}\,2\log n+O(1).
+\] The error is uniform since the chords have bounded variation on each chart, by integrating the indicator on each radial slice, and a degenerate earlier square has no earlier sites. This coefficient is strictly below one. The total mass is \(cn+O(1)\) and we can take \(c\) arbitrarily close to \(\pi/\sqrt{12}\).
+
+\textbf{Relaxation.} Use the site weights of {[}4,6{]}, averaged over the color-preserving symmetries and scaled down by any fixed factor \(1-\epsilon\) with \(0<\epsilon<1\). They have mass \((1-\epsilon)\alpha n+O(1)\), site weight \(O(1/n)\) and fixed slack below two on every line. Close the prescribed family under the group and include all principal lines. The local count \(K=n^{o(1)}\) grows by at most a constant factor plus four. For every order, the pair cost is \(O(1+\log(K+1))=o(\log n)\), summing \(O(1/h^2)\) per line up to height \(\sqrt{K+1}\) and using \(O(1/(K+1))\) on each remaining line. Apply the relaxed statement and then let \(\epsilon\) decrease.
+
+\Needspace{14\baselineskip}\section{Counting large symmetric placements}\label{counting-large-symmetric-placements}
+
+Use the theorem proved above with the same references and assumptions. Each color is treated separately. We count labeled subsets. Identifying square symmetries only changes a count by a factor at most eight.
+
+Let \(g\) be the order of the chosen symmetry group. It is two for a single reflection and either four or eight for the full color-preserving group, according as the side is even or odd. It is one if no symmetry is imposed. Put \(c_0=\pi/\sqrt{12}\) and let \(c_1=1.1481156193151\ldots\) be the exact ratio in Section 9 of the proof.
+
+\begin{itemize}
+\tightlist
+\item
+  With the full color-preserving group, there are at least \(n^{(c_0/(2g)-o(1))n}\) legal sets of size at least \((c_0-o(1))n\). More generally the same formula works with any subgroup and its corresponding \(g\).
+\item
+  For reflection in the main diagonal, there are at least \(n^{(1/70-o(1))n}\) legal sets of size at least \((c_1-o(1))n\). Without imposing symmetry the exponent increases to \((1/35-o(1))n\). This uses the angular input of {[}2,3{]}. In particular it gives at least \(n^{0.014n}\) reflected sets of size at least \(1.148115n\) for every sufficiently large side.
+\item
+  Suppose only a prescribed family of lines with at most \(n^{o(1)}\) members through each site, together with the four principal directions, must avoid triples. For any group as above there are at least \(n^{(\alpha/g-o(1))n}\) invariant sets of size \((\alpha+o(1))n\), with no four collinear anywhere. The leading exponent is best possible. This uses the fractional input of {[}4,6{]}.
+\end{itemize}
+
+For any fixed positive tolerance the bounds hold with all the indicated losses below that tolerance for all sufficiently large \(n\). There is no explicit threshold.
+
+\Needspace{6\baselineskip}\subsection{Retaining the local cost in the exponent}\label{retaining-the-local-cost-in-the-exponent}
+
+Apply the orbit theorem at fixed slack. For each orbit \(v\) let \(r_v\log n\) upper-bound its earlier-pair sum after the preliminary tests, with \(0\le r_v\le 1-\sigma/2\). Fix \(0<u<\sigma/4\). Reduce \(\eta\) to at most \(u/1000\) in the proof if necessary. Replace the test on \(I_v\) by the threshold \[
+                     (r_v+u)\log n.
+\] This strengthens the old test. Only its tail calculation needs a change. The discarded costs in Section 7 are at most \(\eta\log n+o(\log n)\) outside events of arbitrarily small inverse polynomial probability. On failure each step of the separated sum would give at least \((r_v+u/2)\log n\) after exclusions. The expected product sum is bounded by \((1+o(1))(r_v\log n)^k\). The ratio of bases is uniformly bounded away from one. The same choice of a sufficiently large constant in \(k=\lceil K_1\log n\rceil\) suffices. In particular every conditional selection probability satisfies \[
+                      p_v\le n^{-1+r_v+u+o(1)}.                  \tag{9}
+\]
+
+For any given deterministic weights \(0\le z_v\le1\) the pre-deletion sum of \(z_vY_v\) differs from \(\sum z_v x_v\) by \(o(n)\) in probability. Its mean has this estimate by the single multiplier calculation. For the second moment use (5) on pairs with all joining heights above \(J\) that are nonradial, giving at most \((1+o(1))x_v x_w\) for the selection probability. Radial pairs cannot both be selected. For the other pairs the total product mass is \(O(nJ)=o(n^2)\), since each \(v\) sees \(O(h)\) lines of height \(h\) with mass \(O(1/h)\) each. Apply the fixed-pair bound there and note that the diagonal terms total \(O(n)\). This proves variance \(o(n^2)\).
+
+Use weights one and \(1-r_v\) simultaneously. With probability tending to one the physical size is \(g\sum_v x_v+o(n)\) and \(\sum_v(1-r_v)Y_v=\sum_v(1-r_v)x_v+o(n)\). Both sums on the right are over the remaining orbits. Tested principal lines give at most \(2n\) sites. By (9), the probability of any particular such outcome is at most \[
+         n^{-\sum_v(1-r_v)x_v+2un+o(n)}
+\] by multiplying the successive conditional probabilities, bounding failures by one. In the relaxed version the number of orbits deleted to remove quadruples is \(o(n)\) in probability. We may restrict to a deterministic \(o(n)\) cutoff holding with high probability by Markov's inequality, so each final set has at most \(n^{o(n)}\) possible preimages. The initial geometric deletions also cost \(o(n)\) weight. Letting \(u\) decrease proves a lower bound with exponent \(\sum_v(1-r_v)x_v-o(n)\) in base \(n\).
+
+\Needspace{6\baselineskip}\subsection{Three applications}\label{three-applications}
+
+\textbf{Square shells.} Use the constant \(c<c_0\) of Section 9. At a pivot at maximum distance \(R/2\) from the center in unit coordinates the earlier square has area \(R^2\). Thus take \(r_v=(c/c_0)^2R^2+o(1)\) uniformly, allowing the bounded transfer error. The mean of \(R^2\) is \(1/2\) because \(R^2\) is uniformly distributed under area measure, also in the limit on either color. The exponent per \(n\) is at least \[
+                   \frac{c}{g}\left(1-\frac{c^2}{2c_0^2}\right)-o(1).
+\] Take \(c\) up to \(c_0\).
+
+\textbf{The transposed tiles.} For the mass before postponement, excluding the tiles to be moved, take the increasing sublevel sets of the original affine clock. Write \(w=\gamma\rho\) on these sites in unit coordinates and zero elsewhere. Its supremum is at most \(14.35\) by {[}2{]}. The amount \(t=\tfrac12\int w\) increases continuously from zero to more than \(1/17.5\). Indeed no clock triangle is flat, the original mass coefficient exceeds one and the removed tiles lie in a square of side \(5/160\). Each sublevel region is a union of a bounded number of polygons. The discrete total weight is \(tn+O(1)\) uniformly, since the total boundary length is bounded.
+
+For a fixed pivot the integral of the squared chord of this prefix over the unoriented angles is at most \(4\|w\|_\infty\int w\). In fact on one ray the square of the integral is at most \(2\|w\|_\infty\) times the first radial moment, by expanding the square over the two ordered halves. Add the opposite ray with a factor two by Cauchy and integrate in polar coordinates. This is the same integral as the four charts of {[}3{]}. The angular transfer is uniform over these polygons by the bounded number of sides. Even lines contained in the clock level can be included by taking the closed sublevel. Therefore for each original pivot before the postponed groups \[
+        r_v\le\frac{3}{2\pi^2} \,8(14.35)t + o(1)
+                  \le 17.5t+o(1),
+\] where we can always use the minimum with the original bound \(1-\sigma/2\). Thus the saving in the exponent per \(n\) is at least \[
+           \frac1g\int_0^{1/17.5}(1-17.5t)\,dt-o(1)
+                      =\frac1{35g}-o(1).
+\] For instance, partition the prefix into fixed small mass intervals, apply the bound at each interval's right endpoint and then take the mesh to zero. This uses only the first portion of the sweep for the counting gain. The full size estimate still uses the complete angular cover.
+
+\textbf{Relaxed placements.} In this case \(r_v=o(1)\) uniformly. The result follows on sending the fixed fractional slack to zero. Conversely any orbit of size below \(g\) lies on one of the reflection axes or at the center. Those axes are principal lines so there are at most a bounded number of such sites, contributing only a polynomial factor. For the full-size orbits there are at most \(n^2\) choices per orbit before imposing constraints and ordering. Choosing \((\alpha/g+o(1))n\) of them gives at most \(n^{(\alpha/g+o(1))n}\) by the binomial bound \(\binom{N}{k}\le(eN/k)^k\). This proves sharpness of the leading exponent in the relaxed problem.
+
+\Needspace{14\baselineskip}\section{Many placements on a rectangle}\label{many-placements-on-a-rectangle}
+
+Let \(M\le N\), and choose either checkerboard color. Every set in this note has \textbf{no three collinear in any direction}. Count labeled sets, using coordinates from zero. Let \(m\) be the largest odd integer at most \(M\). A reflected set here is invariant under \(x\mapsto m-1-x\), uses only columns \(0,\ldots,m-1\), and has no site on the reflection axis. Thus even widths leave one column empty. This convention is needed because reflection about the middle of an even width exchanges the colors.
+
+\textbf{Area and side bounds.} Fix any \(\epsilon>0\). For all sufficiently large \(M\), uniformly for \(N\ge M\), there are at least \(M^{0.1M}\) reflected sets with size at least \[
+             \min\{1.051\sqrt{MN},(2-\epsilon)M\}.
+\] For \(N\le3.44M\) we can increase the count to \(M^{0.1\sqrt{MN}}\) and use the area term alone. The following further guarantees each hold for at least \(M^{0.1M}\) reflected sets, separately.
+
+\begin{longtable}[]{@{}lr@{}}
+\toprule\noalign{}
+Minimum ratio \(N/M\) & Size at least \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(2\) & \(1.5151M\) \\
+\(2.16\) & \(1.5769M\) \\
+\(2.20\) & \(1.5913M\) \\
+\(3.44\) & \((2-\epsilon)M\) \\
+\end{longtable}
+
+Without requiring reflection, every count here holds with \(0.2\) in place of \(0.1\). The constructions for different guarantees may differ. The exact unrestricted maximum \(2M\) for sufficiently large \(M\) at \(N\ge3.44M\) in the area paper uses a separate quota theorem. These counting statements give no multiplicity assertion for that exact maximum.
+
+\textbf{Exactly the proposed size.} At \(N\ge2.16M\) take \(k=\lfloor\alpha M\rfloor-1\), with \(\alpha=1.57682339687\ldots\) as in the orbit theorem. There are at least \(M^{0.1026M}\) different legal sets of size exactly \(k\) made of mirror pairs and at most one unmatched point. Without that requirement the count is at least \(M^{0.2052M}\). All conclusions here use the strip certificates, independently of the angular certificate for the larger square coefficient.
+
+\Needspace{6\baselineskip}\subsection{Why the same construction applies}\label{why-the-same-construction-applies}
+
+Use the area paper with width \(m\) and length \(l\) comparable to \(m\). Embed the rectangle with centered short coordinate in a square of odd side \(n=l\) or \(l+1\), translating the color if necessary. Then \(n=O(m)\), and reflection in the vertical axis of that square acts as the required reflection. Applied with this group, the orbit theorem uses \(g=2\). Take \(g=1\) to count unrestricted sets. The process discards \(o(m)\) weight, including the reflection axis.
+
+The horizontal-strip order is increasing in \(y\), so whole orbits may be consecutive. The weights of the window construction already respect reflection. In the area construction the continuum correction exchanges the two diagonal offsets under \(X\mapsto1-X\). On the finite board we can average the weights over reflection. This preserves total mass and fixed line slack, and the same uncorrected row bounds apply at every site. The bound for earlier pairs uses only these upper bounds. Ties on the current row contribute \(O(1)\) to the cost, as in the area proof.
+
+Write \(s=l/m\) and use relative height \(t=y/l\). The weight per site before diagonal correction is \(2q(t)/l\). By Sections 1 and 2 of the area paper the earlier-pair cost at this height is bounded by \[
+ \frac{12}{\pi^2s}J_q(t)\log n+O(1),\qquad
+ J_q(t)=\int_0^t q(a)\frac{\int_a^t q(b)\,db}{t-a}\,da .
+\] For an initial strip \(0\le t\le u\) of constant height \(Q\), this has leading coefficient \(rt\) with \(r=12Q^2/(\pi^2s)\). When \(ru<1\), the counting argument saves at least \[
+                 \frac{m}{g}\,Q(u-ru^2/2)-o(m)
+\] in the exponent in base \(M\), before correction and scaling. Indeed the strip at \(t\) has physical mass \(mQ\,dt\), each orbit contributes \(1/g\) of that and \(\log n/\log M\to1\). The saving outside this initial strip can be ignored. A fixed sufficiently small uniform reduction for strict slack only decreases the displayed saving by its scaling factor. The unscaled risk estimate remains valid.
+
+\Needspace{6\baselineskip}\subsection{The window certificates}\label{the-window-certificates}
+
+Use \(l=\lceil s_0 m\rceil\) at the desired threshold \(s_0\). This always fits and \(s\to s_0\). Take the corresponding row of windows.txt. At \(3.44\) first rescale the heights by \(2/\int q\), and in every case reserve an arbitrarily small fixed slack. The computations in \url{check.py} give the following strict lower bounds for the coefficient before the final reserve, using the original heights for the risk.
+
+\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+\(s_0\) & Initial fraction \(u\) & Saving per \(m/g\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(2\) & \(6/64\) & \(0.20402\) \\
+\(2.16\) & \(10/108\) & \(0.20546\) \\
+\(2.20\) & \(5/64\) & \(0.20008\) \\
+\(3.44\) & \(5/86\) & \(0.20534\) \\
+\end{longtable}
+
+Each entry exceeds \(0.2\). The total masses in the first three rows strictly exceed the respective requested coefficients times \(m\), so the reserve and the difference \(M-m\le1\) are harmless. At \(3.44\) we may take the reserve small enough for any fixed \(\epsilon\).
+
+For the exact-size assertion choose the reserve at \(2.16\) small enough to retain a saving strictly above \(0.20546\) per \(m/g\) and a mass strictly above \(1.5769m\). The concentration step restricts the outputs to sizes below \(1.57691M\) for large \(M\). Delete complete orbits down to \(k\), breaking a single pair by deleting one point if needed. Since \(\alpha>1.57682\), at most \(0.00009M/g+O(1)\) whole orbits were deleted. A fixed result has at most \[
+                  M^{(0.00009/g+o(1))M}
+\] possible preimages, by the binomial bound for choosing that many or fewer orbits from \(O(M^2)\) candidates in the cropped board. An unmatched point determines its missing partner. Subtracting these exponents gives both exact-size claims.
+
+\Needspace{6\baselineskip}\subsection{The area correction}\label{the-area-correction}
+
+Use \(l=\min(N,\lfloor3.44m\rfloor)\) in the range \(N\le3.44M\), so \(l=N+O(1)\). Take the first profile in area.txt, with \(q=\sqrt{s}f\), \(f=1.99999\) on \([0,u)\) and \(u=13/64\). Its initial risk is bounded by \(rt\) with \(r=48/\pi^2\). Thus in units of \(\sqrt{ml}/g\) the uncorrected saving is at least \[
+               1.99999\,D,\qquad D=u-ru^2/2<0.103 .
+\]
+
+Use the notation of Section 4 in the area paper. The integral of the diagonal excess is \(I<0.004\), its support has chord lengths at least \(4/5\) and \(B=65\). In \((X,Y)=(x/m,y/m)\) coordinates the subtraction of the two direct terms integrated over \(X\) at any fixed \(Y\) is at most \(2(5/4)I<0.01\). Their weighted loss is at most \(0.01sD\) since \(Y=st\). For the product term charge its entire integral \(BI^2\). The correction is piecewise Lipschitz with bounded pieces on a fixed number of polygons uniformly in \(s\), so the same estimates hold up to \(o(1)\) for the lattice sums in these units. Averaging over the reflection keeps the mass of each row. Therefore the retained saving per \(\sqrt{ml}/g\) is at least \[
+        1.99999 D-0.01(3.44)D-65(0.004)^2-o(1)>0.2009 .
+\] The area certificate gives a uniform strict margin above \(1.051\) for the mass factor. Hence the final small reserve is possible. For \(N>3.44M\) use the last window construction, which suffices for the stated minimum. This finishes the proof.
+
+\Needspace{6\baselineskip}\subsection{Reproduction}\label{reproduction}
+
+Run the two rational verifiers in the area folder, then run the following from the project root.
+
+\begin{verbatim}
+python3 -B symmetry/check.py
+\end{verbatim}
+
+The additional switch \texttt{-\/-tiles\ path/to/m160.dat} checks the optional reflection input for the separate square result in \url{count.md}. It is unnecessary for these rectangular bounds. No effective starting width follows from this argument.
+
+\Needspace{14\baselineskip}\subsection{References and checks}\label{references-and-checks}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Thomas Prellberg, \href{https://arxiv.org/abs/2612.12629}{ordered-sweep preprint}.
+\item
+  Alswek123, \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/cd104994c78e1ee00438546f65556e89fe9f1cdb/followup/mono/angle160}{angular enclosure}.
+\item
+  Postponing small squares, in particular the angular transfer and the verification notes in the accompanying folder.
+\item
+  Alswek123, \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/cd104994c78e1ee00438546f65556e89fe9f1cdb/followup/checkerboard/wide/finite-rate.md}{checkerboard weights}.
+\item
+  Exclusions at side 28.
+\item
+  Repeated trials, in particular its divisor estimates and discussion of the fractional input.
+\end{enumerate}
+
+\end{document}

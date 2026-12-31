@@ -1,0 +1,476 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=16pt]{geometry}
+\usepackage{fontspec,tikz,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\IfFileExists{fonts/Serif700.ttf}{
+\setmainfont{Serif400.ttf}[Path=fonts/,BoldFont=Serif700.ttf,ItalicFont=Italic400.ttf]
+\setsansfont{PS400.ttf}[Path=fonts/,BoldFont=PS700.ttf]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}}
+\definecolor{ink}{HTML}{302F2B}
+\definecolor{sage}{HTML}{405F51}
+\definecolor{fog}{HTML}{EBEFE8}
+\definecolor{umber}{HTML}{974D37}
+\definecolor{paper}{HTML}{FCFAF5}
+\pagecolor{paper}
+\hypersetup{colorlinks=true,urlcolor=sage,pdftitle={One color on a rectangular board}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sage}Discrete geometry\enspace / \enspace Checkerboard no-three-in-line}
+\fancyhead[R]{\small\sffamily\color{umber}RESEARCH DRAFT}
+\fancyfoot[L]{\small\sffamily\color{sage}Rectangular boards\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sage}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{ink}\fontsize{21}{26}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sage}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{umber}#1.}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\e}{\varepsilon}
+\newcommand{\DM}{D_e(M,N)}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\begin{document}\color{ink}
+\hd{One color on a rectangular board}
+On the integer rectangle $0\le x<M$, $0\le y<N$ with $M\le N$, fix a color $e\in\{0,1\}$ and keep sites with $x+y\equiv e\pmod 2$. Let $\DM$ be the maximum size of a set of these sites
+with no three collinear. Each column holds at most two points, so $2M$
+is an absolute ceiling. When do we attain it?
+
+\boxit{\textbf{Rectangular lower bound.} For all sufficiently large $M$
+and every $N\ge M$, our ordered-sweep argument gives
+\[
+  \DM\ \ge\ \min\{2M,\lceil1.033\sqrt{MN}\rceil\}.
+\]
+It also gives the stronger conclusions
+\[
+\begin{array}{ll}
+ N\ge 2.2M &\Longrightarrow\quad \DM\ge\lceil1.5785M\rceil,\\[2pt]
+ N\ge 3.47M &\Longrightarrow\quad \DM=2M.
+\end{array}
+\]}
+
+The middle statement passes the proposed square target
+$\lfloor\alpha M\rfloor-1$, with $\alpha=1.5768233968\ldots$.
+It requires extra rows. The square question remains open.
+
+\sub{Which results depend on which inputs?}
+The estimate with $1.033$ uses a lower bound of $1.1481M$ on the
+square from the \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/cd104994c78e1ee00438546f65556e89fe9f1cdb/followup/mono/angle160}{angular construction of Alswek123} and the
+\href{https://arxiv.org/abs/2612.12629}{ordered sweep of Prellberg}.
+The companion note \emph{An ordered sweep on one checkerboard color}
+documents this input. With only our companion draft on prescribed line
+counts, one gets $1.011$ instead of $1.033$.
+
+The $2.2$ and $3.47$ thresholds are independent of the angular
+construction. We use the prescribed-line theorem at the endpoint $2M$.
+Below it, the ordinary sweep theorem suffices. These arguments give
+no effective starting value for $M$. The claims are for independent review.
+
+\sub{A finite alternative}
+Page 2 gives explicit coordinates reaching $2M$ on sufficiently long
+rectangles for every $M$. Page 3 shows why this is impossible close to
+a square. Page 4 gives a finite upper bound at every aspect ratio. Page 5 rules out every exact formula obtained by rounding a concave function down, even with a column cap.
+
+{\small\color{sage}Developed with OpenAI Codex. The verifier and coordinates are in the accompanying rectangle directory. No priority claim.}
+\newpage
+\hd{Two lifts of a modular parabola}
+Let $p$ be any odd prime at least $M$. In the list $0,1,\ldots,p-1$ let
+$h$ be the length of a longest run of nonsquares modulo $p$ and let $a$
+be its first entry. Zero counts as a square.
+
+\boxit{\textbf{Finite construction.} On either prescribed color,
+\[
+                 N\ge4p-h\qquad\Longrightarrow\qquad \DM=2M.
+\]
+For each $x=0,\ldots,M-1$, take $(x,y_x)$ and $(x,y_x+2p)$, where
+$0\le y_x<2p$ is the unique solution of
+\[
+      y_x\equiv x^2-h-a\pmod p,\qquad y_x\equiv e-x\pmod 2 .
+\]}
+
+\sub{Why both copies fit}
+The two candidates modulo $2p$ have opposite parity, giving existence
+and uniqueness. No $y_x$ can belong to $[2p-h,2p)$, because adding
+$h+a$ there gives a nonsquare modulo $p$. Thus the upper copy has
+$y$ coordinate at most $4p-h-1$.
+
+\sub{Why triples are impossible}
+A line through the two points in one column is vertical, and contains
+no third selected site. For three distinct columns, reduce the area
+determinant modulo $p$. The common additive shift of the square terms
+cancels. Up to sign the result is
+\[
+                (x_1-x_2)(x_2-x_3)(x_3-x_1).
+\]
+The three factors are nonzero modulo $p$ since $M\le p$. Hence the
+integer determinant cannot vanish. This is the classical modular
+parabola argument with two representatives per column.
+
+\lead{Example} At $M=28$, take $p=29$. A longest gap has length three,
+so the construction supplies 56 points on $28\times113$.
+Run \texttt{python3 construction.py 28} in the rectangle directory to
+print the coordinates. Use \texttt{--color 1} for the other color.
+
+\sub{A lower bound at every length}
+Instead choose a uniform additive shift modulo $p$. In each column
+let $A_x$ be the number of sites of the required parity. Use at most two
+representatives of the chosen residue there. Its expected contribution is
+$\min(2,A_x/p)$ since the parity-compatible list advances by two.
+The same determinant proof gives
+$\DM\ge\lceil\sum_x\min(2,A_x/p)\rceil$.
+\newpage
+\hd{A necessary width for full columns}
+Suppose every column holds two points. Put $B=((M-1)/2,(N-1)/2)$
+and let $R$ be the sum of squared distances to $B$.
+
+\boxit{\textbf{Necessary condition.} A legal placement of $2M$ points
+on either color requires
+\[
+     3\big(MN-(M\bmod 2)\big)(N-M)\ \ge\ 2M(M^2-1).
+\]
+Consequently any sequence attaining $2M$ as $M\to\infty$ must satisfy
+\[
+       \liminf N/M\ge(3+\sqrt{33})/6=1.45742\ldots .
+\]}
+
+\sub{A lower estimate from the diagonals}
+Write $X,Y$ for coordinates relative to $B$. Each of the diagonal
+coordinates $U=(X+Y)/2$ and $V=(X-Y)/2$ ranges over a translate of
+the integers. No value occurs more than twice. Among $2M$ such values,
+the smallest possible sum of squares around their own mean is
+$M(M^2-1)/6$. Indeed, dividing the sorted list into odd and even
+positions gives two lists of $M$ distinct values. In each list the
+pairwise distances are minimized by consecutive values. Centering each
+separately can only reduce the sum of squares. Hence
+\[
+            R=2\sum(U^2+V^2)\ \ge\ 2M(M^2-1)/3.
+\]
+
+\sub{An upper estimate from the axes}
+Define $F(k)=k(k^2-1)/3$, the sum of squared doubled coordinates of
+$k$ consecutive levels about their midpoint. The column contribution
+to $R$ is $F(M)/2$. For the rows, take two points on each of the $M$
+outermost levels to maximize the contribution. The omitted $N-M$ levels
+are consecutive and their midpoint is displaced by $0$ or $1/2$
+according to the parity of $M$. Thus
+\[
+  2R\le F(M)+F(N)-F(N-M)-(M\bmod 2)(N-M).
+\]
+Comparison gives the displayed condition. Divide by $M^3$ and solve
+the resulting quadratic for the asymptotic statement.
+
+\lead{Example} With $M=28$ this rules out 56 points through $N=40$.
+The necessary condition on its own gives no construction at $N=41$.
+\newpage
+\hd{An upper bound for any rectangle}
+The same moments give a finite test at any proposed size $k$ from
+1 through $2M$. Write $f(k)$ for the sum of squared deviations from
+the mean of the list $\lfloor j/2\rfloor$, $0\le j<k$. Define
+\[
+ A_L(k)=\sum_{j=0}^{k-1}\big(L-1-2\lfloor j/4\rfloor\big)^2 .
+\]
+\boxit{\textbf{Finite test.} A necessary condition for $k$ points is
+\[
+                 16 f(k)\ \le\ A_M(k)+A_N(k).
+\]}
+In each diagonal coordinate, choose the $k$ nearest slots to the actual
+mean on its translated integer lattice, allowing two slots per level.
+They form a translate or reflection of the displayed list, choosing tied slots
+to fill one level before the next. Replacing the list by these slots cannot
+increase the sum of squares around that mean. Centering at their own
+mean only reduces it further. Hence $R\ge4f(k)$. On an axis of length
+$L$, the squared doubled coordinates in decreasing order have four
+slots per distance, except for two at zero if $L$ is odd. This gives
+$4R\le A_M(k)+A_N(k)$.
+
+\sub{The limiting curve}
+Suppose $N/M\to r$ and $k/M\to c>0$. Divide by $M^3$. The left side
+tends to $c^3/3$. For $L/M\to s$, the corresponding right term tends
+to $\int_0^c(s-u/2)^2\,du$. Rearranging gives
+\[
+               c^2+3(1+r)c\le6(1+r^2).
+\]
+\begin{center}
+\begin{tikzpicture}[x=4.95cm,y=3.10cm,font=\small\sffamily]
+\foreach \y in {1,1.5,2}{
+\draw[sage!25,thin] (1,\y)--(3.63,\y);
+\node[left,ink] at (1,\y) {\y};}
+\foreach \x in {1,1.5,2,2.5,3,3.5}{
+\node[below,ink] at (\x,.99) {\x};}
+\draw[umber,very thick,domain=1:1.4574271,samples=42] plot (\x,{(sqrt(9*(1+\x)^2+24*(1+\x*\x))-3*(1+\x))/2});
+\draw[umber,very thick] (1.4574271,2)--(3.63,2);
+\draw[sage,very thick,domain=1:3.47,samples=80] plot (\x,{1.033*sqrt(\x)});
+\foreach \x/\y in {1/1.1481,1.5/1.285321875,1.75/1.397734375,2/1.500975,2.2/1.578575,2.5/1.6877375,3/1.855465625,3.47/2}{
+\fill[sage] (\x,\y) circle (2.1pt);}
+\node[above,umber] at (2.3,2) {Upper bound};
+\node[below,sage] at (2.55,1.59) {Lower bound};
+\node[right,ink] at (3.61,.99) {$r$};
+\end{tikzpicture}
+\end{center}
+{\small\color{sage}Vertical scale in points per column. Dots mark individual lower bounds including the square input. The upper curve includes the cap at two. At $r=1$ the known square bound $\alpha$ is sharper than this moment test.}
+\newpage
+\hd{A one-point dip on three rectangles}
+Three successive rectangles with $N-M=4$ rule out every formula of the form
+\[
+                  \min\{2M,\lfloor a\sqrt{MN}+b\rfloor\}.
+\]
+For $a\ge0$ the expression inside the floor is concave. For $a<0$ it
+decreases with area, which already fails from the middle board to the last.
+
+\newcommand{\board}[5]{\begin{minipage}[b]{.31\linewidth}\centering
+\begin{tikzpicture}[x=4.18mm,y=4.18mm]
+\foreach \x in {0,...,#1} {
+ \foreach \y in {0,...,#2}{
+ \pgfmathtruncatemacro{\evenflag}{mod(\x+\y,2)}
+ \ifnum\evenflag=0
+ \fill[sage!14!paper] (\x-.5,\y-.5) rectangle (\x+.5,\y+.5);
+ \fi}}
+\draw[sage!65,thin] (-.5,-.5) rectangle (#1+.5,#2+.5);
+\foreach \x/\y in {#5} {\fill[#4] (\x,\y) circle (3.15pt);}
+\end{tikzpicture}\par\smallskip
+{\small\sffamily\bfseries #3}
+\end{minipage}}
+\begin{center}
+\board{5}{9}{$6\times10$\quad 12 points}{sage}{0/2,0/6,1/5,1/9,2/0,2/2,3/7,3/9,4/0,4/4,5/3,5/7}\hfill
+\board{6}{10}{$7\times11$\quad 13 points}{umber}{0/0,0/2,1/1,1/9,2/8,2/10,3/9,4/0,4/2,5/1,5/3,6/8,6/10}\hfill
+\board{7}{11}{$8\times12$\quad 16 points}{sage}{0/4,0/10,1/1,1/9,2/0,2/4,3/9,3/11,4/0,4/2,5/7,5/11,6/2,6/10,7/1,7/7}
+\end{center}
+
+\boxit{\textbf{Obstruction.} On either color these are the exact maxima.
+No concave function $F$ of the two dimensions can give all maxima as
+$\min\{2M,\lfloor F(M,N)\rfloor\}$. Indeed the outer examples force
+$F(6,10)\ge12$ and $F(8,12)\ge16$. At their midpoint concavity forces
+$F(7,11)\ge14$, one too many.}
+
+\sub{Checking the middle board}
+The two outer boards fill each column twice. Reflection exchanges
+their colors. On the middle board the file \texttt{full/7x11.json} supplies
+a 13-set for each color. To check for 14, try every pair in the available
+column with fewest choices. After placing both sites, delete from later
+columns every site on a line they individually determine with a previous
+site. Their mutual line is vertical. Prune a branch when a column has
+fewer than two candidates. This exhausts the possibilities in 423 and
+329 recursive calls on the two colors. The simple search in
+\texttt{small.py} checks collinearity by integer determinants.
+
+\sub{When can every column be filled?}
+For $M=1,\ldots,14$, the first $N\ge M$ allowing $2M$ on some color is
+\[
+ 3,\ 4,\ 5,\ 6,\ 8,\ 10,\ 12,\ 12,\ 15,\ 17,\ 18,\ 20,\ 21,\ 24.
+\]
+The full search and its moment pruning are in \texttt{full/}.
+In particular $14\times23$ has maximum 27, whereas
+$\lfloor\alpha\sqrt{322}\rfloor=28$. At $8\times12$ this expression
+gives 15, one too few.
+\newpage
+\hd{A sweep from one end of the board}
+Let $N/M\to r\ge1$ with $r$ finite. Choose a strictly positive
+nonincreasing step function $q$ with finitely many steps on $[0,1]$.
+Write $c=\int_0^1q$ and
+\[
+ J(t)=\int_0^t q(a)\,\frac{\int_a^t q(b)\,db}{t-a}\,da,\qquad J(0)=0.
+\]
+
+\boxit{\textbf{Sweep criterion.} Assume $0<c\le2$ and
+\[
+ \frac{q(0)}r<2,\qquad 2\int_0^{1/r} q<2,\qquad
+                  \frac{12}{\pi^2r}\max_{0\le t\le1}J(t)<1.       \tag{1}
+\]
+Then $\DM\ge\lceil cM\rceil$ for all sufficiently large $M$ along the
+sequence. For $c=2$ every column can be filled twice.}
+
+\sub{Site weights and ordering}
+Embed the rectangle in an $N\times N$ square. On the chosen color give each
+site mass $2q(y/N)/N$ and rescale each column to mass $c$. The rescaling
+factor is $1+O_q(1/N)$ by summing along a parity class. A horizontal
+line has mass at most $q(0)/r+o(1)$. Any other nonvertical line visits
+at most $M$ distinct rows, giving the second bound of (1) up to $o(1)$.
+
+For $c<2$ process sites by increasing $y$, breaking ties arbitrarily.
+The strict inequalities let us increase the weights slightly and use
+Theorem 2 of \href{https://arxiv.org/abs/2612.12629}{Prellberg}, which
+gives the increased mass minus $o(N)$ sites. For $c=2$ designate every
+column for quota two. In the last $\lceil\delta N\rceil$ rows take
+one batch per column after all other sites. Each has mass bounded below
+for fixed $\delta>0$. Use the theorem in Sections 1--13 of the companion
+\emph{Prescribed line counts in an ordered sweep}.
+
+\sub{What remains to verify}
+Both inputs require a fixed margin below $\log N$ for the sum of products
+of masses of earlier pairs collinear with any pivot. In the quota version
+we need only pairs in distinct earlier groups. The next page bounds even
+the larger sum over all earlier pairs.
+\newpage
+\hd{Counting earlier pairs}
+Take a pivot on row $h$, $T=h/N$, and put $q_i=q(i/N)$. Horizontal
+pairs contribute $O_q(1)$. For two earlier rows $a<b<h$, put $d=h-a$.
+The number of possible pairs is at most
+\[
+                   1+\frac{M\gcd(d,b-a)}{2d}.
+\]
+Indeed their horizontal displacements from the pivot are an integer
+multiple of $(d,h-b)/\gcd(d,h-b)$. At least one reduced entry is odd,
+so the common color fixes the parity of that multiplier. The first
+displacement ranges over an interval of length at most $M$.
+
+\sub{The logarithmic coefficient}
+The additive ones cost $O_q(1)$. For the other terms define
+\[
+ S=\sum_{a<b<h}q_aq_b\frac{\gcd(h-a,b-a)}{h-a},\qquad
+ H_T(u)=q(T-u)\frac1u\int_{T-u}^T q(b)\,db.
+\]
+Use $\gcd(d,b-a)=\sum_{k\mid d,\ k\mid(b-a)}\varphi(k)$ with Euler's
+totient. For $k\mid d$, summing $q_b$ over the appropriate progression
+gives $(N/k)\int_{a/N}^T q+O_q(1)$. The errors sum to $O_q(N)$ since
+$\sum_{k\mid d}\varphi(k)=d$. Hence
+\[
+ S=\sum_{k\le h}\frac{\varphi(k)}k
+     \sum_{j\le h/k} H_T(jk/N)+O_q(N)
+ \ \le\ \frac{6}{\pi^2}NJ(T)\log N+O_q(N).
+\]
+Here $H_T$ is bounded and nondecreasing, so the inner sum equals
+$NJ(T)/k+O_q(1)$. The estimate
+$\sum_{k\le N}\varphi(k)/k^2=(6/\pi^2)\log N+O(1)$ follows by summing
+$\varphi(k)/k=\sum_{l\mid k}\mu(l)/l$ and using $\sum\mu(l)/l^2=6/\pi^2$.
+Multiply $S$ by $(1+O_q(1/N))\,2M/N^2$ to obtain (1).
+
+\sub{The final batches}
+An extra pair has one vertical distance $1\le v\le K=\lceil\delta N\rceil$
+and another $1\le u\le N$, with either sign. Count using the farther
+endpoint. Up to constant factors the extra gcd sum is at most
+\[
+ \sum_{u\le N,v\le K}\frac{\gcd(u,v)}{\sqrt{uv}}
+ \le 4\sqrt{NK}\sum_{k\le K}\frac{\varphi(k)}{k^2}
+\]
+by the same divisor expansion. This adds $O_q(\sqrt\delta\log N)+O_q(1)$
+to the risk. Choose $\delta$ small enough to preserve the strict margin.
+\newpage
+\hd{Verifying the constants}
+The file \texttt{weights.txt} gives 40 rational aspect ratios $s$.
+The next 32 integers on each row, divided by $10^4$, are the successive
+heights of $q$ on equal intervals. Use right-continuous values and the
+last height at $1$. Here is a selection of the checks, rounded for display.
+
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$ s $ & $\int q$ & Horizontal & Sloping & Risk coefficient\\
+\midrule
+1.50 & 1.285322 & 1.999867 & 1.999794 & .999864\\
+1.75 & 1.397734 & 1.999943 & 1.999811 & .999927\\
+2.00 & 1.500975 & 1.999900 & 1.999838 & .999895\\
+2.20 & 1.578575 & 1.999955 & 1.999889 & .999940\\
+2.50 & 1.687738 & 1.999920 & 1.999886 & .999934\\
+3.00 & 1.855466 & 1.999933 & 1.999881 & .999937\\
+3.47 & 2.000238 & 1.999971 & 1.999918 & .999967\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the last row rescale down to mass exactly two. Each test can only
+improve. Cropping to the required aspect ratio, up to rounding one row,
+proves the two specific thresholds on page 1.
+
+\sub{Why the finite test suffices}
+On a step with height $b$, write $q=b+g$ up to the moving endpoint
+$t$. Here $g\ge0$ is supported before the step. In $J(t)$ the constant
+term is $b^2t$, the term with $g$ in the outer factor alone is
+$b\int g$, and the other terms integrate nonnegative fixed numerators
+against $1/(t-a)$ over a fixed range. Thus $J$ is convex within the step.
+It is continuous by dominated convergence. Its maximum occurs at an endpoint.
+
+At endpoint $j/32$ list the first $j$ heights nearest first. For entry
+$w$ with $k$ earlier entries in this list of sum $P$, its contribution
+to $32J$ is
+\[
+                w\big(w+(P-kw)\log(1+1/k)\big),
+\]
+with logarithmic term zero at $k=0$. Integrate the average from distances
+$k/32$ to $(k+1)/32$ to get the formula. Since $P-kw\le0$, a lower
+bound on the logarithm suffices. The script \texttt{constants.py} uses
+the first 15 terms of $2\operatorname{arctanh}(1/(2k+1))$ and a
+rational lower bound on $\pi$ from Machin's identity.
+\newpage
+\hd{Covering every aspect ratio}
+Choose a square input $a_0$. Use $1.0403$ from Section 15 of the
+prescribed-line draft, or $1.1481$ from the angular construction.
+Start the list of knots with $(1,a_0)$. At each tested ratio $s$, cap
+the mass at $1.99$ for this interpolation only, and retain it if larger
+than $a_0$. These masses are strictly increasing.
+
+\sub{Between two tested ratios}
+Take successive knots $(r,a)$ and $(s,b)$. Suppose $N/M\to t\in[r,s]$.
+Restrict to the shorter board at ratio $r$, up to rounding, to obtain
+$aM$ points. At the square knot use the given square construction.
+
+Independently, take the weights from $s$ scaled down to integral $b$,
+then multiply by $t/s$. They satisfy (1) at $t$. The horizontal bound
+is unchanged, and the risk coefficient is multiplied by $t/s$.
+The bound for sloping lines follows since $q$ is nonincreasing and
+\[
+              \frac ts\int_0^{1/t}q\le\int_0^{1/s}q .
+\]
+This construction gives at least $btM/s$ points. Choosing the better
+of the two proves
+\[
+       \frac{\DM}M\ \ge\ \max\{a,bt/s\}\ \ge\ \sqrt{ab/s}\,\sqrt t .
+\]
+
+\boxit{The rational check gives $ab/s>1.011^2$ for every interval
+with the first square input and $ab/s>1.033^2$ with the second. The
+tightest intervals are $[1.06,1.075]$ and $[1,1.24]$ respectively.}
+
+If there were arbitrarily large failures with $N/M\le3.47$, take a
+subsequence with a limiting ratio in this compact interval. The strict
+margin contradicts a failure since $\sqrt{N/M}\to\sqrt t$.
+At higher ratios the two-per-column theorem applies.
+
+\sub{How close can this sweep get to full columns?}
+Write $Q(t)=\int_0^t q$. Integration by parts gives
+$2J(t)=Q(t)^2/t+\int_0^t ((Q(t)-Q(x))/(t-x))^2\,dx$.
+Choose $t$ maximizing $Q(t)/\sqrt t$. Substituting
+$Q(x)\le Q(t)\sqrt{x/t}$ gives $J(t)\ge c^2\log 2$.
+For $c=2$, criterion (1) therefore requires $r>48\log 2/\pi^2
+=3.371\ldots$. This limits the criterion alone.
+\newpage
+\hd{If one edge is empty at side 28}
+Suppose a legal 43-point placement on the $28\times28$ board misses
+an outer row or column. Turn the board so that the last column is empty
+and remove it. Reflect $y$ as needed for even color. On this $27\times28$
+rectangle use the two diagonal labels
+\[
+             P=(x+y)/2,\qquad Q=(26-x+y)/2.
+\]
+Both range from 0 to 26. Reflecting $x$ exchanges them. Order the two
+population lists lexicographically with the $P$ list first.
+
+\boxit{\textbf{Computed restrictions.} Each level 5 through 21 of
+each family must be occupied twice. At most six diagonals in the two
+families together have a single point. Columns 0 and 26, and rows
+0, 1, 26 and 27 must each have two points.}
+
+\sub{Only ten possible normalized centroids}
+Write $A=\sum (2P-26)$ and $B=\sum(2Q-26)$ over the 43 points.
+For centroid $G$, the vector
+$86(G-(13,13.5))=(A-B,A+B-43)$ belongs to
+\[
+\begin{gathered}
+  (0,-3),\ (0,1),\ (0,5),\ (2,-1),\ (2,3),\\
+  (4,-3),\ (4,1),\ (4,5),\ (42,43),\ (44,-43).
+\end{gathered}
+\]
+Thus $G$ is within $\sqrt{41}/86$ of the rectangle center or one of
+the four corners of the unit square centered there. This distance
+statement is unchanged by undoing the reflections.
+
+\sub{How the calculation works}
+Pad $P$ with a final zero and reverse $Q$ to obtain the labels in the
+side-28 sieve. Two vacancies in column 27 cost $2\cdot240$ out of
+762. Enumerating diagonal populations within the remaining 282 gives
+544 ordered pairs after reflection. The 207 price rows and their images
+leave 64. Checking whether a single axial vacancy is affordable gives
+the stated forced rows and columns on the surviving cases.
+
+The complete-margin search with the last column empty rules out 44
+of the 64 pairs. It examines 62,909 axial alternatives, with 8,292
+passing all further budget tests. The 8,284 search trees have
+475,000,800 recursive calls. The 20 remaining pairs give the restrictions
+above. They do not establish the existence of a placement.
+\end{document}
